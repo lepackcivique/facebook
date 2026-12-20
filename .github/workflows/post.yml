@@ -37,6 +37,25 @@ jobs:
       - name: Installer Chromium (Playwright)
         run: playwright install --with-deps chromium
 
+      - name: Vérifier le cookie (sans l'afficher)
+        env:
+          FACEBOOK_COOKIE: ${{ secrets.FACEBOOK_COOKIE }}
+        run: |
+          echo "longueur=${#FACEBOOK_COOKIE}"
+          for key in c_user xs; do
+            if printf '%s' "$FACEBOOK_COOKIE" | grep -q "${key}="; then echo "${key}: présent"; else echo "${key}: ABSENT"; fi
+          done
+          case "$FACEBOOK_COOKIE" in
+            \"*|\'*|Cookie:*|cookie:*) echo "format suspect (guillemets ou préfixe Cookie:)";;
+          esac
+          code=$(curl -sS -o /tmp/dtsg.out -w '%{http_code}' --max-time 20 -A "Mozilla/5.0" -H "Cookie: $FACEBOOK_COOKIE" "https://www.facebook.com/ajax/dtsg/?__a=1" || true)
+          echo "dtsg http=$code taille=$(wc -c < /tmp/dtsg.out 2>/dev/null || echo 0)"
+          if grep -q '"token"' /tmp/dtsg.out; then
+            echo "dtsg: jeton présent (session reconnue par Facebook)"
+          else
+            echo "dtsg: pas de jeton (session non reconnue ou requête bloquée)"
+          fi
+
       - name: Démarrer RSSHub
         env:
           FACEBOOK_COOKIE: ${{ secrets.FACEBOOK_COOKIE }}
