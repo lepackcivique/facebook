@@ -37,40 +37,6 @@ jobs:
       - name: Installer Chromium (Playwright)
         run: playwright install --with-deps chromium
 
-      - name: Vérifier le cookie (sans l'afficher)
-        env:
-          FACEBOOK_COOKIE: ${{ secrets.FACEBOOK_COOKIE }}
-        run: |
-          echo "longueur=${#FACEBOOK_COOKIE}"
-          for key in c_user xs; do
-            if printf '%s' "$FACEBOOK_COOKIE" | grep -q "${key}="; then echo "${key}: présent"; else echo "${key}: ABSENT"; fi
-          done
-          case "$FACEBOOK_COOKIE" in
-            \"*|\'*|Cookie:*|cookie:*) echo "format suspect (guillemets ou préfixe Cookie:)";;
-          esac
-          code=$(curl -sS -o /tmp/dtsg.out -w '%{http_code}' --max-time 20 -A "Mozilla/5.0" -H "Cookie: $FACEBOOK_COOKIE" "https://www.facebook.com/ajax/dtsg/?__a=1" || true)
-          echo "dtsg http=$code taille=$(wc -c < /tmp/dtsg.out 2>/dev/null || echo 0)"
-          if grep -q '"token"' /tmp/dtsg.out; then
-            echo "dtsg: jeton présent (session reconnue par Facebook)"
-          else
-            echo "dtsg: pas de jeton (session non reconnue ou requête bloquée)"
-          fi
-
-      - name: Diagnostic lecture page (curl)
-        env:
-          FACEBOOK_COOKIE: ${{ secrets.FACEBOOK_COOKIE }}
-        run: |
-          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          for url in "https://www.facebook.com/profile.php?id=61551403739708" "https://m.facebook.com/profile.php?id=61551403739708" "https://mbasic.facebook.com/profile.php?id=61551403739708"; do
-            out=/tmp/fb_page.out
-            code=$(curl -sSL -o "$out" -w '%{http_code} %{url_effective}' --max-time 30 -A "$UA" -H "Accept-Language: fr-FR,fr;q=0.9" -H "Cookie: $FACEBOOK_COOKIE" "$url" || true)
-            size=$(wc -c < "$out" 2>/dev/null || echo 0)
-            title=$(grep -o '<title[^>]*>[^<]*' "$out" | head -n 1 | sed 's/<[^>]*>//g' | tr -d '\n' | cut -c1-100)
-            story_count=$(grep -o 'story_fbid' "$out" | wc -l)
-            permalink_count=$(grep -o 'permalink' "$out" | wc -l)
-            echo "URL=$url -> $code | taille=$size | story_fbid=$story_count | permalink=$permalink_count | titre=$title"
-          done
-
       - name: Démarrer RSSHub
         env:
           FACEBOOK_COOKIE: ${{ secrets.FACEBOOK_COOKIE }}
@@ -105,23 +71,6 @@ jobs:
           else
             python main.py
           fi
-
-      - name: Lister les modèles Gemini (diagnostic)
-        if: always()
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          python - <<'PY'
-          import os
-          from google import genai
-          client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-          for model in client.models.list():
-              name = getattr(model, "name", "")
-              if not any(key in name for key in ("flash", "pro", "image")):
-                  continue
-              actions = getattr(model, "supported_actions", None) or []
-              print(name, "|", ",".join(str(action) for action in actions))
-          PY
 
       - name: Journaux RSSHub (si échec)
         if: failure()

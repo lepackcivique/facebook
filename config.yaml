@@ -1,6 +1,6 @@
 source:
   page_id: "61551403739708"
-  rsshub_url: "http://localhost:1200/facebook/page/61551403739708"
+  rsshub_url: "http://localhost:1200/facebook/page/61551403739708?limit=3"
   max_age_hours: 24
   max_per_run: 1
 
