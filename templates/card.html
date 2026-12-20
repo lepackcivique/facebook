@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>card</title>
+<style>
+  @font-face {
+    font-family: 'Cairo';
+    src: url('{{FONT_URL}}') format('truetype');
+    font-weight: 200 1000;
+    font-style: normal;
+    font-display: block;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: #071224; }
+  #card {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    font-family: 'Cairo', 'Segoe UI', sans-serif; color: #ffffff;
+    background:
+      radial-gradient(900px 600px at 88% 0%, rgba(230, 57, 70, .38), transparent 62%),
+      radial-gradient(800px 560px at 0% 100%, rgba(28, 78, 216, .48), transparent 62%),
+      linear-gradient(160deg, #0a1a35 0%, #0d2145 55%, #071224 100%);
+  }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .veil {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      rgba(5, 12, 28, .78) 0%,
+      rgba(5, 12, 28, .38) 30%,
+      rgba(5, 12, 28, .50) 55%,
+      rgba(5, 12, 28, .95) 100%);
+  }
+  .glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(820px 460px at 50% 106%, rgba(230, 57, 70, .38), transparent 70%);
+  }
+  .frame {
+    position: absolute; inset: 34px; border: 2px solid rgba(255, 255, 255, .16); border-radius: 36px;
+  }
+  .content {
+    position: absolute; inset: 0; padding: 86px 78px 92px;
+    display: flex; flex-direction: column;
+  }
+  .top { display: flex; align-items: center; justify-content: flex-start; }
+  .brand { display: flex; align-items: center; gap: 28px; }
+  .logo-wrap {
+    width: 158px; height: 158px; border-radius: 50%; overflow: hidden; flex: 0 0 auto;
+    background: #ffffff; border: 6px solid rgba(255, 255, 255, .96);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, .5);
+  }
+  .logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand-name {
+    font-size: 42px; font-weight: 900; line-height: 1.15; letter-spacing: 1px;
+    direction: ltr; text-align: left;
+  }
+  .tricolor {
+    display: flex; direction: ltr; width: 176px; height: 9px;
+    border-radius: 999px; overflow: hidden; margin: 10px 0 9px;
+  }
+  .tricolor span { flex: 1; }
+  .tricolor .blue { background: #2b4bd0; }
+  .tricolor .white { background: #ffffff; }
+  .tricolor .red { background: #e63946; }
+  .brand-tagline {
+    font-size: 22px; font-weight: 700; letter-spacing: 2.5px; color: #ffd166;
+    direction: ltr; text-align: left;
+  }
+  .spacer { flex: 1 1 auto; }
+  .title-zone { display: flex; flex-direction: column; gap: 34px; }
+  .accent {
+    width: 150px; height: 12px; border-radius: 999px;
+    background: linear-gradient(90deg, #e63946, #ff8fa3);
+    box-shadow: 0 8px 26px rgba(230, 57, 70, .55);
+  }
+  #title-box { max-height: 800px; overflow: hidden; display: flex; align-items: flex-end; }
+  #title {
+    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 96px; line-height: 1.46;
+    color: #ffffff; text-align: right; text-shadow: 0 8px 34px rgba(0, 0, 0, .72);
+    overflow-wrap: break-word; word-break: normal; width: 100%;
+  }
+</style>
+</head>
+<body>
+  <div id="card">
+    {{BG_TAG}}
+    <div class="veil"></div>
+    <div class="glow"></div>
+    <div class="frame"></div>
+    <div class="content">
+      <div class="top">
+        <div class="brand">
+          <div class="logo-wrap"><img src="{{LOGO_URL}}" alt=""></div>
+          <div class="brand-text">
+            <div class="brand-name">{{BRAND}}</div>
+            <div class="tricolor"><span class="blue"></span><span class="white"></span><span class="red"></span></div>
+            <div class="brand-tagline">{{TAGLINE}}</div>
+          </div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <div class="title-zone">
+        <div class="accent"></div>
+        <div id="title-box"><h1 id="title">{{TITLE}}</h1></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.fitTitle = async function () {
+      try { await document.fonts.load('900 96px Cairo'); } catch (e) {}
+      try { await document.fonts.ready; } catch (e) {}
+      const box = document.getElementById('title-box');
+      const title = document.getElementById('title');
+      let size = 96;
+      const MIN = 50;
+      title.style.fontSize = size + 'px';
+      while (size > MIN && (title.scrollHeight > box.clientHeight + 2 || title.scrollWidth > box.clientWidth + 2)) {
+        size -= 2;
+        title.style.fontSize = size + 'px';
+      }
+      document.documentElement.setAttribute('data-title-size', String(size));
+    };
+    window.fitTitle();
+  </script>
+</body>
+</html>

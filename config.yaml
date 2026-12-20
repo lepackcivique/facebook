@@ -1,0 +1,31 @@
+source:
+  page_id: "61551403739708"
+  rsshub_url: "http://localhost:1200/facebook/page/61551403739708"
+  max_age_hours: 24
+  max_per_run: 1
+
+ai:
+  text_models:
+    - "gemini-2.5-flash"
+    - "gemini-flash-latest"
+  image_models:
+    - "gemini-2.5-flash-image"
+  article_min_words: 150
+  article_max_words: 250
+
+image:
+  width: 1080
+  height: 1350
+  background_fallback: "pollinations"   # pollinations | gradient
+  logo: "assets/logo.jpg"
+  brand: "GHORBA LIFE INFO"
+  tagline: "LA FRANCE EXPLIQUÉE"
+
+facebook:
+  api_version: "v23.0"
+
+paths:
+  state: "posted.json"
+  outputs: "outputs"
+  template: "templates/card.html"
+  font: "assets/fonts/Cairo.ttf"

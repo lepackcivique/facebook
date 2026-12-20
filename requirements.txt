@@ -1,0 +1,8 @@
+feedparser>=6.0.11
+requests>=2.32.0
+beautifulsoup4>=4.12.3
+google-genai>=1.0.0
+playwright>=1.49.0
+Pillow>=10.4.0
+python-dotenv>=1.0.1
+PyYAML>=6.0.2

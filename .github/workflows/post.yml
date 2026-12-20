@@ -1,0 +1,86 @@
+name: Publication Facebook
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Générer sans publier (dry-run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: facebook-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Dépendances Python
+        run: pip install -r requirements.txt
+
+      - name: Installer Chromium (Playwright)
+        run: playwright install --with-deps chromium
+
+      - name: Démarrer RSSHub
+        env:
+          FACEBOOK_COOKIE: ${{ secrets.FACEBOOK_COOKIE }}
+        run: |
+          docker run -d --name rsshub -p 1200:1200 \
+            -e FACEBOOK_COOKIE="$FACEBOOK_COOKIE" \
+            -e CACHE_TYPE=memory \
+            diygod/rsshub:latest
+
+      - name: Attendre RSSHub
+        run: |
+          for i in $(seq 1 45); do
+            if curl -sS -o /dev/null --max-time 3 "http://localhost:1200/"; then
+              echo "RSSHub prêt (essai $i)"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "RSSHub indisponible"
+          docker logs rsshub | tail -n 80
+          exit 1
+
+      - name: Publier
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          DRY_RUN_INPUT: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN_INPUT" = "true" ]; then
+            python main.py --dry-run
+          else
+            python main.py
+          fi
+
+      - name: Sauvegarder posted.json
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posted.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement d'état"
+          else
+            git commit -m "chore: mise à jour de posted.json"
+            git push || (git pull --rebase && git push)
+          fi
