@@ -12,35 +12,83 @@ from google.genai import types
 log = logging.getLogger(__name__)
 
 ARABIC_RE = re.compile(r"[\u0600-\u06FF]")
+DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+NUMBER_RE = re.compile(r"\d{1,3}(?:[ \u00A0\u202F]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*")
+EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
 
-FACTS_SYSTEM = """Tu es le chef d'édition d'une page d'actualité (Ghorba Life Info).
-À partir du matériau fourni (post Facebook et éventuel article lié), tu prépares une fiche factuelle destinée à un rédacteur arabophone.
+FACTS_SYSTEM = """Tu es le chef d'édition d'une page d'actualité (ghorbalife), destinée à un public arabophone.
+À partir du matériau fourni (post Facebook et éventuel article lié), tu prépares une fiche factuelle destinée à un rédacteur.
 
-Règles :
+Règles d'exactitude (absolues) :
+- N'utilise QUE les informations présentes dans le matériau. N'invente aucun fait, date, chiffre, nom, citation ou causalité.
 - Ne recopie aucune phrase du matériau : reformule en notes télégraphiques.
-- Ne garde que les faits vérifiables et utiles : qui, quoi, quand, où, chiffres, causes, conséquences, contexte.
-- Ignore les éléments promotionnels, les appels à l'action, les liens et les commentaires.
+- Conserve les chiffres, dates, montants et noms propres EXACTEMENT tels quels.
+- Ignore le promotionnel, les appels à l'action, les liens et les commentaires.
 - Si le matériau contient moins de deux faits solides exploitables, mets newsworthy à false.
-- scene_prompt : description EN ANGLAIS d'une image éditoriale verticale illustrant le sujet (photorealistic editorial illustration), sans aucun texte, lettre, logo ou filigrane.
+
+Champs à produire :
+- facts : 5 à 10 puces factuelles (qui, quoi, quand, où, chiffres, causes, conséquences, contexte).
+- key_numbers : liste des chiffres, dates et montants exacts utiles (recopiés du matériau).
+- context : 2 à 3 phrases de contexte factuel.
+- visual_subject : description EN ANGLAIS du sujet visuel principal (personne publique ou rôle, objet, lieu), ex. "the French President in a dark suit, serious expression".
+- visual_elements : liste EN ANGLAIS de 3 à 6 éléments visuels concrets liés au sujet (ex. "French tricolor flag", "Élysée Palace facade", "blank official document", "plain gold coins") — aucun élément portant du texte, des chiffres ou un logo.
+- mood : ambiance EN ANGLAIS (ex. "tense, dramatic, high contrast").
+- palette : une clé parmi ["classique", "ocean", "emeraude", "ambre", "pourpre"].
 
 Réponds STRICTEMENT en JSON :
-{"newsworthy": true, "category": "...", "topic": "...", "facts": ["...", "..."], "key_numbers": ["..."], "context": "...", "scene_prompt": "..."}"""
+{"newsworthy": true, "topic": "...", "facts": ["..."], "key_numbers": ["..."], "context": "...", "visual_subject": "...", "visual_elements": ["..."], "mood": "...", "palette": "classique"}"""
 
-ARTICLE_SYSTEM = """Tu es rédacteur en chef d'une page Facebook d'information (Ghorba Life Info) destinée à un public arabophone.
+ARTICLE_SYSTEM = """Tu es rédacteur en chef d'une page Facebook d'actualité (ghorbalife) pour un public arabophone.
+Style : accrocheur, énergique et moderne, comme les grandes pages d'information — mais 100 % factuel.
 
-À partir de la fiche factuelle (JSON) uniquement, rédige un article d'actualité ORIGINAL en arabe standard moderne (فصحى) :
-- title : titre accrocheur de 7 à 14 mots, sans point final, sans guillemets, sans emoji.
-- body : entre 150 et 250 mots, structure journalistique (accroche, développement, contexte), 2 à 4 paragraphes séparés par \n\n. N'invente aucun fait ni chiffre absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner.
+À partir de la fiche factuelle (JSON) UNIQUEMENT, produis :
+- title_lines : EXACTEMENT 2 lignes formant ensemble un titre arabe accrocheur de 6 à 12 mots au total.
+  * Chaque ligne fait 34 caractères maximum (espaces compris), sans point final, sans guillemets, sans emoji.
+  * Ligne 1 = amorce forte (elle sera affichée en blanc).
+  * Ligne 2 = chute marquante (elle sera affichée en jaune).
+  * La coupe entre les deux lignes doit être naturelle et grammaticalement correcte.
+- body : un article ORIGINAL en arabe standard moderne (فصحى) de 150 à 250 mots, en 2 à 4 paragraphes séparés par \n\n (accroche, faits, contexte). N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner.
 - hashtags : 3 à 5 hashtags arabes pertinents, chacun commençant par #, sans espace.
+- info_line : une ligne d'information courte et factuelle (4 à 12 mots, 70 caractères maximum), contenant si possible un chiffre ou une date clé de la fiche.
+- info_emphasis : 1 à 3 passages EXACTS (sous-chaînes littérales de info_line) à mettre en évidence ; privilégie les chiffres, dates et montants issus de la fiche.
 
 Réponds STRICTEMENT en JSON :
-{"title": "...", "body": "...", "hashtags": ["#..."]}"""
+{"title_lines": ["...", "..."], "body": "...", "hashtags": ["#..."], "info_line": "...", "info_emphasis": ["..."]}"""
+
+AUDIT_SYSTEM = """Tu es vérificateur d'exactitude pour une page d'actualité.
+Compare l'article proposé à la fiche factuelle. Chaque fait, nom, date, chiffre, lieu et affirmation de l'article doit être explicitement soutenu par la fiche.
+Les reformulations, le style accrocheur et les titres dynamiques sont acceptés s'ils ne déforment pas les faits.
+Refuse toute information absente de la fiche, tout chiffre non présent, toute causalité ou conséquence inventée.
+
+Réponds STRICTEMENT en JSON :
+{"supported": true, "unsupported_claims": []}"""
 
 VISION_PROMPT = """Décris factuellement cette image et transcris intégralement le texte visible (citation exacte). Donne les éléments informatifs utiles pour rédiger une brève : lieux, personnes publiques, objets, contexte. Réponds en français, sans commentaire inutile."""
+
+BG_QA_PROMPT = """Tu es directeur artistique d'une page d'actualité francophone. Évalue cette image de fond destinée à une affiche d'actualité premium (le titre, l'encadré d'infos et la marque seront ajoutés par-dessus).
+Contexte de l'article — sujet attendu : {subject}. Éléments attendus : {elements}.
+
+Réponds STRICTEMENT en JSON :
+{
+  "contains_text_or_logo": true/false,
+  "visual_quality": 1-10,
+  "subject_match": 1-10,
+  "composition": 1-10,
+  "notes": "courte raison en français"
+}
+Barème :
+- contains_text_or_logo : true s'il y a des lettres, mots, chiffres, panneaux lisibles, titres, logos, marques ou filigranes, même petits ; de simples traits ou lignes floues illisibles ne comptent pas.
+- visual_quality : photoréalisme, netteté, anatomie naturelle (visage, mains), absence de déformation.
+- subject_match : fidélité au sujet et aux éléments attendus.
+- composition : sujet principal dans la bande centrale, quart supérieur plutôt sombre et calme pour le titre, bas de l'image dégagé."""
 
 
 class AIError(RuntimeError):
     pass
+
+
+def _squash(text: Any) -> str:
+    return " ".join(str(text or "").split())
 
 
 def _parse_json(text: str) -> dict:
@@ -62,6 +110,80 @@ def _parse_json(text: str) -> dict:
 
 def _arabic_chars(text: str) -> int:
     return len(ARABIC_RE.findall(text or ""))
+
+
+def _canonical_number(token: str) -> str:
+    token = re.sub(r"[ \u00A0\u202F]", "", token)
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", token):
+        return re.sub(r"[.,]", "", token)
+    token = token.replace(",", ".")
+    if "." in token:
+        token = token.rstrip("0").rstrip(".")
+    return token
+
+
+def _numbers(text: str) -> set[str]:
+    """Extrait les nombres (chiffres latins ou arabo-indiens) sous forme canonique."""
+    normalized = str(text or "").translate(DIGIT_TRANSLATION)
+    values: set[str] = set()
+    for raw_token in NUMBER_RE.findall(normalized):
+        token = _canonical_number(raw_token)
+        if token:
+            values.add(token)
+    return values
+
+
+def _clean_title_line(text: Any) -> str:
+    value = _squash(text)
+    value = EMOJI_RE.sub("", value)
+    value = value.strip(' "\'«»“”')
+    value = re.sub(r"^[\-–—•\s]+", "", value)
+    value = re.sub(r"[\s.،,؛;:!?…]+$", "", value)
+    return value.strip()
+
+
+def _clean_hashtags(raw: Any) -> list[str]:
+    tags = raw if isinstance(raw, list) else ([raw] if isinstance(raw, str) else [])
+    clean: list[str] = []
+    for tag in tags:
+        candidate = _squash(tag).replace(" ", "_")
+        if not candidate:
+            continue
+        if not candidate.startswith("#"):
+            candidate = "#" + candidate
+        if _arabic_chars(candidate) < 2:
+            continue
+        if candidate not in clean:
+            clean.append(candidate)
+    return clean[:5] or ["#أخبار"]
+
+
+def _normalize_emphasis(info_line: str, raw: Any) -> list[str]:
+    items = raw if isinstance(raw, list) else ([raw] if isinstance(raw, str) else [])
+    phrases: list[str] = []
+    for item in items:
+        phrase = _squash(item)
+        if len(phrase) < 2 or phrase not in info_line:
+            continue
+        if phrase not in phrases:
+            phrases.append(phrase)
+
+    if _numbers(info_line):
+        phrases = [phrase for phrase in phrases if _numbers(phrase)]
+        if not phrases:
+            phrases = []
+            for raw_token in NUMBER_RE.findall(info_line):
+                if raw_token not in phrases:
+                    phrases.append(raw_token)
+    return phrases[:3]
+
+
+def _score(value: Any, default: int = 6) -> int:
+    try:
+        number = int(round(float(value)))
+    except (TypeError, ValueError):
+        return default
+    return max(1, min(10, number))
 
 
 def _first_image_bytes(response: Any) -> bytes | None:
@@ -86,10 +208,16 @@ class AIClient:
         if not api_key:
             raise AIError("GEMINI_API_KEY manquant")
         self.client = genai.Client(api_key=api_key)
-        self.text_models = list(cfg.get("ai", {}).get("text_models") or ["gemini-2.5-flash"])
+        self.text_models = list(cfg.get("ai", {}).get("text_models") or ["gemini-3.5-flash"])
         self.image_models = list(cfg.get("ai", {}).get("image_models") or [])
         self.article_min_words = int(cfg.get("ai", {}).get("article_min_words", 150))
         self.article_max_words = int(cfg.get("ai", {}).get("article_max_words", 250))
+        palettes = cfg.get("palettes") or {}
+        self.palette_keys = {str(key).lower() for key in palettes} if isinstance(palettes, dict) else set()
+        default_palette = str(cfg.get("palette_default") or "classique").lower()
+        if self.palette_keys and default_palette not in self.palette_keys:
+            default_palette = sorted(self.palette_keys)[0]
+        self.palette_default = default_palette
 
     def _generate_text(self, system: str, prompt: str, json_mode: bool = True, temperature: float = 0.7) -> str:
         errors: list[str] = []
@@ -116,6 +244,12 @@ class AIClient:
                 log.warning("Échec Gemini texte (%s) : %s", model, exc)
         raise AIError("Échec des modèles texte : " + " | ".join(errors))
 
+    def _normalize_palette(self, value: Any) -> str:
+        key = str(value or "").strip().lower()
+        if key in self.palette_keys:
+            return key
+        return self.palette_default
+
     def make_facts(self, material: str) -> dict:
         prompt = "Matériau source :\n<<<\n" + material[:14000] + "\n>>>"
         last_error = "fiche vide"
@@ -127,6 +261,7 @@ class AIClient:
                 last_error = str(exc)
                 log.warning("Fiche de faits illisible (essai %d/2) : %s", attempt, exc)
                 continue
+
             raw_facts = data.get("facts") or []
             if isinstance(raw_facts, str):
                 raw_facts = [raw_facts]
@@ -137,60 +272,158 @@ class AIClient:
             )
             data["facts"] = facts
             data["newsworthy"] = bool(data.get("newsworthy", True))
+
+            key_numbers = data.get("key_numbers") or []
+            if isinstance(key_numbers, str):
+                key_numbers = [key_numbers]
+            data["key_numbers"] = (
+                [str(item).strip() for item in key_numbers if str(item).strip()]
+                if isinstance(key_numbers, list)
+                else []
+            )
+            data["context"] = _squash(data.get("context"))
+            data["topic"] = _squash(data.get("topic"))
+            data["visual_subject"] = _squash(data.get("visual_subject")) or data["topic"]
+            raw_elements = data.get("visual_elements") or []
+            if isinstance(raw_elements, str):
+                raw_elements = [raw_elements]
+            data["visual_elements"] = (
+                [str(item).strip() for item in raw_elements if str(item).strip()]
+                if isinstance(raw_elements, list)
+                else []
+            )
+            data["mood"] = _squash(data.get("mood")) or "dramatic, serious, cinematic"
+            data["palette"] = self._normalize_palette(data.get("palette"))
+
             if not data["newsworthy"] or facts:
                 return data
             last_error = "aucun fait extrait"
         raise AIError(f"Fiche de faits invalide : {last_error}")
 
-    def _validate_article(self, data: dict) -> dict:
-        title = " ".join(str(data.get("title", "")).split()).strip(' "\'«»“”')
+    def _validate_article(self, data: dict, facts: dict) -> dict:
+        raw_lines = data.get("title_lines")
+        if isinstance(raw_lines, str):
+            raw_lines = [raw_lines]
+        if not isinstance(raw_lines, list) or len(raw_lines) != 2:
+            raise ValueError("title_lines doit contenir exactement 2 lignes")
+        lines = [_clean_title_line(item) for item in raw_lines]
+        if not lines[0] or not lines[1]:
+            raise ValueError("title_lines : les 2 lignes doivent être non vides")
+        for index, line in enumerate(lines, start=1):
+            if len(line) > 34:
+                raise ValueError(f"ligne {index} du titre = {len(line)} caractères (max 34)")
+            if _arabic_chars(line) < 4:
+                raise ValueError(f"ligne {index} du titre non arabe")
+            if "http" in line.lower() or "www." in line.lower():
+                raise ValueError("URL interdite dans le titre")
+        title_words = sum(len(line.split()) for line in lines)
+        if not (6 <= title_words <= 12):
+            raise ValueError(f"titre de {title_words} mots (attendu 6–12)")
+
         body = re.sub(r"\n{3,}", "\n\n", str(data.get("body", "")).strip())
-        hashtags = data.get("hashtags") or []
-
-        if not title:
-            raise ValueError("titre manquant")
-        title_words = len(title.split())
-        if not (5 <= title_words <= 16):
-            raise ValueError(f"titre de {title_words} mots (attendu 5–16)")
-
         body_words = len(body.split())
         if not (self.article_min_words <= body_words <= self.article_max_words):
             raise ValueError(
                 f"corps de {body_words} mots (attendu {self.article_min_words}–{self.article_max_words})"
             )
-        if _arabic_chars(title) < 10 or _arabic_chars(body) < 80:
-            raise ValueError("texte non arabe")
-        lowered = (title + "\n" + body).lower()
+        if _arabic_chars(body) < 80:
+            raise ValueError("corps non arabe")
+        lowered = ("\n".join(lines) + "\n" + body).lower()
         if "http" in lowered or "www." in lowered:
             raise ValueError("URL interdite dans l'article")
 
-        clean_tags: list[str] = []
-        for tag in hashtags if isinstance(hashtags, list) else []:
-            candidate = str(tag).strip().replace(" ", "_")
-            if not candidate:
-                continue
-            if not candidate.startswith("#"):
-                candidate = "#" + candidate
-            if _arabic_chars(candidate) < 2:
-                continue
-            if candidate not in clean_tags:
-                clean_tags.append(candidate)
-        clean_tags = clean_tags[:5] or ["#أخبار"]
+        info_line = _clean_title_line(data.get("info_line"))
+        if not info_line:
+            raise ValueError("info_line manquante")
+        info_words = len(info_line.split())
+        if not (4 <= info_words <= 12):
+            raise ValueError(f"info_line de {info_words} mots (attendu 4–12)")
+        if len(info_line) > 70:
+            raise ValueError(f"info_line de {len(info_line)} caractères (max 70)")
+        if _arabic_chars(info_line) < 8:
+            raise ValueError("info_line non arabe")
+        if "http" in info_line.lower() or "www." in info_line.lower():
+            raise ValueError("URL interdite dans info_line")
 
-        return {"title": title, "body": body, "hashtags": clean_tags}
+        allowed_numbers = _numbers(
+            json.dumps(
+                {
+                    "topic": facts.get("topic", ""),
+                    "facts": facts.get("facts", []),
+                    "key_numbers": facts.get("key_numbers", []),
+                    "context": facts.get("context", ""),
+                },
+                ensure_ascii=False,
+            )
+        )
+        produced_numbers = _numbers(" ".join(lines + [body, info_line]))
+        unknown = sorted(produced_numbers - allowed_numbers)
+        if unknown:
+            raise ValueError("chiffres absents de la fiche de faits : " + ", ".join(unknown))
+
+        clean_emphasis = _normalize_emphasis(info_line, data.get("info_emphasis"))
+
+        return {
+            "title": " ".join(lines),
+            "title_lines": lines,
+            "body": body,
+            "hashtags": _clean_hashtags(data.get("hashtags")),
+            "info_line": info_line,
+            "info_emphasis": clean_emphasis,
+        }
+
+    def audit_article(self, facts: dict, article: dict) -> tuple[bool, list[str]]:
+        facts_payload = {
+            key: facts.get(key)
+            for key in ("topic", "facts", "key_numbers", "context")
+        }
+        article_payload = {
+            key: article.get(key)
+            for key in ("title_lines", "body", "info_line")
+        }
+        prompt = (
+            "Fiche factuelle :\n"
+            + json.dumps(facts_payload, ensure_ascii=False, indent=2)
+            + "\n\nArticle à vérifier :\n"
+            + json.dumps(article_payload, ensure_ascii=False, indent=2)
+        )
+        raw = self._generate_text(AUDIT_SYSTEM, prompt, temperature=0.0)
+        data = _parse_json(raw)
+        claims = data.get("unsupported_claims") or []
+        if isinstance(claims, str):
+            claims = [claims]
+        return bool(data.get("supported", False)), [str(claim) for claim in claims if str(claim).strip()][:5]
 
     def write_article(self, facts: dict) -> dict:
         prompt = "Fiche factuelle (JSON) :\n" + json.dumps(facts, ensure_ascii=False, indent=2)
         errors: list[str] = []
         for attempt in range(1, 4):
-            raw = self._generate_text(ARTICLE_SYSTEM, prompt, temperature=0.85)
+            raw = self._generate_text(ARTICLE_SYSTEM, prompt, temperature=0.9)
             try:
                 data = _parse_json(raw)
-                return self._validate_article(data)
+                article = self._validate_article(data, facts)
             except (AIError, ValueError, json.JSONDecodeError) as exc:
                 errors.append(str(exc))
                 log.warning("Article arabe invalide (essai %d/3) : %s", attempt, exc)
-        raise AIError("Article arabe invalide après 3 essais : " + "; ".join(errors))
+                continue
+
+            try:
+                supported, claims = self.audit_article(facts, article)
+            except Exception as exc:  # noqa: BLE001 - sans audit, on ne publie pas
+                errors.append(f"audit impossible : {exc}")
+                log.warning("Audit éditorial impossible (essai %d/3) : %s", attempt, exc)
+                continue
+
+            if supported:
+                article["palette"] = self._normalize_palette(facts.get("palette"))
+                log.info("Audit éditorial : article soutenu par la fiche de faits")
+                return article
+
+            reason = " ; ".join(claims) or "affirmation non soutenue"
+            errors.append(f"audit : {reason}")
+            log.warning("Audit éditorial refusé (essai %d/3) : %s", attempt, reason)
+
+        raise AIError("Article arabe non validé après 3 essais : " + " | ".join(errors))
 
     def describe_image(self, image_bytes: bytes, mime_type: str = "image/jpeg") -> str:
         part = types.Part.from_bytes(data=image_bytes, mime_type=mime_type or "image/jpeg")
@@ -207,6 +440,60 @@ class AIClient:
             except Exception as exc:  # noqa: BLE001
                 log.warning("Échec Gemini Vision (%s) : %s", model, exc)
         return ""
+
+    def background_report(
+        self,
+        image_bytes: bytes,
+        mime_type: str = "image/jpeg",
+        subject: str = "",
+        elements: list[str] | None = None,
+    ) -> dict:
+        """Évalue un fond généré : texte/logo, qualité visuelle, fidélité, composition."""
+        neutral = {
+            "contains_text_or_logo": False,
+            "visual_quality": 6,
+            "subject_match": 6,
+            "composition": 6,
+            "notes": "QA indisponible",
+        }
+        part = types.Part.from_bytes(data=image_bytes, mime_type=mime_type or "image/jpeg")
+        prompt = (
+            BG_QA_PROMPT.replace("{subject}", _squash(subject) or "actualité générale")
+            .replace(
+                "{elements}",
+                "; ".join(str(item) for item in (elements or [])) or "aucun élément précis",
+            )
+        )
+        for model in self.text_models:
+            try:
+                response = self.client.models.generate_content(
+                    model=model,
+                    contents=[part, prompt],
+                    config=types.GenerateContentConfig(
+                        temperature=0.0,
+                        max_output_tokens=512,
+                        response_mime_type="application/json",
+                    ),
+                )
+                text = (getattr(response, "text", None) or "").strip()
+                if not text:
+                    continue
+                try:
+                    data = _parse_json(text)
+                except AIError as exc:
+                    log.warning("QA fond illisible (%s) : %s", model, exc)
+                    continue
+                return {
+                    "contains_text_or_logo": bool(data.get("contains_text_or_logo", False)),
+                    "visual_quality": _score(data.get("visual_quality")),
+                    "subject_match": _score(data.get("subject_match")),
+                    "composition": _score(data.get("composition")),
+                    "notes": _squash(data.get("notes"))[:200],
+                }
+            except Exception as exc:  # noqa: BLE001
+                log.warning("Échec QA fond Gemini (%s) : %s", model, exc)
+        log.warning("QA fond indisponible : évaluation neutre")
+        return neutral
 
     def generate_image(self, prompt: str) -> bytes | None:
         errors: list[str] = []

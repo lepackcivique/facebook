@@ -86,23 +86,32 @@ def run(cfg: dict, dry_run: bool) -> int:
             _mark_skipped(state_path, entries, post, "newsworthy=false")
         return 0
 
-    log.info("Fiche de faits : %d fait(s) | sujet : %s", len(facts["facts"]), facts.get("topic", "?"))
+    log.info(
+        "Fiche de faits : %d fait(s) | sujet : %s | palette : %s",
+        len(facts["facts"]),
+        facts.get("topic", "?"),
+        facts.get("palette", "classique"),
+    )
     article = ai_client.write_article(facts)
-    log.info("Titre arabe (%d mots) : %s", len(article["title"].split()), article["title"])
+    log.info(
+        "Titre arabe (%d mots, 2 lignes) : %s | %s",
+        len(article["title"].split()),
+        article["title_lines"][0],
+        article["title_lines"][1] if len(article["title_lines"]) > 1 else "",
+    )
     log.info("Article : %d mots | hashtags : %s", len(article["body"].split()), " ".join(article["hashtags"]))
+    log.info(
+        "Info : %s | passages surlignés : %s",
+        article["info_line"],
+        " / ".join(article["info_emphasis"]) or "(aucun)",
+    )
 
     out_dir = root / cfg.get("paths", {}).get("outputs", "outputs")
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
-    bg_path = image_bg.generate_background(
-        ai_client,
-        str(facts.get("scene_prompt") or facts.get("topic") or ""),
-        cfg,
-        out_dir,
-        stamp,
-    )
-    image_path = card.render_card(article["title"], bg_path, out_dir / f"post_{stamp}.png", cfg)
+    bg_path = image_bg.generate_background(ai_client, facts, cfg, out_dir, stamp)
+    image_path = card.render_card(article, bg_path, out_dir / f"post_{stamp}.png", cfg)
 
     message = article["body"].strip() + "\n\n" + " ".join(article["hashtags"])
 

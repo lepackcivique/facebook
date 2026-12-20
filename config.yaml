@@ -19,9 +19,44 @@ image:
   width: 1080
   height: 1350
   background_fallback: "pollinations"   # pollinations | gradient
+  background_candidates: 3
+  check_background_text: true
+  pollinations_model: "flux"
   logo: "assets/logo.jpg"
-  brand: "GHORBA LIFE INFO"
-  tagline: "LA FRANCE EXPLIQUÉE"
+  brand: "ghorbalife"
+
+palette_default: "classique"
+palettes:
+  classique:
+    bg1: "#0a1a35"
+    bg2: "#061224"
+    panel: "#0a1f52"
+    accent: "#ffd400"
+    secondary: "#d10a10"
+  ocean:
+    bg1: "#06294a"
+    bg2: "#031325"
+    panel: "#07325c"
+    accent: "#7fe3ff"
+    secondary: "#ff6b5e"
+  emeraude:
+    bg1: "#062a20"
+    bg2: "#02130e"
+    panel: "#08382a"
+    accent: "#ffe066"
+    secondary: "#2ecc71"
+  ambre:
+    bg1: "#2a1708"
+    bg2: "#120904"
+    panel: "#3a200b"
+    accent: "#ffc247"
+    secondary: "#e63946"
+  pourpre:
+    bg1: "#2a0d36"
+    bg2: "#12051a"
+    panel: "#3a1249"
+    accent: "#ffcf4d"
+    secondary: "#e0246e"
 
 facebook:
   api_version: "v23.0"

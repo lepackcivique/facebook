@@ -72,6 +72,15 @@ jobs:
             python main.py
           fi
 
+      - name: Conserver l'image générée (artefact)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: post-image-${{ github.run_id }}
+          path: outputs/post_*.png
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Journaux RSSHub (si échec)
         if: failure()
         run: docker logs rsshub --tail 120 || true
