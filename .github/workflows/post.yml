@@ -56,6 +56,21 @@ jobs:
             echo "dtsg: pas de jeton (session non reconnue ou requête bloquée)"
           fi
 
+      - name: Diagnostic lecture page (curl)
+        env:
+          FACEBOOK_COOKIE: ${{ secrets.FACEBOOK_COOKIE }}
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for url in "https://www.facebook.com/profile.php?id=61551403739708" "https://m.facebook.com/profile.php?id=61551403739708" "https://mbasic.facebook.com/profile.php?id=61551403739708"; do
+            out=/tmp/fb_page.out
+            code=$(curl -sSL -o "$out" -w '%{http_code} %{url_effective}' --max-time 30 -A "$UA" -H "Accept-Language: fr-FR,fr;q=0.9" -H "Cookie: $FACEBOOK_COOKIE" "$url" || true)
+            size=$(wc -c < "$out" 2>/dev/null || echo 0)
+            title=$(grep -o '<title[^>]*>[^<]*' "$out" | head -n 1 | sed 's/<[^>]*>//g' | tr -d '\n' | cut -c1-100)
+            story_count=$(grep -o 'story_fbid' "$out" | wc -l)
+            permalink_count=$(grep -o 'permalink' "$out" | wc -l)
+            echo "URL=$url -> $code | taille=$size | story_fbid=$story_count | permalink=$permalink_count | titre=$title"
+          done
+
       - name: Démarrer RSSHub
         env:
           FACEBOOK_COOKIE: ${{ secrets.FACEBOOK_COOKIE }}
