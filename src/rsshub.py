@@ -101,7 +101,9 @@ def fetch_posts(url: str, attempts: int = 3, timeout: int = 60) -> list[RawPost]
                 timeout=timeout,
                 headers={"User-Agent": "Mozilla/5.0 (compatible; GhorbaLifeBot/1.0)"},
             )
-            response.raise_for_status()
+            if not response.ok:
+                detail = " ".join(response.text[:400].split())
+                raise RuntimeError(f"HTTP {response.status_code} : {detail}")
             feed = feedparser.parse(response.content)
             if not feed.entries and not getattr(feed, "version", ""):
                 raise RuntimeError("Le flux reçu n'est pas un RSS/Atom valide")

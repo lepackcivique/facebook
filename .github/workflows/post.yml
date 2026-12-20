@@ -72,6 +72,10 @@ jobs:
             python main.py
           fi
 
+      - name: Journaux RSSHub (si échec)
+        if: failure()
+        run: docker logs rsshub --tail 120 || true
+
       - name: Sauvegarder posted.json
         if: ${{ !inputs.dry_run }}
         run: |
