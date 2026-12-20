@@ -10,6 +10,38 @@ import requests
 log = logging.getLogger(__name__)
 
 
+GRAPH = "https://graph.facebook.com"
+
+
+def _resolve_page_token(page_id: str, token: str, api_version: str, timeout: int = 30) -> str:
+    """Échange le jeton System User contre le jeton de Page (nécessaire pour /photos)."""
+    try:
+        response = requests.get(
+            f"{GRAPH}/{api_version}/{page_id}",
+            params={"fields": "access_token", "access_token": token},
+            timeout=timeout,
+        )
+        if response.ok:
+            page_token = (response.json() or {}).get("access_token")
+            if page_token:
+                log.info("Jeton de page résolu via /%s?fields=access_token", page_id)
+                return str(page_token)
+
+        response = requests.get(
+            f"{GRAPH}/{api_version}/me/accounts",
+            params={"fields": "id,access_token", "limit": 100, "access_token": token},
+            timeout=timeout,
+        )
+        if response.ok:
+            for account in (response.json() or {}).get("data", []):
+                if str(account.get("id")) == str(page_id) and account.get("access_token"):
+                    log.info("Jeton de page résolu via /me/accounts")
+                    return str(account["access_token"])
+    except requests.RequestException as exc:
+        log.warning("Résolution du jeton de page impossible : %s", exc)
+    return token
+
+
 def publish_photo(image_path: Path | str, message: str, cfg: dict) -> str:
     page_id = os.getenv("FB_PAGE_ID", "").strip()
     token = os.getenv("FB_PAGE_TOKEN", "").strip()
@@ -17,7 +49,8 @@ def publish_photo(image_path: Path | str, message: str, cfg: dict) -> str:
         raise RuntimeError("FB_PAGE_ID et FB_PAGE_TOKEN doivent être définis")
 
     api_version = cfg.get("facebook", {}).get("api_version", "v23.0")
-    url = f"https://graph.facebook.com/{api_version}/{page_id}/photos"
+    page_token = _resolve_page_token(page_id, token, api_version)
+    url = f"{GRAPH}/{api_version}/{page_id}/photos"
     image_path = Path(image_path)
 
     last_error = "erreur inconnue"
@@ -27,7 +60,7 @@ def publish_photo(image_path: Path | str, message: str, cfg: dict) -> str:
                 response = requests.post(
                     url,
                     data={
-                        "access_token": token,
+                        "access_token": page_token,
                         "message": message,
                         "published": "true",
                     },
