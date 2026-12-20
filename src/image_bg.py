@@ -26,6 +26,10 @@ def build_prompt(scene_prompt: str) -> str:
 
 def _fit_image(data: bytes, width: int, height: int, out_path: Path) -> Path:
     image = Image.open(io.BytesIO(data)).convert("RGB")
+    # Retire une fine bande en bas (filigrane eventuel du generateur gratuit).
+    crop_height = int(image.height * 0.96)
+    if crop_height > 0:
+        image = image.crop((0, 0, image.width, crop_height))
     image = ImageOps.fit(
         image,
         (width, height),
