@@ -8,11 +8,10 @@ ai:
   text_models:
     - "gemini-3.5-flash"
     - "gemini-3.5-flash-lite"
-  image_models:
-    - "gemini-3.1-flash-image"
-    - "gemini-3.1-flash-lite-image"
-    - "gemini-3-pro-image"
-    - "gemini-2.5-flash-image"
+  # Le palier gratuit Gemini n'a aucun quota pour les modèles image (HTTP 429, limite 0).
+  # On laisse donc cette liste vide : le fond est généré par Pollinations (Flux, gratuit).
+  # Si tu actives la facturation Google, ajoute par ex. "gemini-3.1-flash-image".
+  image_models: []
   article_min_words: 150
   article_max_words: 250
 
