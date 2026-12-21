@@ -96,7 +96,7 @@ def _pollinations(
     timeout: int = 150,
 ) -> bytes | None:
     url = "https://image.pollinations.ai/prompt/" + quote(prompt, safe="")
-    for attempt in range(1, 3):
+    for attempt in range(1, 4):
         params = {
             "width": width,
             "height": height,
@@ -113,9 +113,9 @@ def _pollinations(
             )
             if response.status_code in (402, 429):
                 match = RATE_LIMIT_RE.search(response.text or "")
-                wait = min(int(match.group(1)) + 3, 75) if match else 48
-                if attempt < 2:
-                    log.info("Pollinations : limite gratuite atteinte, attente de %ds", wait)
+                wait = max(48, min(int(match.group(1)) + 6, 85)) if match else 48
+                if attempt < 3:
+                    log.info("Pollinations : limite gratuite atteinte, attente de %ds (essai %d/3)", wait, attempt)
                     time.sleep(wait)
                     continue
                 log.warning("Pollinations : limite gratuite toujours atteinte")
@@ -128,8 +128,8 @@ def _pollinations(
             log.warning("Pollinations : réponse non image (%s)", content_type)
             return None
         except Exception as exc:  # noqa: BLE001
-            log.warning("Pollinations indisponible (essai %d/2) : %s", attempt, exc)
-            if attempt < 2:
+            log.warning("Pollinations indisponible (essai %d/3) : %s", attempt, exc)
+            if attempt < 3:
                 time.sleep(4)
     return None
 

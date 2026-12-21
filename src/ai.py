@@ -60,9 +60,10 @@ AUDIT_SYSTEM = """Tu es vérificateur d'exactitude pour une page d'actualité.
 Compare l'article proposé à la fiche factuelle. Chaque fait, nom, date, chiffre, lieu et affirmation de l'article doit être explicitement soutenu par la fiche.
 Les reformulations, le style accrocheur et les titres dynamiques sont acceptés s'ils ne déforment pas les faits.
 Refuse toute information absente de la fiche, tout chiffre non présent, toute causalité ou conséquence inventée.
+Vérifie aussi l'orthographe et la grammaire arabes (lettres en trop ou manquantes, mot mal orthographié, accord fautif). Ne signale que les fautes certaines et objectives ; ne signale pas les choix de style ni les variantes admises ; en cas de doute, ne signale rien.
 
 Réponds STRICTEMENT en JSON :
-{"supported": true, "unsupported_claims": []}"""
+{"supported": true, "unsupported_claims": [], "arabic_errors": []}"""
 
 VISION_PROMPT = """Décris factuellement cette image et transcris intégralement le texte visible (citation exacte). Donne les éléments informatifs utiles pour rédiger une brève : lieux, personnes publiques, objets, contexte. Réponds en français, sans commentaire inutile."""
 
@@ -376,7 +377,7 @@ class AIClient:
             "info_emphasis": clean_emphasis,
         }
 
-    def audit_article(self, facts: dict, article: dict) -> tuple[bool, list[str]]:
+    def audit_article(self, facts: dict, article: dict) -> tuple[bool, list[str], list[str]]:
         facts_payload = {
             key: facts.get(key)
             for key in ("topic", "facts", "key_numbers", "context")
@@ -393,10 +394,19 @@ class AIClient:
         )
         raw = self._generate_text(AUDIT_SYSTEM, prompt, temperature=0.0)
         data = _parse_json(raw)
-        claims = data.get("unsupported_claims") or []
-        if isinstance(claims, str):
-            claims = [claims]
-        return bool(data.get("supported", False)), [str(claim) for claim in claims if str(claim).strip()][:5]
+
+        def _items(value: Any) -> list[str]:
+            if isinstance(value, str):
+                value = [value]
+            if not isinstance(value, list):
+                return []
+            return [str(item).strip() for item in value if str(item).strip()][:5]
+
+        return (
+            bool(data.get("supported", False)),
+            _items(data.get("unsupported_claims")),
+            _items(data.get("arabic_errors")),
+        )
 
     def write_article(self, facts: dict) -> dict:
         prompt = "Fiche factuelle (JSON) :\n" + json.dumps(facts, ensure_ascii=False, indent=2)
@@ -428,23 +438,31 @@ class AIClient:
                 continue
 
             try:
-                supported, claims = self.audit_article(facts, article)
+                supported, claims, lang_errors = self.audit_article(facts, article)
             except Exception as exc:  # noqa: BLE001 - sans audit, on ne publie pas
                 feedback = f"audit impossible : {exc}"
                 errors.append(feedback)
                 log.warning("Audit éditorial impossible (essai %d/5) : %s", attempt, exc)
                 continue
 
-            if supported:
+            if supported and not lang_errors:
                 article["palette"] = self._normalize_palette(facts.get("palette"))
-                log.info("Audit éditorial : article soutenu par la fiche de faits")
+                log.info("Audit éditorial : article soutenu par la fiche de faits, arabe correct")
                 return article
 
-            reason = " ; ".join(claims) or "affirmation non soutenue"
+            problems: list[str] = []
+            if not supported:
+                problems.append(
+                    "passages non soutenus par la fiche : "
+                    + (" ; ".join(claims) or "affirmation non soutenue")
+                )
+            if lang_errors:
+                problems.append("fautes d'orthographe ou de grammaire arabes : " + " ; ".join(lang_errors))
+            reason = " | ".join(problems)
             feedback = (
-                "Audit éditorial — passages non soutenus par la fiche : "
+                "Audit éditorial — "
                 + reason
-                + ". Supprime ou reformule-les sans inventer, avec les seuls faits de la fiche."
+                + ". Corrige ces points sans rien inventer, avec les seuls faits de la fiche, puis renvoie tout le JSON complet."
             )
             errors.append("audit : " + reason)
             log.warning("Audit éditorial refusé (essai %d/5) : %s", attempt, reason)
