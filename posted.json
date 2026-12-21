@@ -180,5 +180,48 @@
     "photo_bottom": "outputs/webphoto_20261221_174203_1_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_174203.png"
+  },
+  {
+    "id": "https://www.lemonde.fr/politique/article/2026/12/21/projet-d-attentat-lfi-accuse-laurent-nunez-de-minimiser-les-menaces-des-personnalites-du-rn-egalement-visees-selon-marine-le-pen_6824066_823449.html",
+    "article_url": "https://www.lemonde.fr/politique/article/2026/12/21/projet-d-attentat-lfi-accuse-laurent-nunez-de-minimiser-les-menaces-des-personnalites-du-rn-egalement-visees-selon-marine-le-pen_6824066_823449.html",
+    "source": "Le Monde",
+    "source_feed": "Le Monde",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-21T18:21:44+00:00",
+    "title": "Projet d’attentat : LFI accuse Laurent Nuñez de « minimiser » les menaces ; « des personnalités du RN » également visées, selon Marine Le Pen",
+    "source_title": "Projet d’attentat : LFI accuse Laurent Nuñez de « minimiser » les menaces ; « des personnalités du RN » également visées, selon Marine Le Pen",
+    "category": "politique / sécurité",
+    "score": 78.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.lefigaro.fr/secteur/high-tech/fnac-darty-vise-par-une-cyberattaque-des-coordonnees-de-clients-susceptibles-d-etre-compromises-20261221",
+    "article_url": "https://www.lefigaro.fr/secteur/high-tech/fnac-darty-vise-par-une-cyberattaque-des-coordonnees-de-clients-susceptibles-d-etre-compromises-20261221",
+    "source": "Le Figaro",
+    "source_feed": "Le Figaro",
+    "status": "published",
+    "published_at": "2026-12-21T18:22:39+00:00",
+    "fb_post_id": "111342185251791_1144158368647137",
+    "title": "مجموعة فناك دارتي تتعرض لهجوم إلكتروني وتسريب بيانات شخصية للعملاء الاثنين",
+    "title_lines": [
+      "مجموعة فناك دارتي تتعرض لهجوم إلكتروني",
+      "وتسريب بيانات شخصية للعملاء الاثنين"
+    ],
+    "source_title": "Fnac Darty visé par une cyberattaque, des coordonnées de clients susceptibles d'être compromises",
+    "category": "consommation / numérique",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 4.6,
+    "google_matches": 1,
+    "reason": "Cyberattaque touchant de grandes enseignes en France (Fnac Darty, Ikea, E. Leclerc), impact direct sur la sécurité des données personnelles des consommateurs.",
+    "photo_top": "outputs/webphoto_20261221_182228_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_182228_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_182228.png"
   }
 ]
