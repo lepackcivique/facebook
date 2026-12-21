@@ -49,18 +49,18 @@ def build_visual_prompt(facts: dict, cfg: dict) -> str:
         cleaned = " ".join(str(item).split())
         if cleaned:
             elements.append(cleaned)
-    elements_text = "; ".join(elements[:4]) or "French tricolor flag, official building facade, symbolic objects"
 
     mood = " ".join(str(facts.get("mood") or "").split()) or "tense, dramatic, high contrast"
 
     prompt = (
-        "Premium photorealistic editorial news visual, dramatic portrait or scene for a French news story. "
-        f"MAIN SUBJECT (centered, clear and expressive): {subject}. "
-        f"CONTEXT ELEMENTS, naturally integrated around the subject: {elements_text}. "
-        f"STYLE: {mood}, cinematic lighting, deep rich colors, strong contrast, sharp focus, "
-        "realistic anatomy, natural skin texture, realistic hands, 50mm photojournalism, ultra-detailed, "
-        "vertical 4:5 composition. "
+        "Premium photorealistic editorial news portrait/illustration for a news collage. "
+        f"MAIN SUBJECT (single, iconic, centered): {subject}. "
+        "COMPOSITION: clean and minimal — one strong main subject against a simple dark, uncluttered studio or neutral background; "
+        "head-and-shoulders or medium shot, dramatic cinematic rim lighting, deep rich colors, strong contrast, sharp focus, "
+        "realistic anatomy, natural skin texture, realistic hands, 50mm photojournalism, ultra-detailed, vertical 4:5 composition. "
         f"COLOR PALETTE: {look}. "
+        "DO NOT INCLUDE microphones, podiums, nameplates, banners, signs, papers, documents, books, screens, banknotes, licence plates, "
+        "flags with writing, logos or any object that could carry writing or numbers. "
         + NO_TEXT_RULES
     )
     return prompt[:2048]
@@ -207,7 +207,7 @@ def generate_visual(ai_client, facts: dict, cfg: dict, out_dir: Path, stamp: str
                     buffer.getvalue(),
                     "image/jpeg",
                     subject=subject,
-                    elements=elements,
+                    elements=[],
                 )
             except Exception as exc:  # noqa: BLE001
                 log.warning("Contrôle du visuel IA impossible (%s) : visuel accepté", exc)

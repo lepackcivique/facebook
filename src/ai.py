@@ -42,8 +42,8 @@ Champs à produire :
 - facts : 5 à 10 puces factuelles (qui, quoi, quand, où, chiffres, causes, conséquences, contexte).
 - key_numbers : liste des chiffres, dates et montants exacts utiles (recopiés du matériau).
 - context : 2 à 3 phrases de contexte factuel.
-- visual_subject : description EN ANGLAIS du sujet visuel principal (personne publique ou rôle, objet, lieu), ex. "the French President in a dark suit, serious expression".
-- visual_elements : liste EN ANGLAIS de 3 à 6 éléments visuels concrets liés au sujet (ex. "French tricolor flag", "Élysée Palace facade", "blank official document", "plain gold coins") — aucun élément portant du texte, des chiffres ou un logo.
+- visual_subject : description EN ANGLAIS concise d'un portrait éditorial du sujet principal (personne : rôle, âge approximatif, tenue, expression ; sinon objet ou symbole iconique fort), sur fond simple — sans micros, pupitres, banderoles, panneaux, documents, écrans ni aucun élément portant du texte.
+- visual_elements : liste EN ANGLAIS de 2 à 4 accessoires symboliques simples, sans AUCUN texte, chiffre ni logo (ex. "French tricolor fabric flag", "classical stone columns", "plain gold coins", "wooden gavel", "keys") — jamais de micros, pancartes, papiers, journaux, écrans, billets ni plaques.
 - mood : ambiance EN ANGLAIS (ex. "tense, dramatic, high contrast").
 - palette : une clé parmi ["classique", "ocean", "emeraude", "ambre", "pourpre"].
 
