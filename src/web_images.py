@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import cv2
+import numpy as np
 import requests
 from PIL import Image, ImageOps
 
@@ -18,6 +20,7 @@ from .sources import SourceItem, normalize_url
 log = logging.getLogger(__name__)
 
 BING_URL = "https://www.bing.com/images/search"
+SIFT_FEATURES = cv2.SIFT_create(nfeatures=1200)
 
 KIND_BASE = {"article": 100.0, "cluster": 85.0, "bing": 65.0}
 DOCUMENT_WORDS = (
@@ -46,6 +49,7 @@ class PhotoCandidate:
     dhash: int
     image_id: str
     padded: bool = False
+    features: tuple[list, object] | None = None
 
 
 def _squash(text: str) -> str:
@@ -107,6 +111,47 @@ def _image_key(url: str) -> str:
 
 def _hamming(first: int, second: int) -> int:
     return bin(first ^ second).count("1")
+
+
+def _visual_features(image: Image.Image) -> tuple[list, object] | None:
+    try:
+        work = image.convert("RGB")
+        if max(work.size) > 900:
+            work.thumbnail((900, 900), Image.Resampling.LANCZOS)
+        gray = cv2.cvtColor(np.asarray(work), cv2.COLOR_RGB2GRAY)
+        keypoints, descriptors = SIFT_FEATURES.detectAndCompute(gray, None)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Extraction de caractéristiques visuelles impossible : %s", exc)
+        return None
+    if descriptors is None or len(keypoints) < 8:
+        return None
+    return keypoints, descriptors
+
+
+def _same_visual_photo(first: tuple[list, object] | None, second: tuple[list, object] | None) -> bool:
+    """Détecte deux recadrages/tailles d'une même photo via appariement géométrique SIFT."""
+    if not first or not second:
+        return False
+    kp1, des1 = first
+    kp2, des2 = second
+    if des1 is None or des2 is None or len(kp1) < 8 or len(kp2) < 8:
+        return False
+    matcher = cv2.BFMatcher(cv2.NORM_L2)
+    raw = matcher.knnMatch(des1, des2, k=2)
+    good = [pair[0] for pair in raw if len(pair) == 2 and pair[0].distance < 0.75 * pair[1].distance]
+    if len(good) < 12:
+        return False
+    src = np.float32([kp1[match.queryIdx].pt for match in good]).reshape(-1, 1, 2)
+    dst = np.float32([kp2[match.trainIdx].pt for match in good]).reshape(-1, 1, 2)
+    homography, mask = cv2.findHomography(src, dst, cv2.RANSAC, 4.0)
+    if homography is None or mask is None:
+        return False
+    inliers = int(mask.sum())
+    if inliers < 12:
+        return False
+    ratio = inliers / float(max(1, min(len(kp1), len(kp2))))
+    determinant = float(np.linalg.det(homography[:2, :2]))
+    return ratio >= 0.025 and 0.1 <= determinant <= 10.0
 
 
 def _article_candidates(item: SourceItem, article_data: extract.ArticleData) -> list[str]:
@@ -243,6 +288,20 @@ def _try_download_urls(
             log.info("Photo quasi identique écartée : %s", url[:95])
             continue
 
+        features = _visual_features(image)
+        visual_duplicate = next(
+            ((index, other) for index, other in enumerate(candidates) if _same_visual_photo(features, other.features)),
+            None,
+        )
+        if visual_duplicate is not None:
+            index, other = visual_duplicate
+            if other.padded and not padded:
+                log.info("Photo nette retenue à la place de la variante floue du même visuel : %s", url[:95])
+                candidates.pop(index)
+            else:
+                log.info("Photo visuellement identique (même photo recadrée) écartée : %s", url[:95])
+                continue
+
         image.thumbnail((2200, 2200), Image.Resampling.LANCZOS)
         path = out_dir / f"webphoto_{stamp}_{len(candidates) + 1}_{kind}.jpg"
         image.save(path, format="JPEG", quality=92, optimize=True)
@@ -254,8 +313,9 @@ def _try_download_urls(
                 width=width,
                 height=height,
                 dhash=fingerprint,
-                image_id=_image_key(url),
+                image_id=media_key,
                 padded=padded,
+                features=features,
             )
         )
         added += 1
@@ -326,7 +386,12 @@ def _pick_pair(candidates: list[PhotoCandidate]) -> tuple[PhotoCandidate | None,
         return only, None
     ranked = sorted(candidates, key=lambda candidate: _score(candidate, for_top=True), reverse=True)
     top = ranked[0]
-    remaining = [candidate for candidate in ranked if candidate.image_id != top.image_id]
+    remaining = [
+        candidate
+        for candidate in ranked
+        if candidate.image_id != top.image_id
+        and not _same_visual_photo(candidate.features, top.features)
+    ]
     if not remaining:
         return top, None
     bottom = max(remaining, key=lambda candidate: _score(candidate, for_top=False))
