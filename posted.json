@@ -34,5 +34,27 @@
     "fb_post_id": "111342185251791_1143773385352302",
     "title": "منحة مالية في صقلية لوقف نزيف هجرة الشباب",
     "image": "outputs/post_20261221_105035.png"
+  },
+  {
+    "id": "https://www.lefigaro.fr/faits-divers/projet-d-attaque-visant-elus-et-medias-le-procureur-antiterroriste-evoque-un-passage-a-l-acte-envisageable-a-relativement-court-terme-20261221",
+    "article_url": "https://www.lefigaro.fr/faits-divers/projet-d-attaque-visant-elus-et-medias-le-procureur-antiterroriste-evoque-un-passage-a-l-acte-envisageable-a-relativement-court-terme-20261221",
+    "source": "Le Figaro",
+    "status": "published",
+    "published_at": "2026-12-21T11:43:16+00:00",
+    "fb_post_id": "111342185251791_1143809618682012",
+    "title": "إحباط مخطط إرهابي خطير يستهدف سياسيين وإعلاميين",
+    "title_lines": [
+      "إحباط مخطط إرهابي خطير",
+      "يستهدف سياسيين وإعلاميين"
+    ],
+    "category": "sécurité / terrorisme",
+    "score": 92.0,
+    "mentions": 2.0,
+    "google_matches": 0,
+    "reason": "Sujet intérieur français fort et très chaud : le procureur antiterroriste s'exprime sur un projet d'attentat ciblant des élus et des médias en France, fort impact sur la sécurité nationale.",
+    "article_image": true,
+    "ai_visual": true,
+    "collage": true,
+    "image": "outputs/post_20261221_114304.png"
   }
 ]
