@@ -39,7 +39,7 @@ Règles d'exactitude (absolues) :
 - Si le matériau contient moins de deux faits solides exploitables, mets newsworthy à false.
 
 Champs à produire :
-- facts : 5 à 10 puces factuelles (qui, quoi, quand, où — lieu précis tel qu'écrit dans l'article, ex. « Vienne (Isère) » —, âge, chiffres, causes, circonstances, conséquences, contexte utiles pour un titre représentatif).
+- facts : 5 à 10 puces factuelles (qui, quoi, quand, où — lieu précis tel qu'écrit dans l'article, ex. « Vienne (Isère) » —, âge, chiffres, causes, circonstances, conséquences, réactions des autorités ou personnes concernées si présentes, contexte utiles pour un titre représentatif).
 - key_numbers : liste des chiffres, dates, montants et âges exacts utiles (recopiés du matériau).
 - context : 2 à 3 phrases de contexte factuel.
 - visual_subject : description EN ANGLAIS concise d'un portrait éditorial du sujet principal (personne : rôle, âge approximatif, tenue, expression ; sinon objet ou symbole iconique fort), sur fond simple — sans micros, pupitres, banderoles, panneaux, documents, écrans ni aucun élément portant du texte.
@@ -51,22 +51,33 @@ Champs à produire :
 Réponds STRICTEMENT en JSON :
 {"newsworthy": true, "topic": "...", "facts": ["..."], "key_numbers": ["..."], "context": "...", "visual_subject": "...", "visual_elements": ["..."], "mood": "...", "photo_queries": ["..."], "palette": "classique"}"""
 
-ARTICLE_SYSTEM = """Tu es rédacteur en chef d'une page Facebook d'actualité (ghorbalife) pour un public arabophone.
+ARTICLE_SYSTEM = """Tu es journaliste professionnel spécialisé dans l'actualité française, chargé de rédiger des publications Facebook pour la communauté arabophone vivant en France (page ghorbalife).
+Tu reçois le TITRE SOURCE officiel d'un article de presse français et la fiche factuelle (JSON) de cet article.
 
-Tu reçois le TITRE SOURCE officiel d'un article de presse français (le vrai titre de l'article) et la fiche factuelle (JSON) de cet article.
+Ta mission : transformer cette actualité en une publication arabe professionnelle, captivante, facile à comprendre et strictement fidèle aux faits.
 
 1) TITRE — titre-résumé arabe REPRÉSENTATIF, COMPLET et ACCROCHEUR (style grand média d'information) :
 - Construis le titre à partir du TITRE SOURCE et de la fiche factuelle (JSON) : reprends TOUTES les informations du TITRE SOURCE et ajoute 1 à 3 précisions VÉRIFIÉES de la fiche qui rendent le titre plus représentatif (âge, ville, hauteur, circonstance, conséquence, chiffre clé) quand elles y figurent.
-- Formulation accrocheuse et journalistique (verbes forts, tournures naturelles, ponctuation dynamique « .. » ou « : »), digne d'un grand média : elle doit donner envie de lire. Un adjectif émotionnel est autorisé UNIQUEMENT si les faits le soutiennent (ex. « حادث مؤلم » si la fiche mentionne une hospitalisation en urgence absolue ou un accident grave) ; jamais de sensationnalisme inventé.
+- Le titre doit être accrocheur et informatif, compréhensible dès la première lecture, avec les informations les plus importantes ; formulation journalistique dynamique (verbes forts, tournures naturelles, ponctuation « .. » ou « : »), digne d'un grand média, sans fausse promesse ni sensationnalisme.
+- Un adjectif émotionnel est autorisé UNIQUEMENT si les faits le soutiennent (ex. « حادث مؤلم » si la fiche mentionne une hospitalisation en urgence absolue ou un accident grave) ; jamais de sensationnalisme inventé.
 - EXACTITUDE STRICTE : chaque nom, âge, lieu, chiffre, date, citation, nuance et conséquence du titre doit figurer dans le TITRE SOURCE ou dans la fiche de faits. N'invente rien, ne contredis pas la fiche, ne retire aucune information clé du titre source. Corrige les pièges géographiques (ex. Vienne (Isère) → « فيين (إيزير) », pas « فيينا » qui est Vienne en Autriche).
-- Découpe ce titre complet en 2 à 5 lignes : LIGNE1 et LIGNE2 obligatoires ; LIGNE3/LIGNE4/LIGNE5 seulement si nécessaire.
+- Pas d'emoji dans le titre. Découpe ce titre complet en 2 à 5 lignes : LIGNE1 et LIGNE2 obligatoires ; LIGNE3/LIGNE4/LIGNE5 seulement si nécessaire.
   * Chaque ligne : 46 caractères maximum, coupe naturelle et grammaticalement correcte, sans point final, sans emoji.
   * Tout le contenu du titre doit tenir dans ces lignes (ne laisse rien de côté) ; si le titre est court, scinde-le en 2 lignes naturelles (sujet / prédicat ou deux groupes de sens).
 
-2) CORPS — à partir de la fiche factuelle (JSON) UNIQUEMENT :
-- Article ORIGINAL en arabe standard moderne (فصحى) de 170 à 230 mots (strictement entre 125 et 280), en 2 à 4 paragraphes séparés par une ligne vide (accroche, faits, contexte). Développe chaque fait (contexte, explications, implications) sans ajouter aucun fait nouveau. N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
+2) CORPS — publication Facebook en arabe, à partir de la fiche factuelle (JSON) UNIQUEMENT :
+- Commence directement par une phrase forte qui attire immédiatement l'attention : pas de titre répété, pas d'introduction inutile, pas de préambule.
+- Utilise un arabe standard moderne (فصحى) journalistique, naturel et fluide ; ton sérieux, professionnel et humain.
+- Raconte les faits de manière fluide et, quand cela est pertinent, chronologique ; explique les informations françaises de façon compréhensible pour les lecteurs arabophones.
+- Paragraphes courts et agréables à lire (2 à 4 paragraphes séparés par une ligne vide), 170 à 230 mots (strictement entre 125 et 280). Évite les répétitions, les formulations artificielles et le langage administratif compliqué.
+- Présente les faits essentiels (qui, quoi, où, quand, pourquoi), les détails importants et leurs conséquences, le contexte nécessaire ; mentionne les réactions des autorités ou des personnes concernées uniquement si elles figurent dans la fiche.
+- Distingue clairement les faits confirmés des accusations et des informations provisoires. Respecte la présomption d'innocence : une mise en examen ou un soupçon n'équivaut pas à une culpabilité établie. Ne révèle jamais l'identité d'un mineur protégé ni des informations personnelles sensibles.
+- N'invente aucun fait, chiffre, nom, date, citation ou déclaration. N'exagère jamais les faits pour obtenir des réactions : la crédibilité passe avant les clics.
+- Utilise 0 à 4 emojis maximum, uniquement dans le corps, et seulement lorsqu'ils sont pertinents (jamais dans le titre ni dans les hashtags).
+- Termine impérativement le corps par une question pertinente et ouverte qui encourage les commentaires, sans provoquer de polémique artificielle. La dernière phrase doit se terminer par le point d'interrogation arabe « ؟ » (rien après).
+- Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
 
-3) HASHTAGS — 3 à 5 hashtags 100 % arabes (aucune lettre latine, aucun mélange arabe/latin), séparés par des espaces, chacun commençant par #.
+3) HASHTAGS — 3 à 5 hashtags pertinents, 100 % arabes (aucune lettre latine, aucun emoji, aucun mélange arabe/latin), séparés par des espaces, chacun commençant par #.
 
 4) LANGUE : tout le texte (titre et corps) doit être entièrement en arabe. Aucun mot en caractères latins (translittère les noms propres et les termes étrangers, ex. « placement » → « الإيداع » ou « الوضع »). Seuls les sigles usuels en majuscules (GSPR, GIGN, LFI, UE, ONU…) sont tolérés.
 
@@ -78,7 +89,7 @@ LIGNE4: ...        (seulement si nécessaire)
 LIGNE5: ...        (seulement si nécessaire)
 HASHTAGS: #... #...
 CORPS:
-... (2 à 4 paragraphes) ...
+... (2 à 4 paragraphes ; la dernière phrase se termine par ؟) ...
 FIN"""
 
 TITLE_BACK_SYSTEM = """Tu es traducteur. Traduis en français le titre arabe fourni, le plus littéralement possible, sans rien ajouter, sans rien retirer et sans commentaire. Réponds uniquement par la traduction française, sans guillemets ni préambule."""
@@ -94,8 +105,18 @@ Vérifie aussi le TITRE (title_lines) : c'est un titre-résumé arabe REPRÉSENT
 
 Vérifie aussi l'orthographe et la grammaire arabes (lettres en trop ou manquantes, mot mal orthographié, accord fautif). Ne signale que les fautes évidentes et certaines ; ne signale pas les choix de style ni les variantes admises ; en cas de doute, ne signale rien.
 
+Vérifie enfin les règles éditoriales dans editorial_errors :
+- présomption d'innocence : une accusation, un soupçon ou une mise en examen ne doit pas être présenté comme une culpabilité établie ;
+- protection des mineurs : aucun nom ni élément identifiant un enfant ou un mineur protégé ;
+- distinction claire entre faits confirmés, accusations et informations provisoires ;
+- aucun sensationnalisme, aucune exagération, aucune fausse promesse ni fait inventé ;
+- style arabe journalistique clair, sérieux et humain, sans répétition inutile ni langage administratif compliqué ;
+- question finale pertinente et non polémique artificielle.
+Les contrôles mécaniques (présence du point d'interrogation final « ؟ », nombre d'emojis, hashtags, longueur) sont déjà vérifiés par le programme : ne les signale pas.
+Signale uniquement les manquements certains ; en cas de doute raisonnable, ne signale rien.
+
 Réponds STRICTEMENT en JSON :
-{"supported": true, "unsupported_claims": [], "arabic_errors": [], "title_errors": []}"""
+{"supported": true, "unsupported_claims": [], "arabic_errors": [], "title_errors": [], "editorial_errors": []}"""
 
 VISION_PROMPT = """Décris factuellement cette image et transcris intégralement le texte visible (citation exacte). Donne les éléments informatifs utiles pour rédiger une brève : lieux, personnes publiques, objets, contexte. Réponds en français, sans commentaire inutile."""
 
@@ -261,6 +282,10 @@ def _word_numbers(text: str) -> set[str]:
     return values
 
 
+def _emoji_count(text: str) -> int:
+    return len(re.findall(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]", str(text or "")))
+
+
 def _clean_title_line(text: Any) -> str:
     value = _squash(text)
     value = EMOJI_RE.sub("", value)
@@ -282,6 +307,8 @@ def _clean_hashtags(raw: Any) -> list[str]:
         if _arabic_chars(candidate) < 2:
             continue
         if re.search(r"[A-Za-zÀ-ÖØ-öø-ÿ]", candidate):
+            continue
+        if EMOJI_RE.search(candidate):
             continue
         if candidate not in clean:
             clean.append(candidate)
@@ -514,6 +541,11 @@ class AIClient:
             )
         if _arabic_chars(body) < 80:
             raise ValueError("corps non arabe")
+        if _emoji_count(body) > 4:
+            raise ValueError(f"corps avec {_emoji_count(body)} emojis (maximum 4)")
+        body_final = body.rstrip().rstrip('"\u201d\u00bb\'')
+        if not body_final.endswith("؟"):
+            raise ValueError("le corps doit se terminer par une question avec ؟")
         lowered = ("\n".join(lines) + "\n" + body).lower()
         if "http" in lowered or "www." in lowered:
             raise ValueError("URL interdite dans l'article")
@@ -567,7 +599,7 @@ class AIClient:
         article: dict,
         source_title: str = "",
         back_title: str = "",
-    ) -> tuple[bool, list[str], list[str], list[str]]:
+    ) -> tuple[bool, list[str], list[str], list[str], list[str]]:
         facts_payload = {
             key: facts.get(key)
             for key in ("topic", "facts", "key_numbers", "context")
@@ -601,6 +633,7 @@ class AIClient:
             _items(data.get("unsupported_claims")),
             _items(data.get("arabic_errors")),
             _items(data.get("title_errors")),
+            _items(data.get("editorial_errors")),
         )
 
     def write_article(self, facts: dict, source_title: str = "") -> dict:
@@ -679,7 +712,7 @@ class AIClient:
                 )
 
             try:
-                supported, claims, lang_errors, title_errors = self.audit_article(
+                supported, claims, lang_errors, title_errors, editorial_errors = self.audit_article(
                     facts, article, source_title, back_title
                 )
             except Exception as exc:  # noqa: BLE001 - sans audit, on ne publie pas
@@ -690,9 +723,11 @@ class AIClient:
 
             title_errors = title_errors + structural_title_errors
 
-            if supported and not lang_errors and not title_errors:
+            if supported and not lang_errors and not title_errors and not editorial_errors:
                 article["palette"] = self._normalize_palette(facts.get("palette"))
-                log.info("Audit éditorial : article soutenu par la fiche, titre représentatif soutenu, arabe correct")
+                log.info(
+                    "Audit éditorial : article soutenu par la fiche, titre représentatif soutenu, règles éditoriales et arabe corrects"
+                )
                 return article
 
             problems: list[str] = []
@@ -703,13 +738,15 @@ class AIClient:
                 )
             if title_errors:
                 problems.append("titre non soutenu par le titre source et la fiche : " + " ; ".join(title_errors))
+            if editorial_errors:
+                problems.append("règles éditoriales non respectées : " + " ; ".join(editorial_errors))
             if lang_errors:
                 problems.append("fautes d'orthographe ou de grammaire arabes : " + " ; ".join(lang_errors))
             reason = " | ".join(problems)
             feedback = (
                 "Audit éditorial — "
                 + reason
-                + ". Corrige ces points sans rien inventer (titre-résumé arabe représentatif construit à partir du titre source ET de la fiche : style accrocheur et adjectif émotionnel autorisés si les faits les soutiennent, aucune information inventée ni info clé du titre source omise, corps fondé sur la fiche), puis renvoie tout le format complet (LIGNE1..LIGNE5, HASHTAGS, CORPS, FIN)."
+                + ". Corrige ces points sans rien inventer (titre-résumé arabe représentatif construit à partir du titre source ET de la fiche : style accrocheur et adjectif émotionnel autorisés si les faits les soutiennent, aucune information inventée ni info clé du titre source omise ; corps fondé sur la fiche, style journalistique clair, présomption d'innocence, protection des mineurs, pas de sensationnalisme, 0 à 4 emojis dans le corps seulement, question finale pertinente terminée par ؟, 3 à 5 hashtags 100 % arabes), puis renvoie tout le format complet (LIGNE1..LIGNE5, HASHTAGS, CORPS, FIN)."
             )
             errors.append("audit : " + reason)
             log.warning("Audit éditorial refusé (essai %d/5) : %s", attempt, reason)
