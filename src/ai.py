@@ -207,7 +207,10 @@ class AIClient:
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
         if not api_key:
             raise AIError("GEMINI_API_KEY manquant")
-        self.client = genai.Client(api_key=api_key)
+        self.client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(timeout=60_000),
+        )
         self.text_models = list(cfg.get("ai", {}).get("text_models") or ["gemini-3.5-flash"])
         self.image_models = list(cfg.get("ai", {}).get("image_models") or [])
         self.article_min_words = int(cfg.get("ai", {}).get("article_min_words", 150))

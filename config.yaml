@@ -5,8 +5,9 @@ source:
   max_per_run: 1
 
 ai:
+  # gemini-3.5-flash-lite : rapide et fiable sur le palier gratuit.
+  # (gemini-3.5-flash a des latences de plusieurs minutes / 503 dans ce contexte.)
   text_models:
-    - "gemini-3.5-flash"
     - "gemini-3.5-flash-lite"
   # Le palier gratuit Gemini n'a aucun quota pour les modèles image (HTTP 429, limite 0).
   # On laisse donc cette liste vide : le fond est généré par Pollinations (Flux, gratuit).
