@@ -99,7 +99,10 @@ def _image_key(url: str) -> str:
         else:
             tokens = re.findall(r"[A-Za-z0-9_-]{18,}", path)
             identifier = max(tokens, key=len) if tokens else path.rsplit("/", 1)[-1]
-    return f"{parts.netloc.lower()}/{identifier.lower()}"
+    host = parts.netloc.lower().split("@")[-1].split(":")[0]
+    labels = [label for label in host.split(".") if label]
+    base_host = ".".join(labels[-2:]) if len(labels) >= 2 else host
+    return f"{base_host}/{identifier.lower()}"
 
 
 def _hamming(first: int, second: int) -> int:
