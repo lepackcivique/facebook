@@ -124,5 +124,33 @@
     "photo_bottom": "outputs/webphoto_20261221_132559_6_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_132559.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/faits-divers/ce-que-l-on-sait-des-violences-dans-le-morbihan-apres-le-placement-par-la-justice-d-un-enfant-de-la-communaute-des-gens-du-voyage_8338380.html#xtor=RSS-3-%5Bfrance%5D",
+    "article_url": "https://www.franceinfo.fr/faits-divers/ce-que-l-on-sait-des-violences-dans-le-morbihan-apres-le-placement-par-la-justice-d-un-enfant-de-la-communaute-des-gens-du-voyage_8338380.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo France",
+    "status": "published",
+    "published_at": "2026-12-21T14:06:43+00:00",
+    "fb_post_id": "111342185251791_1143941942002113",
+    "title": "تفاصيل أعمال العنف في موربيهان إثر وضع طفل يبلغ من العمر تسعة أعوام من مجتمع الترحال بقرار من القضاء",
+    "title_lines": [
+      "تفاصيل أعمال العنف في موربيهان",
+      "إثر وضع طفل يبلغ من العمر تسعة أعوام",
+      "من مجتمع الترحال بقرار من القضاء"
+    ],
+    "source_title": "Ce que l'on sait des violences dans le Morbihan après le placement par la justice d'un enfant de la communauté des gens du voyage",
+    "category": "fait divers / société",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 2.6,
+    "google_matches": 1,
+    "reason": "Sujet d'actualité intérieure française touchant aux tensions locales et à la protection de l'enfance, fort impact sur la vie quotidienne et l'ordre public.",
+    "photo_top": "outputs/webphoto_20261221_140633_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_140633_2_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_140633.png"
   }
 ]
