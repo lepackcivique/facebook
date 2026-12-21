@@ -334,5 +334,50 @@
     "photo_bottom": "outputs/webphoto_20261221_210211_3_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_210211.png"
+  },
+  {
+    "id": "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
+    "article_url": "https://www.lemonde.fr/pixels/article/2026/12/21/cyberattaque-contre-la-commission-de-la-carte-de-presse-les-informations-personnelles-de-milliers-de-journalistes-divulguees_6824125_4408996.html",
+    "source": "Le Monde",
+    "source_feed": "Le Monde",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-21T21:41:56+00:00",
+    "title": "Cyberattaque contre la Commission de la carte de presse : les informations personnelles de milliers de journalistes divulguées",
+    "source_title": "Cyberattaque contre la Commission de la carte de presse : les informations personnelles de milliers de journalistes divulguées",
+    "category": "numérique / sécurité",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/soumission-chimique-le-mari-de-la-britannique-joanne-young-condamne-a-la-prison-a-vie_8339096.html#xtor=RSS-3-%5Bsociete%5D",
+    "article_url": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/soumission-chimique-le-mari-de-la-britannique-joanne-young-condamne-a-la-prison-a-vie_8339096.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Société",
+    "status": "published",
+    "published_at": "2026-12-21T21:42:49+00:00",
+    "fb_post_id": "111342185251791_1144283418634632",
+    "title": "السجن المؤبد لزوج بريطاني درب زوجته وسهل الاعتداء عليها مدة أربعة عشر عاماً في قضية صدمت الرأي العام وشابهت محاكمة مازان الشهيرة في فرنسا",
+    "title_lines": [
+      "السجن المؤبد لزوج بريطاني درب زوجته",
+      "وسهل الاعتداء عليها مدة أربعة عشر عاماً",
+      "في قضية صدمت الرأي العام وشابهت",
+      "محاكمة مازان الشهيرة في فرنسا"
+    ],
+    "source_title": "Soumission chimique : le mari de la Britannique Joanne Young condamné à la prison à vie",
+    "category": "faits divers / justice",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 6.6,
+    "google_matches": 1,
+    "reason": "Procès et condamnation historique pour soumission chimique en Grande-Bretagne (affaire écho aux viols de Mazan), très suivie en France.",
+    "photo_top": "outputs/webphoto_20261221_214225_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_214225_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_214225.png"
   }
 ]
