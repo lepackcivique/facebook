@@ -63,7 +63,7 @@
   }
   .title-band {
     position: relative; z-index: 4; overflow: hidden;
-    background: var(--banner); padding: 14px 24px 16px;
+    background: var(--banner); padding: 18px 24px 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .38);
   }
   .title-band::before {
@@ -73,12 +73,12 @@
       rgba(255, 255, 255, 0) 36%,
       rgba(0, 0, 0, .20) 100%);
   }
-  #title { position: relative; display: flex; flex-direction: column; gap: 0; width: 100%; direction: rtl; }
+  #title { position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%; direction: rtl; }
   .tline {
     display: block; width: 100%; white-space: nowrap; direction: rtl; text-align: center;
-    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: var(--title-size); line-height: 1.18;
+    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: var(--title-size); line-height: 1.42;
     -webkit-text-stroke: var(--title-stroke) #05070c; paint-order: stroke fill;
-    filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .5)) drop-shadow(0 8px 18px rgba(0, 0, 0, .5));
+    filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .52)) drop-shadow(0 8px 16px rgba(0, 0, 0, .45));
   }
   .tline.white { color: #ffffff; }
   .tline.accent { color: var(--accent); }
@@ -113,11 +113,11 @@
       const title = document.getElementById('title');
       const lines = Array.from(document.querySelectorAll('#title .tline'));
       const minSize = 42;
-      const initialSizes = { 2: 90, 3: 80, 4: 70, 5: 60 };
-      let titleSize = initialSizes[lines.length] || 72;
+      const initialSizes = { 2: 86, 3: 76, 4: 66, 5: 56 };
+      let titleSize = initialSizes[lines.length] || 70;
       const apply = () => {
         root.style.setProperty('--title-size', titleSize + 'px');
-        root.style.setProperty('--title-stroke', Math.max(7, Math.round(titleSize * 0.15)) + 'px');
+        root.style.setProperty('--title-stroke', Math.max(6, Math.round(titleSize * 0.11)) + 'px');
       };
       const textWidth = (element) => {
         const range = document.createRange();

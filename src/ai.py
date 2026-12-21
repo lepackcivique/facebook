@@ -39,8 +39,8 @@ Règles d'exactitude (absolues) :
 - Si le matériau contient moins de deux faits solides exploitables, mets newsworthy à false.
 
 Champs à produire :
-- facts : 5 à 10 puces factuelles (qui, quoi, quand, où, chiffres, causes, conséquences, contexte).
-- key_numbers : liste des chiffres, dates et montants exacts utiles (recopiés du matériau).
+- facts : 5 à 10 puces factuelles (qui, quoi, quand, où — lieu précis tel qu'écrit dans l'article, ex. « Vienne (Isère) » —, âge, chiffres, causes, circonstances, conséquences, contexte utiles pour un titre représentatif).
+- key_numbers : liste des chiffres, dates, montants et âges exacts utiles (recopiés du matériau).
 - context : 2 à 3 phrases de contexte factuel.
 - visual_subject : description EN ANGLAIS concise d'un portrait éditorial du sujet principal (personne : rôle, âge approximatif, tenue, expression ; sinon objet ou symbole iconique fort), sur fond simple — sans micros, pupitres, banderoles, panneaux, documents, écrans ni aucun élément portant du texte.
 - visual_elements : liste EN ANGLAIS de 2 à 4 accessoires symboliques simples, sans AUCUN texte, chiffre ni logo (ex. "French tricolor fabric flag", "classical stone columns", "plain gold coins", "wooden gavel", "keys") — jamais de micros, pancartes, papiers, journaux, écrans, billets ni plaques.
@@ -55,13 +55,13 @@ ARTICLE_SYSTEM = """Tu es rédacteur en chef d'une page Facebook d'actualité (g
 
 Tu reçois le TITRE SOURCE officiel d'un article de presse français (le vrai titre de l'article) et la fiche factuelle (JSON) de cet article.
 
-1) TITRE — traduction arabe FIDÈLE, COMPLÈTE et ACCROCHEUSE du TITRE SOURCE (style grand média d'information) :
-- Traduis le TITRE SOURCE intégralement : garde TOUS les faits, noms, lieux, chiffres, dates, citations et nuances (« notamment », « une première », « mis en examen » → « قيد التحقيق »/« إحالة على التحقيق » et non « توجيه الاتهام »).
-- Formulation accrocheuse et journalistique (verbes forts, tournures naturelles, ponctuation dynamique « .. » ou « : »), digne d'un grand média : elle doit donner envie de lire — MAIS le contenu informationnel reste STRICTEMENT identique au titre source.
-- INTERDIT : ajouter un contexte, un chiffre, un lieu, un âge, une date, une nationalité ou une précision absents du TITRE SOURCE (même si c'est vrai dans l'article, ex. ne jamais ajouter « depuis le début de la guerre » ni « français » si le titre source dit seulement « un ministre des Affaires étrangères ») ; retirer une information ; déformer une nuance, une causalité ou un degré de certitude ; ajouter un adjectif subjectif non porté par le titre.
+1) TITRE — titre-résumé arabe REPRÉSENTATIF, COMPLET et ACCROCHEUR (style grand média d'information) :
+- Construis le titre à partir du TITRE SOURCE et de la fiche factuelle (JSON) : reprends TOUTES les informations du TITRE SOURCE et ajoute 1 à 3 précisions VÉRIFIÉES de la fiche qui rendent le titre plus représentatif (âge, ville, hauteur, circonstance, conséquence, chiffre clé) quand elles y figurent.
+- Formulation accrocheuse et journalistique (verbes forts, tournures naturelles, ponctuation dynamique « .. » ou « : »), digne d'un grand média : elle doit donner envie de lire. Un adjectif émotionnel est autorisé UNIQUEMENT si les faits le soutiennent (ex. « حادث مؤلم » si la fiche mentionne une hospitalisation en urgence absolue ou un accident grave) ; jamais de sensationnalisme inventé.
+- EXACTITUDE STRICTE : chaque nom, âge, lieu, chiffre, date, citation, nuance et conséquence du titre doit figurer dans le TITRE SOURCE ou dans la fiche de faits. N'invente rien, ne contredis pas la fiche, ne retire aucune information clé du titre source. Corrige les pièges géographiques (ex. Vienne (Isère) → « فيين (إيزير) », pas « فيينا » qui est Vienne en Autriche).
 - Découpe ce titre complet en 2 à 5 lignes : LIGNE1 et LIGNE2 obligatoires ; LIGNE3/LIGNE4/LIGNE5 seulement si nécessaire.
   * Chaque ligne : 46 caractères maximum, coupe naturelle et grammaticalement correcte, sans point final, sans emoji.
-  * Tout le titre source doit être traduit dans ces lignes (ne laisse rien de côté) ; si la traduction tient en une seule ligne, scinde-la en 2 lignes naturelles (sujet / prédicat ou deux groupes de sens) sans changer les mots.
+  * Tout le contenu du titre doit tenir dans ces lignes (ne laisse rien de côté) ; si le titre est court, scinde-le en 2 lignes naturelles (sujet / prédicat ou deux groupes de sens).
 
 2) CORPS — à partir de la fiche factuelle (JSON) UNIQUEMENT :
 - Article ORIGINAL en arabe standard moderne (فصحى) de 170 à 230 mots (strictement entre 125 et 280), en 2 à 4 paragraphes séparés par une ligne vide (accroche, faits, contexte). Développe chaque fait (contexte, explications, implications) sans ajouter aucun fait nouveau. N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
@@ -87,7 +87,10 @@ AUDIT_SYSTEM = """Tu es vérificateur d'exactitude pour une page d'actualité.
 Compare l'article proposé à la fiche factuelle. Chaque fait important, chiffre, nom, date, lieu et causalité du corps de l'article doit être soutenu par la fiche.
 Les reformulations, les transitions et les formulations générales sont acceptées si elles ne déforment pas les faits. Ne refuse que les affirmations factuelles clairement absentes de la fiche ou contredites par elle. En cas de doute raisonnable, considère le passage comme soutenu (supported = true).
 
-Vérifie aussi la FIDÉLITÉ DU TITRE : les title_lines doivent être la traduction arabe COMPLÈTE et FIDÈLE du TITRE SOURCE fourni (mêmes informations, mêmes noms, chiffres, lieux, nuances, rien d'ajouté, rien d'omis, rien de déformé). Une formulation accrocheuse est acceptée tant que le contenu informationnel est identique. Utilise la TRADUCTION INVERSE (retraduction française du titre arabe) pour repérer tout ajout ou manque : par exemple, un contexte absent du TITRE SOURCE ( « depuis le début de la guerre », un chiffre, un lieu, un âge) est une erreur à signaler dans title_errors. Signale aussi tout élément du titre source non repris. En cas de doute raisonnable, ne signale rien.
+Vérifie aussi le TITRE (title_lines) : c'est un titre-résumé arabe REPRÉSENTATIF construit à partir du TITRE SOURCE et de la FICHE FACTUELLE.
+- Chaque information du titre (nom, âge, lieu, chiffre, date, nuance, conséquence) doit être soutenue par le TITRE SOURCE OU par la fiche factuelle. Signale dans title_errors tout élément absent des deux (contexte, chiffre, âge ou lieu inventé), toute contradiction avec eux, ou toute information clé du TITRE SOURCE omise.
+- Une formulation accrocheuse, une reformulation et un adjectif émotionnel sont acceptés si le fond est exact et que l'adjectif est soutenu par la fiche (ex. « حادث مؤلم » avec une hospitalisation en urgence absolue).
+- Utilise la TRADUCTION INVERSE (retraduction française du titre arabe) pour repérer les ajouts non soutenus. Vérifie aussi les confusions géographiques (ex. Vienne (Isère) ≠ Vienne/Autriche). En cas de doute raisonnable, ne signale rien.
 
 Vérifie aussi l'orthographe et la grammaire arabes (lettres en trop ou manquantes, mot mal orthographié, accord fautif). Ne signale que les fautes évidentes et certaines ; ne signale pas les choix de style ni les variantes admises ; en cas de doute, ne signale rien.
 
@@ -532,12 +535,12 @@ class AIClient:
         )
         source_title_text = str(source_title or "")
         allowed_body = _numbers(facts_text) | _word_numbers(facts_text)
-        allowed_title = _numbers(source_title_text) | (_word_numbers(source_title_text) - {"1"})
+        allowed_title = allowed_body | _numbers(source_title_text) | (_word_numbers(source_title_text) - {"1"})
 
         unknown_title = sorted(_numbers(" ".join(lines)) - allowed_title)
         if unknown_title:
             raise ValueError(
-                "chiffres du titre absents du titre source : " + ", ".join(unknown_title)
+                "chiffres du titre absents du titre source et de la fiche : " + ", ".join(unknown_title)
             )
         unknown_body = sorted(_numbers(body) - allowed_body)
         if unknown_body:
@@ -603,7 +606,7 @@ class AIClient:
     def write_article(self, facts: dict, source_title: str = "") -> dict:
         facts_json = json.dumps(facts, ensure_ascii=False, indent=2)
         prompt = (
-            "TITRE SOURCE officiel (français — à traduire intégralement et fidèlement en arabe) :\n"
+            "TITRE SOURCE officiel (français — base du titre-résumé arabe, à enrichir uniquement avec les faits vérifiés de la fiche) :\n"
             + (str(source_title or facts.get("topic") or "").strip())
             + "\n\nFiche factuelle (JSON) :\n"
             + facts_json
@@ -643,13 +646,25 @@ class AIClient:
                 log.warning("Retraduction du titre impossible (essai %d/5) : %s", attempt, exc)
                 continue
 
-            structural_title_errors: list[str] = []
+            facts_text_for_title = json.dumps(
+                {
+                    "topic": facts.get("topic", ""),
+                    "facts": facts.get("facts", []),
+                    "key_numbers": facts.get("key_numbers", []),
+                    "context": facts.get("context", ""),
+                },
+                ensure_ascii=False,
+            )
             source_numbers = _numbers(source_title) | (_word_numbers(source_title) - {"1"})
+            facts_numbers = _numbers(facts_text_for_title) | (_word_numbers(facts_text_for_title) - {"1"})
+            supported_numbers = source_numbers | facts_numbers
             back_numbers = _numbers(back_title) | (_word_numbers(back_title) - {"1"})
-            extra_numbers = sorted(back_numbers - source_numbers)
+
+            structural_title_errors: list[str] = []
+            extra_numbers = sorted(back_numbers - supported_numbers)
             if extra_numbers:
                 structural_title_errors.append(
-                    "chiffres ajoutés au titre (retraduction) : " + ", ".join(extra_numbers)
+                    "chiffres ajoutés au titre, absents du titre source et de la fiche : " + ", ".join(extra_numbers)
                 )
             missing_numbers = sorted(source_numbers - back_numbers)
             if missing_numbers:
@@ -657,8 +672,11 @@ class AIClient:
                     "chiffres du titre source absents de la retraduction : " + ", ".join(missing_numbers)
                 )
             demonym_re = re.compile(r"\b(fran[cç]ais(?:e|s|es)?|french)\b", re.IGNORECASE)
-            if demonym_re.search(back_title) and not demonym_re.search(str(source_title or "")):
-                structural_title_errors.append("nationalité ajoutée au titre (absente du titre source)")
+            support_text = str(source_title or "") + "\n" + facts_text_for_title
+            if demonym_re.search(back_title) and not demonym_re.search(support_text):
+                structural_title_errors.append(
+                    "nationalité ajoutée au titre, absente du titre source et de la fiche"
+                )
 
             try:
                 supported, claims, lang_errors, title_errors = self.audit_article(
@@ -674,7 +692,7 @@ class AIClient:
 
             if supported and not lang_errors and not title_errors:
                 article["palette"] = self._normalize_palette(facts.get("palette"))
-                log.info("Audit éditorial : article soutenu par la fiche, titre source fidèle, arabe correct")
+                log.info("Audit éditorial : article soutenu par la fiche, titre représentatif soutenu, arabe correct")
                 return article
 
             problems: list[str] = []
@@ -684,14 +702,14 @@ class AIClient:
                     + (" ; ".join(claims) or "affirmation non soutenue")
                 )
             if title_errors:
-                problems.append("titre non fidèle au titre source : " + " ; ".join(title_errors))
+                problems.append("titre non soutenu par le titre source et la fiche : " + " ; ".join(title_errors))
             if lang_errors:
                 problems.append("fautes d'orthographe ou de grammaire arabes : " + " ; ".join(lang_errors))
             reason = " | ".join(problems)
             feedback = (
                 "Audit éditorial — "
                 + reason
-                + ". Corrige ces points sans rien inventer (titre = traduction arabe complète et fidèle du titre source, style accrocheur autorisé sans ajout ni omission, corps fondé sur la fiche), puis renvoie tout le format complet (LIGNE1..LIGNE5, HASHTAGS, CORPS, FIN)."
+                + ". Corrige ces points sans rien inventer (titre-résumé arabe représentatif construit à partir du titre source ET de la fiche : style accrocheur et adjectif émotionnel autorisés si les faits les soutiennent, aucune information inventée ni info clé du titre source omise, corps fondé sur la fiche), puis renvoie tout le format complet (LIGNE1..LIGNE5, HASHTAGS, CORPS, FIN)."
             )
             errors.append("audit : " + reason)
             log.warning("Audit éditorial refusé (essai %d/5) : %s", attempt, reason)
