@@ -379,5 +379,33 @@
     "photo_bottom": "outputs/webphoto_20261221_214225_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_214225.png"
+  },
+  {
+    "id": "https://www.bfmtv.com/police-justice/placement-d-un-enfant-des-gens-du-voyage-la-famille-de-denzel-annonce-qu-il-va-etre-confie-a-sa-grand-mere_AV-202612210651.html",
+    "article_url": "https://www.bfmtv.com/police-justice/placement-d-un-enfant-des-gens-du-voyage-la-famille-de-denzel-annonce-qu-il-va-etre-confie-a-sa-grand-mere_AV-202612210651.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "published",
+    "published_at": "2026-12-21T22:22:30+00:00",
+    "fb_post_id": "111342185251791_1144307005298940",
+    "title": "قضية الطفل دينزل البالغ من العمر 9 سنوات عائلته تعلن تسليمه المؤقت لجدته في موربيهان بعد احتجاجات واسعة للغجر في بريتاني",
+    "title_lines": [
+      "قضية الطفل دينزل البالغ من العمر 9 سنوات",
+      "عائلته تعلن تسليمه المؤقت لجدته في موربيهان",
+      "بعد احتجاجات واسعة للغجر في بريتاني"
+    ],
+    "source_title": "Placement d'un enfant des gens du voyage: la famille de Denzel annonce qu'il va être confié à sa grand-mère",
+    "category": "faits divers / justice",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 6.6,
+    "google_matches": 1,
+    "reason": "Même actualité forte sur l'enfant Denzel avec un angle précis sur la décision judiciaire et le retour dans la famille.",
+    "photo_top": "outputs/webphoto_20261221_222203_1_cluster.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_222203_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_222203.png"
   }
 ]
