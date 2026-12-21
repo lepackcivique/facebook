@@ -89,12 +89,16 @@ def _image_key(url: str) -> str:
     except ValueError:
         return str(url).lower()
     path = parts.path
-    match = re.search(r"/pictures/([^/]+)/", path, re.IGNORECASE)
-    if match:
-        identifier = match.group(1)
+    dated_hash = re.search(r"/20\d{2}/\d{2}/\d{2}/([0-9a-fA-F]{16,})(?:\.[^/]*)?$", path)
+    if dated_hash:
+        identifier = dated_hash.group(1)
     else:
-        tokens = re.findall(r"[A-Za-z0-9_-]{18,}", path)
-        identifier = max(tokens, key=len) if tokens else path.rsplit("/", 1)[-1]
+        match = re.search(r"/pictures/([^/]+)/", path, re.IGNORECASE)
+        if match:
+            identifier = match.group(1)
+        else:
+            tokens = re.findall(r"[A-Za-z0-9_-]{18,}", path)
+            identifier = max(tokens, key=len) if tokens else path.rsplit("/", 1)[-1]
     return f"{parts.netloc.lower()}/{identifier.lower()}"
 
 
@@ -196,6 +200,11 @@ def _try_download_urls(
             if any(domain and domain in host for domain in blocked):
                 log.info("Photo Bing écartée (banque d'images) : %s", url[:95])
                 continue
+
+        media_key = _image_key(url)
+        if any(candidate.image_id == media_key and not candidate.padded for candidate in candidates):
+            log.info("Photo du même média (autre recadrage) écartée : %s", url[:95])
+            continue
 
         padded = _is_padded_url(url)
         fetched = extract.fetch_image_bytes(url, timeout=timeout, max_bytes=12_000_000)
@@ -323,8 +332,9 @@ def _pick_pair(candidates: list[PhotoCandidate]) -> tuple[PhotoCandidate | None,
 
 def _needs_more(candidates: list[PhotoCandidate]) -> bool:
     clean = [candidate for candidate in candidates if not candidate.padded]
+    clean_ids = {candidate.image_id for candidate in clean}
     has_clean_landscape = any(candidate.width / float(candidate.height) >= 1.15 for candidate in clean)
-    return len(clean) < 2 or not has_clean_landscape
+    return len(clean_ids) < 2 or not has_clean_landscape
 
 
 def find_photos(
