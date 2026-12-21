@@ -53,21 +53,27 @@ Réponds STRICTEMENT en JSON :
 ARTICLE_SYSTEM = """Tu es rédacteur en chef d'une page Facebook d'actualité (ghorbalife) pour un public arabophone.
 Style : accrocheur, énergique et moderne, comme les grandes pages d'information — mais 100 % factuel.
 
-À partir de la fiche factuelle (JSON) UNIQUEMENT, produis :
-- title_lines : EXACTEMENT 2 lignes formant ensemble un titre arabe accrocheur de 6 à 12 mots au total.
-  * Chaque ligne fait 34 caractères maximum (espaces compris), sans point final, sans guillemets, sans emoji.
-  * Ligne 1 = amorce forte (elle sera affichée en blanc).
-  * Ligne 2 = chute marquante (elle sera affichée en jaune).
-  * La coupe entre les deux lignes doit être naturelle et grammaticalement correcte.
-- body : un article ORIGINAL en arabe standard moderne (فصحى) de 170 à 230 mots (strictement entre 150 et 250), en 2 à 4 paragraphes séparés par \n\n (accroche, faits, contexte). Développe chaque fait (contexte, explications, implications) sans ajouter aucun fait nouveau. N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
-- hashtags : 3 à 5 hashtags arabes pertinents, chacun commençant par #, sans espace.
-- info_line : une ligne d'information courte et factuelle (4 à 12 mots, 85 caractères maximum), contenant si possible un chiffre ou une date clé de la fiche.
-- info_emphasis : 1 à 3 passages EXACTS (sous-chaînes littérales de info_line) à mettre en évidence ; privilégie les chiffres, dates et montants issus de la fiche.
-- LANGUE : tout le texte (titre, corps, info_line) doit être entièrement en arabe. Aucun mot en caractères latins (translittère les noms propres et les termes étrangers, ex. « placement » → « الإيداع » ou « الوضع »). Seuls les sigles usuels en majuscules (GSPR, GIGN, LFI, UE, ONU…) sont tolérés.
+À partir de la fiche factuelle (JSON) UNIQUEMENT, rédige un article ORIGINAL en arabe standard moderne (فصحى) :
 
-Format : n'utilise aucun guillemet double (") ni antislash dans les valeurs ; échappe correctement le JSON.
-Réponds STRICTEMENT en JSON :
-{"title_lines": ["...", "..."], "body": "...", "hashtags": ["#..."], "info_line": "...", "info_emphasis": ["..."]}"""
+- LIGNE1 : première ligne du titre arabe (amorce forte, affichée en blanc).
+- LIGNE2 : seconde ligne du titre arabe (chute marquante, affichée en jaune).
+  * Ensemble : 6 à 12 mots ; chaque ligne 34 caractères maximum (40 tolérés), sans point final, sans guillemets, sans emoji.
+  * La coupe entre les deux lignes doit être naturelle et grammaticalement correcte.
+- CORPS : article de 170 à 230 mots (strictement entre 125 et 280), en 2 à 4 paragraphes séparés par une ligne vide (accroche, faits, contexte). Développe chaque fait (contexte, explications, implications) sans ajouter aucun fait nouveau. N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
+- INFO : une ligne d'information courte et factuelle (4 à 12 mots, 85 caractères maximum), contenant si possible un chiffre ou une date clé de la fiche.
+- EMPHASES : 1 à 3 passages EXACTS (sous-chaînes littérales de INFO, séparés par « | ») à mettre en évidence ; privilégie les chiffres, dates et montants issus de la fiche.
+- HASHTAGS : 3 à 5 hashtags arabes pertinents séparés par des espaces, chacun commençant par #.
+- LANGUE : tout le texte (titre, corps, INFO) doit être entièrement en arabe. Aucun mot en caractères latins (translittère les noms propres et les termes étrangers, ex. « placement » → « الإيداع » ou « الوضع »). Seuls les sigles usuels en majuscules (GSPR, GIGN, LFI, UE, ONU…) sont tolérés.
+
+Réponds EXACTEMENT dans ce format, sans JSON, sans markdown, sans texte avant ou après :
+LIGNE1: ...
+LIGNE2: ...
+INFO: ...
+EMPHASES: ... | ...
+HASHTAGS: #... #...
+CORPS:
+... (2 à 4 paragraphes) ...
+FIN"""
 
 AUDIT_SYSTEM = """Tu es vérificateur d'exactitude pour une page d'actualité.
 Compare l'article proposé à la fiche factuelle. Chaque fait important, chiffre, nom, date, lieu et causalité de l'article doit être soutenu par la fiche.
@@ -99,6 +105,74 @@ Barème :
 
 class AIError(RuntimeError):
     pass
+
+
+def _parse_article_output(raw: str) -> dict:
+    """Lit la réponse structurée par marqueurs (LIGNE1, LIGNE2, INFO, EMPHASES, HASHTAGS, CORPS)."""
+    text = (raw or "").strip()
+    if text.startswith("{"):
+        try:
+            return _parse_json(text)
+        except (AIError, json.JSONDecodeError, ValueError):
+            pass
+
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    fields: dict[str, str] = {}
+    body_lines: list[str] = []
+    mode = "before"
+    markers = ("LIGNE1", "LIGNE2", "INFO", "EMPHASES", "HASHTAGS", "CORPS")
+    for raw_line in text.split("\n"):
+        stripped = raw_line.strip()
+        clean_line = re.sub(r"^[\-\*\•\s]+", "", stripped)
+        clean_line = re.sub(r"^\*{1,2}|^\_{1,2}", "", clean_line).strip()
+        upper = clean_line.upper()
+        if mode == "corps":
+            if re.match(r"^\*{0,2}FIN\*{0,2}\s*[:：]?\s*$", clean_line, re.IGNORECASE):
+                mode = "done"
+                continue
+            body_lines.append(raw_line.rstrip())
+            continue
+        matched_marker = None
+        for marker in markers:
+            pattern = rf"^\*{{0,2}}{marker}\*{{0,2}}\s*[:：]\s*(.*)$"
+            match = re.match(pattern, clean_line, re.IGNORECASE)
+            if match:
+                matched_marker = marker
+                value = match.group(1).strip().strip('"“”')
+                if marker == "CORPS":
+                    mode = "corps"
+                    if value:
+                        body_lines.append(value)
+                else:
+                    fields[marker] = value
+                break
+        if matched_marker:
+            continue
+        if mode == "before" and upper.startswith("CORPS"):
+            mode = "corps"
+            rest = re.sub(r"^CORPS\s*[:：]?\s*", "", clean_line, flags=re.IGNORECASE)
+            if rest:
+                body_lines.append(rest)
+
+    body = "\n".join(body_lines).strip()
+    hashtags_raw = fields.get("HASHTAGS", "")
+    hashtags = re.findall(r"#[^\s#]+", hashtags_raw)
+    if not hashtags:
+        hashtags = hashtags_raw.split()
+    emphasis_raw = fields.get("EMPHASES", "")
+    emphasis = [part.strip() for part in re.split(r"[|｜]", emphasis_raw) if part.strip()]
+
+    missing = [name for name in ("LIGNE1", "LIGNE2", "INFO") if not fields.get(name)]
+    if missing or not body:
+        raise ValueError("format de réponse incomplet (manque : " + ", ".join(missing + ([] if body else ["CORPS"])) + ")")
+
+    return {
+        "title_lines": [fields.get("LIGNE1", ""), fields.get("LIGNE2", "")],
+        "body": body,
+        "hashtags": hashtags,
+        "info_line": fields.get("INFO", ""),
+        "info_emphasis": emphasis,
+    }
 
 
 def _squash(text: Any) -> str:
@@ -491,10 +565,10 @@ class AIClient:
                 attempt_prompt += (
                     "\n\nIMPORTANT — la tentative précédente a été refusée pour ce motif : "
                     + feedback
-                    + "\nCorrige-le et respecte strictement le format JSON demandé."
+                    + "\nCorrige-le et réponds exactement au format demandé (LIGNE1, LIGNE2, INFO, EMPHASES, HASHTAGS, CORPS, FIN), sans JSON ni markdown."
                 )
             try:
-                raw = self._generate_text(ARTICLE_SYSTEM, attempt_prompt, temperature=0.85)
+                raw = self._generate_text(ARTICLE_SYSTEM, attempt_prompt, json_mode=False, temperature=0.85)
             except AIError as exc:
                 feedback = f"appel IA impossible : {exc}"
                 errors.append(feedback)
@@ -502,7 +576,7 @@ class AIClient:
                 continue
 
             try:
-                data = _parse_json(raw)
+                data = _parse_article_output(raw)
                 article = self._validate_article(data, facts)
             except (AIError, ValueError, json.JSONDecodeError) as exc:
                 feedback = str(exc)
