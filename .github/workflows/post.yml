@@ -37,33 +37,13 @@ jobs:
       - name: Installer Chromium (Playwright)
         run: playwright install --with-deps chromium
 
-      - name: Démarrer RSSHub
-        env:
-          FACEBOOK_COOKIE: ${{ secrets.FACEBOOK_COOKIE }}
-        run: |
-          docker run -d --name rsshub -p 1200:1200 \
-            -e FACEBOOK_COOKIE="$FACEBOOK_COOKIE" \
-            -e CACHE_TYPE=memory \
-            diygod/rsshub:latest
-
-      - name: Attendre RSSHub
-        run: |
-          for i in $(seq 1 45); do
-            if curl -sS -o /dev/null --max-time 3 "http://localhost:1200/"; then
-              echo "RSSHub prêt (essai $i)"
-              exit 0
-            fi
-            sleep 2
-          done
-          echo "RSSHub indisponible"
-          docker logs rsshub | tail -n 80
-          exit 1
-
       - name: Publier
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           DRY_RUN_INPUT: ${{ inputs.dry_run }}
         run: |
           if [ "$DRY_RUN_INPUT" = "true" ]; then
@@ -80,10 +60,6 @@ jobs:
           path: outputs/post_*.png
           retention-days: 7
           if-no-files-found: ignore
-
-      - name: Journaux RSSHub (si échec)
-        if: failure()
-        run: docker logs rsshub --tail 120 || true
 
       - name: Sauvegarder posted.json
         if: ${{ !inputs.dry_run }}

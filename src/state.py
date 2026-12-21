@@ -31,6 +31,36 @@ def processed_ids(entries: list[dict]) -> set[str]:
     return {str(entry["id"]) for entry in entries if entry.get("id")}
 
 
+def posted_urls(entries: list[dict]) -> set[str]:
+    return {
+        str(entry.get("article_url"))
+        for entry in entries
+        if entry.get("article_url")
+    }
+
+
+def recent_titles(entries: list[dict], limit: int = 12) -> list[str]:
+    titles: list[str] = []
+    for entry in reversed(entries):
+        title = str(entry.get("title") or "").strip()
+        if title and title not in titles:
+            titles.append(title)
+        if len(titles) >= limit:
+            break
+    return titles
+
+
+def recent_categories(entries: list[dict], limit: int = 5) -> list[str]:
+    categories: list[str] = []
+    for entry in reversed(entries):
+        category = str(entry.get("category") or "").strip().lower()
+        if category and category not in categories:
+            categories.append(category)
+        if len(categories) >= limit:
+            break
+    return categories
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 

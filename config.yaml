@@ -1,17 +1,53 @@
-source:
-  page_id: "61551403739708"
-  rsshub_url: "http://localhost:1200/facebook/page/61551403739708?limit=3"
-  max_age_hours: 24
-  max_per_run: 1
+sources:
+  fetch_timeout_seconds: 25
+  feeds:
+    - name: "Franceinfo France"
+      url: "https://www.franceinfo.fr/france.rss"
+    - name: "Franceinfo Société"
+      url: "https://www.franceinfo.fr/societe.rss"
+    - name: "Franceinfo Économie"
+      url: "https://www.franceinfo.fr/economie.rss"
+    - name: "Franceinfo Politique"
+      url: "https://www.franceinfo.fr/politique.rss"
+    - name: "Franceinfo Faits divers"
+      url: "https://www.franceinfo.fr/faits-divers.rss"
+    - name: "Franceinfo Monde"
+      url: "https://www.franceinfo.fr/monde.rss"
+    - name: "France 24"
+      url: "https://www.france24.com/fr/rss"
+    - name: "RFI"
+      url: "https://www.rfi.fr/fr/rss"
+    - name: "20 Minutes"
+      url: "https://www.20minutes.fr/feeds/rss-une.xml"
+    - name: "BFMTV"
+      url: "https://www.bfmtv.com/rss/news-24-7/"
+    - name: "CNews"
+      url: "https://www.cnews.fr/rss.xml"
+    - name: "Le Figaro"
+      url: "https://www.lefigaro.fr/rss/figaro_actualites.xml"
+  google_feeds:
+    - name: "Google News France"
+      url: "https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News France (Nation)"
+      url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Économie"
+      url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Monde"
+      url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=fr&gl=FR&ceid=FR:fr"
+
+selection:
+  fresh_hours: 6
+  max_candidates_for_ai: 24
+  min_score: 65
+  duplicate_similarity: 0.35
+  recent_titles_in_prompt: 12
+  google_titles_in_prompt: 16
 
 ai:
   # gemini-3.5-flash-lite : rapide et fiable sur le palier gratuit.
-  # (gemini-3.5-flash a des latences de plusieurs minutes / 503 dans ce contexte.)
   text_models:
     - "gemini-3.5-flash-lite"
-  # Le palier gratuit Gemini n'a aucun quota pour les modèles image (HTTP 429, limite 0).
-  # On laisse donc cette liste vide : le fond est généré par Pollinations (Flux, gratuit).
-  # Si tu actives la facturation Google, ajoute par ex. "gemini-3.1-flash-image".
+  # Palier gratuit Gemini : aucun quota image. Les visuels passent par Cloudflare FLUX.
   image_models: []
   article_min_words: 150
   article_max_words: 250
@@ -19,9 +55,12 @@ ai:
 image:
   width: 1080
   height: 1350
-  background_fallback: "pollinations"   # pollinations | gradient
-  background_candidates: 3
-  check_background_text: true
+  provider: "cloudflare"                 # cloudflare | pollinations
+  cloudflare_model: "@cf/black-forest-labs/flux-1-schnell"
+  cloudflare_steps: 4
+  max_ai_tries: 2
+  check_ai_text: true
+  pollinations_fallback: true
   pollinations_model: "flux"
   logo: "assets/logo.jpg"
   brand: "ghorbalife"

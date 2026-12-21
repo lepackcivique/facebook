@@ -20,9 +20,6 @@ def load_config(path: str | Path | None = None) -> dict:
     with open(cfg_path, "r", encoding="utf-8") as handle:
         cfg = yaml.safe_load(handle) or {}
 
-    if os.getenv("RSSHUB_URL"):
-        cfg.setdefault("source", {})["rsshub_url"] = os.environ["RSSHUB_URL"]
-
     text_override = os.getenv("GEMINI_TEXT_MODEL", "").strip()
     if text_override:
         cfg.setdefault("ai", {})["text_models"] = [text_override]

@@ -17,7 +17,7 @@ NUMBER_RE = re.compile(r"\d{1,3}(?:[ \u00A0\u202F]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]
 EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
 
 FACTS_SYSTEM = """Tu es le chef d'édition d'une page d'actualité (ghorbalife), destinée à un public arabophone.
-À partir du matériau fourni (post Facebook et éventuel article lié), tu prépares une fiche factuelle destinée à un rédacteur.
+À partir du matériau fourni (titre, résumé RSS et article de presse), tu prépares une fiche factuelle destinée à un rédacteur.
 
 Règles d'exactitude (absolues) :
 - N'utilise QUE les informations présentes dans le matériau. N'invente aucun fait, date, chiffre, nom, citation ou causalité.
@@ -248,6 +248,18 @@ class AIClient:
                 errors.append(f"{model} : {exc}")
                 log.warning("Échec Gemini texte (%s) : %s", model, exc)
         raise AIError("Échec des modèles texte : " + " | ".join(errors))
+
+    def complete_json(self, system: str, prompt: str, temperature: float = 0.2, attempts: int = 2) -> dict:
+        """Appel texte générique avec sortie JSON (sélection éditoriale, etc.)."""
+        last_error = ""
+        for attempt in range(1, attempts + 1):
+            try:
+                raw = self._generate_text(system, prompt, temperature=temperature)
+                return _parse_json(raw)
+            except (AIError, json.JSONDecodeError, ValueError) as exc:
+                last_error = str(exc)
+                log.warning("Réponse JSON invalide (essai %d/%d) : %s", attempt, attempts, exc)
+        raise AIError(f"Réponse JSON invalide après {attempts} essais : {last_error}")
 
     def _normalize_palette(self, value: Any) -> str:
         key = str(value or "").strip().lower()

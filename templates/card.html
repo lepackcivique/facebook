@@ -16,10 +16,11 @@
     --bg2: {{C_BG2}};
     --panel: {{C_PANEL}};
     --accent: {{C_ACCENT}};
-    --secondary: {{C_SECONDARY}};
+    --banner: {{C_SECONDARY}};
     --ink: #ffffff;
-    --title-size: 104px;
-    --info-size: 46px;
+    --title-size: 90px;
+    --title-stroke: 13px;
+    --info-size: 40px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg2); }
@@ -31,80 +32,76 @@
       radial-gradient(820px 620px at 0% 100%, rgba(0, 0, 0, .45), transparent 66%),
       linear-gradient(168deg, var(--bg1) 0%, var(--bg2) 100%);
   }
-  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
   .top-shade {
-    position: absolute; inset: 0 0 auto 0; height: 540px;
-    background: linear-gradient(180deg,
-      rgba(4, 9, 20, .95) 0%,
-      rgba(4, 9, 20, .84) 26%,
-      rgba(4, 9, 20, .46) 60%,
-      rgba(4, 9, 20, 0) 100%);
+    position: absolute; inset: 0 0 auto 0; height: 230px;
+    background: linear-gradient(180deg, rgba(4, 8, 16, .82) 0%, rgba(4, 8, 16, .46) 42%, rgba(4, 8, 16, 0) 100%);
   }
   .bottom-shade {
     position: absolute; inset: auto 0 0 0; height: 660px;
     background: linear-gradient(0deg,
-      rgba(4, 9, 20, .98) 0%,
-      rgba(4, 9, 20, .94) 26%,
-      rgba(4, 9, 20, .66) 60%,
-      rgba(4, 9, 20, 0) 100%);
+      rgba(4, 8, 16, .97) 0%,
+      rgba(4, 8, 16, .90) 30%,
+      rgba(4, 8, 16, .55) 58%,
+      rgba(4, 8, 16, 0) 100%);
   }
-  .frame {
-    position: absolute; inset: 24px; border: 2px solid rgba(255, 255, 255, .14);
-    border-radius: 32px; pointer-events: none;
+  .brand {
+    position: absolute; top: 30px; left: 32px; z-index: 6;
+    display: flex; align-items: center; gap: 14px; direction: ltr;
   }
-  .content {
-    position: absolute; inset: 0; padding: 54px 56px 30px;
-    display: flex; flex-direction: column;
+  .brand-logo {
+    width: 62px; height: 62px; border-radius: 50%; overflow: hidden; flex: 0 0 auto;
+    border: 3px solid rgba(255, 255, 255, .95); background: #ffffff;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .5);
   }
-  .headline { flex: 0 0 auto; }
-  #title { display: flex; flex-direction: column; gap: 2px; width: 100%; direction: rtl; }
+  .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand-name {
+    direction: ltr; text-align: left;
+    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 34px; line-height: 1;
+    color: #ffffff; letter-spacing: .4px; text-shadow: 0 4px 14px rgba(0, 0, 0, .65);
+  }
+  .brand-name::after {
+    content: ''; display: block; width: 52px; height: 4px; margin-top: 6px;
+    border-radius: 2px; background: var(--accent);
+  }
+  .bottom-stack {
+    position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 5;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .banner {
+    position: relative; overflow: hidden; border-radius: 18px;
+    background: var(--banner); padding: 16px 30px 18px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .10);
+  }
+  .banner::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg,
+      rgba(255, 255, 255, .17) 0%,
+      rgba(255, 255, 255, 0) 34%,
+      rgba(0, 0, 0, .24) 100%);
+  }
+  #title { position: relative; display: flex; flex-direction: column; gap: 0; direction: rtl; }
   .line {
-    display: block; width: 100%; white-space: nowrap;
+    display: block; width: 100%; white-space: nowrap; direction: rtl; text-align: right;
     font-family: 'Cairo', sans-serif; font-weight: 900; font-size: var(--title-size); line-height: 1.18;
-    text-align: right; direction: rtl;
-    -webkit-text-stroke: 16px #05080f; paint-order: stroke fill;
-    filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .55)) drop-shadow(0 14px 26px rgba(0, 0, 0, .62));
+    -webkit-text-stroke: var(--title-stroke) #05070c; paint-order: stroke fill;
+    filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .5)) drop-shadow(0 8px 18px rgba(0, 0, 0, .5));
   }
   .line.l1 { color: #ffffff; }
   .line.l2 { color: var(--accent); }
   .line.l2:empty { display: none; }
-  .mid { flex: 1 1 auto; min-height: 200px; }
-  #info-panel {
-    position: relative; flex: 0 0 auto; width: 100%; overflow: hidden;
-    background: linear-gradient(180deg, var(--panel) 0%, rgba(4, 9, 20, .97) 130%);
-    border: 4px solid var(--accent); border-radius: 28px;
-    padding: 24px 34px 26px 46px;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .06);
-  }
-  #info-panel::before {
-    content: ''; position: absolute; top: 0; bottom: 0; inset-inline-start: 0;
-    width: 12px; background: var(--secondary);
+  .info-panel {
+    position: relative; overflow: hidden; border-radius: 20px;
+    background: linear-gradient(180deg, var(--panel) 0%, rgba(4, 9, 20, .97) 125%);
+    border: 4px solid var(--accent); padding: 14px 26px 16px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .06);
   }
   #info-line {
-    font-family: 'Cairo', sans-serif; font-weight: 800; font-size: var(--info-size); line-height: 1.36;
+    font-family: 'Cairo', sans-serif; font-weight: 800; font-size: var(--info-size); line-height: 1.34;
     color: #ffffff; text-align: right; direction: rtl;
-    text-shadow: 0 3px 10px rgba(0, 0, 0, .65); overflow-wrap: break-word;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, .65); overflow-wrap: break-word;
   }
   #info-line .em { color: var(--accent); font-weight: 900; white-space: nowrap; }
-  .footer {
-    flex: 0 0 auto; margin-top: 20px; display: flex; align-items: center; justify-content: flex-end;
-    gap: 18px; direction: ltr; padding: 0 4px;
-  }
-  .footer-logo {
-    width: 70px; height: 70px; border-radius: 50%; overflow: hidden; flex: 0 0 auto;
-    border: 3px solid rgba(255, 255, 255, .95); background: #ffffff;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, .5);
-  }
-  .footer-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .footer-brand {
-    direction: ltr; text-align: left;
-    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 42px; line-height: 1;
-    color: #ffffff; letter-spacing: .5px; text-shadow: 0 4px 14px rgba(0, 0, 0, .6);
-  }
-  .footer-brand::after {
-    content: ''; display: block; width: 66px; height: 4px; margin-top: 7px;
-    border-radius: 2px; background: var(--accent);
-  }
 </style>
 </head>
 <body>
@@ -112,46 +109,54 @@
     {{BG_TAG}}
     <div class="top-shade"></div>
     <div class="bottom-shade"></div>
-    <div class="frame"></div>
-    <div class="content">
-      <header class="headline">
+    <div class="brand">
+      <div class="brand-logo"><img src="{{LOGO_URL}}" alt=""></div>
+      <div class="brand-name">{{BRAND}}</div>
+    </div>
+    <div class="bottom-stack">
+      <div class="banner">
         <h1 id="title">
           <span class="line l1">{{TITLE_1}}</span>
           <span class="line l2">{{TITLE_2}}</span>
         </h1>
-      </header>
-      <div class="mid"></div>
-      <section id="info-panel">
+      </div>
+      <section class="info-panel">
         <p id="info-line">{{INFO_HTML}}</p>
       </section>
-      <footer class="footer">
-        <div class="footer-logo"><img src="{{LOGO_URL}}" alt=""></div>
-        <div class="footer-brand">{{BRAND}}</div>
-      </footer>
     </div>
   </div>
   <script>
     window.fitCard = async function () {
       const root = document.documentElement;
-      try { await document.fonts.load('900 104px Cairo'); } catch (e) {}
+      try { await document.fonts.load('900 90px Cairo'); } catch (e) {}
       try { await document.fonts.ready; } catch (e) {}
 
       const title = document.getElementById('title');
       const lines = Array.from(document.querySelectorAll('#title .line'));
-      let titleSize = 104;
-      const minTitle = 56;
-      root.style.setProperty('--title-size', titleSize + 'px');
-      const titleFits = () => lines.every((line) => line.scrollWidth <= title.clientWidth + 2);
+      const minTitle = 50;
+      let titleSize = 90;
+      const applyTitle = () => {
+        root.style.setProperty('--title-size', titleSize + 'px');
+        root.style.setProperty('--title-stroke', Math.max(8, Math.round(titleSize * 0.145)) + 'px');
+      };
+      const textWidth = (element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const rect = range.getBoundingClientRect();
+        return rect ? rect.width : 0;
+      };
+      const titleFits = () => lines.every((line) => textWidth(line) <= title.clientWidth + 2);
+      applyTitle();
       while (titleSize > minTitle && !titleFits()) {
         titleSize -= 2;
-        root.style.setProperty('--title-size', titleSize + 'px');
+        applyTitle();
       }
 
       const info = document.getElementById('info-line');
-      let infoSize = 46;
-      const minInfo = 30;
+      const minInfo = 26;
+      let infoSize = 40;
       root.style.setProperty('--info-size', infoSize + 'px');
-      while (infoSize > minInfo && info.scrollHeight > 136) {
+      while (infoSize > minInfo && info.scrollHeight > 112) {
         infoSize -= 2;
         root.style.setProperty('--info-size', infoSize + 'px');
       }
