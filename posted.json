@@ -223,5 +223,33 @@
     "photo_bottom": "outputs/webphoto_20261221_182228_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_182228.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/economie/soldes/les-soldes-d-hiver-seront-prolonges-d-une-semaine-pour-soutenir-les-commercants-annonce-le-premier-ministre_8339024.html#xtor=RSS-3-%5Beconomie%5D",
+    "article_url": "https://www.franceinfo.fr/economie/soldes/les-soldes-d-hiver-seront-prolonges-d-une-semaine-pour-soutenir-les-commercants-annonce-le-premier-ministre_8339024.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Économie",
+    "status": "published",
+    "published_at": "2026-12-21T19:02:20+00:00",
+    "fb_post_id": "111342185251791_1144185971977710",
+    "title": "تمديد فترة التخفيضات الشتوية لمدة أسبوع إضافي لدعم التجار لتصل إلى خمسة أسابيع كاملة",
+    "title_lines": [
+      "تمديد فترة التخفيضات الشتوية",
+      "لمدة أسبوع إضافي لدعم التجار",
+      "لتصل إلى خمسة أسابيع كاملة"
+    ],
+    "source_title": "Les soldes d'hiver seront prolongés d'une semaine pour soutenir les commerçants, annonce le Premier ministre",
+    "category": "consommation / commerce",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 7.6,
+    "google_matches": 1,
+    "reason": "Annonce du gouvernement sur la prolongation des soldes d'hiver d'une semaine pour soutenir les commerçants, impact direct sur le pouvoir d'achat et la vie quotidienne.",
+    "photo_top": "outputs/webphoto_20261221_190212_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_190212_2_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_190212.png"
   }
 ]
