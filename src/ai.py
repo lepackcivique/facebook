@@ -58,7 +58,7 @@ Tu reçois le TITRE SOURCE officiel d'un article de presse français (le vrai ti
 1) TITRE — traduction arabe FIDÈLE, COMPLÈTE et ACCROCHEUSE du TITRE SOURCE (style grand média d'information) :
 - Traduis le TITRE SOURCE intégralement : garde TOUS les faits, noms, lieux, chiffres, dates, citations et nuances (« notamment », « une première », « mis en examen » → « قيد التحقيق »/« إحالة على التحقيق » et non « توجيه الاتهام »).
 - Formulation accrocheuse et journalistique (verbes forts, tournures naturelles, ponctuation dynamique « .. » ou « : »), digne d'un grand média : elle doit donner envie de lire — MAIS le contenu informationnel reste STRICTEMENT identique au titre source.
-- INTERDIT : ajouter un contexte, un chiffre, un lieu, un âge, une date ou une précision absents du TITRE SOURCE (même si c'est vrai dans l'article, ex. ne jamais ajouter « depuis le début de la guerre ») ; retirer une information ; déformer une nuance, une causalité ou un degré de certitude ; ajouter un adjectif subjectif non porté par le titre.
+- INTERDIT : ajouter un contexte, un chiffre, un lieu, un âge, une date, une nationalité ou une précision absents du TITRE SOURCE (même si c'est vrai dans l'article, ex. ne jamais ajouter « depuis le début de la guerre » ni « français » si le titre source dit seulement « un ministre des Affaires étrangères ») ; retirer une information ; déformer une nuance, une causalité ou un degré de certitude ; ajouter un adjectif subjectif non porté par le titre.
 - Découpe ce titre complet en 2 à 5 lignes : LIGNE1 et LIGNE2 obligatoires ; LIGNE3/LIGNE4/LIGNE5 seulement si nécessaire.
   * Chaque ligne : 46 caractères maximum, coupe naturelle et grammaticalement correcte, sans point final, sans emoji.
   * Tout le titre source doit être traduit dans ces lignes (ne laisse rien de côté) ; si la traduction tient en une seule ligne, scinde-la en 2 lignes naturelles (sujet / prédicat ou deux groupes de sens) sans changer les mots.
@@ -656,6 +656,9 @@ class AIClient:
                 structural_title_errors.append(
                     "chiffres du titre source absents de la retraduction : " + ", ".join(missing_numbers)
                 )
+            demonym_re = re.compile(r"\b(fran[cç]ais(?:e|s|es)?|french)\b", re.IGNORECASE)
+            if demonym_re.search(back_title) and not demonym_re.search(str(source_title or "")):
+                structural_title_errors.append("nationalité ajoutée au titre (absente du titre source)")
 
             try:
                 supported, claims, lang_errors, title_errors = self.audit_article(
