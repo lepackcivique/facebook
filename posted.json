@@ -407,5 +407,33 @@
     "photo_bottom": "outputs/webphoto_20261221_222203_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_222203.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/politique/projet-d-attentat-dejoue-ce-que-l-on-sait-des-deux-jeunes-suspects-arretes_8339108.html#xtor=RSS-3-%5Bpolitique%5D",
+    "article_url": "https://www.franceinfo.fr/politique/projet-d-attentat-dejoue-ce-que-l-on-sait-des-deux-jeunes-suspects-arretes_8339108.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Politique",
+    "status": "published",
+    "published_at": "2026-12-21T23:02:47+00:00",
+    "fb_post_id": "111342185251791_1144328815296759",
+    "title": "مشروع اعتداء إرهابي وشيك في فرنسا توقيف شابين يبلغان من العمر 17 و18 عاما وبحوزتهما سم الراتينج",
+    "title_lines": [
+      "مشروع اعتداء إرهابي وشيك في فرنسا",
+      "توقيف شابين يبلغان من العمر",
+      "17 و18 عاما وبحوزتهما سم الراتينج"
+    ],
+    "source_title": "Projet d'attentat déjoué : ce que l'on sait des deux jeunes suspects arrêtés",
+    "category": "sécurité / justice",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 5.0,
+    "google_matches": 0,
+    "reason": "Point sur l'attentat déjoué ciblant notamment le siège de LFI et des lieux de culte, actualité intérieure française majeure.",
+    "photo_top": "outputs/webphoto_20261221_230224_1_cluster.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_230224_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_230224.png"
   }
 ]
