@@ -47,6 +47,7 @@ ai:
   # gemini-3.5-flash-lite : rapide et fiable sur le palier gratuit.
   text_models:
     - "gemini-3.5-flash-lite"
+    - "gemini-3.1-flash-lite"
   # Palier gratuit Gemini : aucun quota image. Les visuels passent par Cloudflare FLUX.
   image_models: []
   article_min_words: 150

@@ -5,6 +5,7 @@ import logging
 import os
 import re
 import time
+import unicodedata
 from typing import Any
 
 from google import genai
@@ -16,6 +17,16 @@ ARABIC_RE = re.compile(r"[\u0600-\u06FF]")
 DIGIT_TRANSLATION = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 NUMBER_RE = re.compile(r"\d{1,3}(?:[ \u00A0\u202F]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*")
 EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
+
+FRENCH_NUMBER_WORDS = {
+    "zero": 0, "un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5,
+    "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12,
+    "treize": 13, "quatorze": 14, "quinze": 15, "seize": 16, "dix-sept": 17,
+    "dix-huit": 18, "dix-neuf": 19, "vingt": 20, "trente": 30, "quarante": 40,
+    "cinquante": 50, "soixante": 60, "quatre-vingt": 80, "quatre-vingts": 80,
+    "cent": 100, "cents": 100, "mille": 1000, "million": 1_000_000,
+    "millions": 1_000_000, "milliard": 1_000_000_000, "milliards": 1_000_000_000,
+}
 
 FACTS_SYSTEM = """Tu es le chef d'édition d'une page d'actualité (ghorbalife), destinée à un public arabophone.
 À partir du matériau fourni (titre, résumé RSS et article de presse), tu prépares une fiche factuelle destinée à un rédacteur.
@@ -50,7 +61,7 @@ Style : accrocheur, énergique et moderne, comme les grandes pages d'information
   * La coupe entre les deux lignes doit être naturelle et grammaticalement correcte.
 - body : un article ORIGINAL en arabe standard moderne (فصحى) de 170 à 230 mots (strictement entre 150 et 250), en 2 à 4 paragraphes séparés par \n\n (accroche, faits, contexte). Développe chaque fait (contexte, explications, implications) sans ajouter aucun fait nouveau. N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
 - hashtags : 3 à 5 hashtags arabes pertinents, chacun commençant par #, sans espace.
-- info_line : une ligne d'information courte et factuelle (4 à 12 mots, 70 caractères maximum), contenant si possible un chiffre ou une date clé de la fiche.
+- info_line : une ligne d'information courte et factuelle (4 à 12 mots, 85 caractères maximum), contenant si possible un chiffre ou une date clé de la fiche.
 - info_emphasis : 1 à 3 passages EXACTS (sous-chaînes littérales de info_line) à mettre en évidence ; privilégie les chiffres, dates et montants issus de la fiche.
 - LANGUE : tout le texte (titre, corps, info_line) doit être entièrement en arabe. Aucun mot en caractères latins (translittère les noms propres et les termes étrangers, ex. « placement » → « الإيداع » ou « الوضع »). Seuls les sigles usuels en majuscules (GSPR, GIGN, LFI, UE, ONU…) sont tolérés.
 
@@ -95,18 +106,26 @@ def _squash(text: Any) -> str:
     return " ".join(str(text or "").split())
 
 
+def _load_json_lenient(text: str) -> Any:
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        repaired = re.sub(r",\s*([}\]])", r"\1", text)
+        return json.loads(repaired)
+
+
 def _parse_json(text: str) -> dict:
     cleaned = (text or "").strip()
     if cleaned.startswith("```"):
         cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
         cleaned = re.sub(r"\s*```$", "", cleaned)
     try:
-        data = json.loads(cleaned)
+        data = _load_json_lenient(cleaned)
     except json.JSONDecodeError:
         match = re.search(r"\{.*\}", cleaned, re.DOTALL)
         if not match:
             raise AIError("Réponse IA non JSON") from None
-        data = json.loads(match.group(0))
+        data = _load_json_lenient(match.group(0))
     if not isinstance(data, dict):
         raise AIError("Réponse IA JSON inattendue")
     return data
@@ -140,6 +159,20 @@ def _numbers(text: str) -> set[str]:
         token = _canonical_number(raw_token)
         if token:
             values.add(token)
+    return values
+
+
+def _word_numbers(text: str) -> set[str]:
+    """Nombres écrits en toutes lettres en français (ex. « sept » -> 7)."""
+    folded = "".join(
+        char for char in unicodedata.normalize("NFKD", str(text or ""))
+        if not unicodedata.combining(char)
+    ).lower()
+    values: set[str] = set()
+    for word in re.findall(r"[a-z]+(?:-[a-z]+)*", folded):
+        number = FRENCH_NUMBER_WORDS.get(word)
+        if number is not None:
+            values.add(str(number))
     return values
 
 
@@ -235,7 +268,7 @@ class AIClient:
     def _generate_text(self, system: str, prompt: str, json_mode: bool = True, temperature: float = 0.7) -> str:
         errors: list[str] = []
         for model in self.text_models:
-            for retry in range(2):
+            for retry in range(3):
                 try:
                     kwargs: dict[str, Any] = {
                         "system_instruction": system,
@@ -259,13 +292,13 @@ class AIClient:
                         marker in str(exc)
                         for marker in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED")
                     )
-                    if retry == 0 and transient:
+                    if transient and retry < 2:
                         log.warning(
-                            "Gemini %s momentanément indisponible, nouvel essai : %s",
+                            "Gemini %s momentanément indisponible (essai %d/3), attente…",
                             model,
-                            str(exc)[:160],
+                            retry + 1,
                         )
-                        time.sleep(1.5)
+                        time.sleep(1.5 if retry == 0 else 3.0)
                         continue
                     errors.append(f"{model} : {exc}")
                     log.warning("Échec Gemini texte (%s) : %s", model, exc)
@@ -378,8 +411,8 @@ class AIClient:
         info_words = len(info_line.split())
         if not (4 <= info_words <= 12):
             raise ValueError(f"info_line de {info_words} mots (attendu 4–12)")
-        if len(info_line) > 70:
-            raise ValueError(f"info_line de {len(info_line)} caractères (max 70)")
+        if len(info_line) > 85:
+            raise ValueError(f"info_line de {len(info_line)} caractères (max 85)")
         if _arabic_chars(info_line) < 8:
             raise ValueError("info_line non arabe")
         if "http" in info_line.lower() or "www." in info_line.lower():
@@ -392,17 +425,16 @@ class AIClient:
             examples = (latin_in_title + latin_in_body + latin_in_info)[:5]
             raise ValueError("mots en caractères latins interdits : " + ", ".join(examples))
 
-        allowed_numbers = _numbers(
-            json.dumps(
-                {
-                    "topic": facts.get("topic", ""),
-                    "facts": facts.get("facts", []),
-                    "key_numbers": facts.get("key_numbers", []),
-                    "context": facts.get("context", ""),
-                },
-                ensure_ascii=False,
-            )
+        facts_text = json.dumps(
+            {
+                "topic": facts.get("topic", ""),
+                "facts": facts.get("facts", []),
+                "key_numbers": facts.get("key_numbers", []),
+                "context": facts.get("context", ""),
+            },
+            ensure_ascii=False,
         )
+        allowed_numbers = _numbers(facts_text) | _word_numbers(facts_text)
         produced_numbers = _numbers(" ".join(lines + [body, info_line]))
         unknown = sorted(produced_numbers - allowed_numbers)
         if unknown:
