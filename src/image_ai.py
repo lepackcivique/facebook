@@ -156,7 +156,14 @@ def _pollinations(prompt: str, width: int, height: int, model: str = "flux", tim
     return None
 
 
-def generate_visual(ai_client, facts: dict, cfg: dict, out_dir: Path, stamp: str) -> Path | None:
+def generate_visual(
+    ai_client,
+    facts: dict,
+    cfg: dict,
+    out_dir: Path,
+    stamp: str,
+    variant: int = 0,
+) -> Path | None:
     """Génère le visuel IA (portrait/scène, sans texte) destiné au collage."""
     image_cfg = cfg.get("image", {})
     provider = str(image_cfg.get("provider", "cloudflare")).lower()
@@ -164,6 +171,11 @@ def generate_visual(ai_client, facts: dict, cfg: dict, out_dir: Path, stamp: str
     check_text = bool(image_cfg.get("check_ai_text", True))
     pollinations_model = str(image_cfg.get("pollinations_model", "flux"))
     prompt = build_visual_prompt(facts, cfg)
+    if variant > 0:
+        prompt = prompt.replace(
+            "Premium photorealistic editorial news portrait/illustration for a news collage. ",
+            "Premium photorealistic editorial news illustration for a news collage, alternative framing, angle and composition. ",
+        )
     subject = str(facts.get("visual_subject") or facts.get("topic") or "")
     raw_elements = facts.get("visual_elements") or []
     if isinstance(raw_elements, str):
@@ -171,7 +183,7 @@ def generate_visual(ai_client, facts: dict, cfg: dict, out_dir: Path, stamp: str
     elements = [str(item) for item in raw_elements] if isinstance(raw_elements, list) else []
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"ai_{stamp}.jpg"
+    out_path = out_dir / (f"ai_{stamp}.jpg" if variant <= 0 else f"ai_{stamp}_{variant + 1}.jpg")
 
     for attempt in range(1, tries + 1):
         data: bytes | None = None

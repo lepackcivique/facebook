@@ -181,15 +181,35 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
         out_dir.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
-        photo_top, photo_bottom = web_images.find_photos(items, item, article_data, facts, cfg, out_dir, stamp)
-        visual_path: Path | None = None
+        photo_top, photo_bottom = web_images.find_photos(
+            items,
+            item,
+            article_data,
+            facts,
+            cfg,
+            out_dir,
+            stamp,
+            ai_client=ai_client,
+            source_title=source_title,
+        )
+        visual_paths: list[Path] = []
         if photo_top is None or photo_bottom is None:
-            log.info("Moins de 2 photos web nettes : génération d'un visuel IA de secours (1 essai max)")
-            visual_path = image_ai.generate_visual(ai_client, facts, cfg, out_dir, stamp)
-            if visual_path is not None:
-                if photo_top is None and photo_bottom is None:
-                    photo_top = visual_path
-                elif photo_top is None:
+            max_ai_images = max(1, int(cfg.get("image", {}).get("max_ai_images_per_post", 2)))
+            missing_slots = int(photo_top is None) + int(photo_bottom is None)
+            to_generate = min(missing_slots, max_ai_images)
+            log.info(
+                "Moins de 2 photos web pertinentes : génération de %d visuel(s) IA de secours",
+                to_generate,
+            )
+            for variant in range(to_generate):
+                visual_path = image_ai.generate_visual(
+                    ai_client, facts, cfg, out_dir, stamp, variant=variant
+                )
+                if visual_path is None:
+                    log.warning("Visuel IA de secours indisponible (variante %d)", variant + 1)
+                    continue
+                visual_paths.append(visual_path)
+                if photo_top is None:
                     photo_top = visual_path
                 elif photo_bottom is None:
                     photo_bottom = visual_path
@@ -208,7 +228,7 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
             "Composition finale : photo haut=%s | photo bas=%s | visuel IA=%s | source=%s",
             "oui" if photo_top else "non",
             "oui" if photo_bottom else "non",
-            "oui" if visual_path else "non",
+            "oui" if visual_paths else "non",
             source_label,
         )
         source_line = f"* المصدر: \u2066{source_label}\u2069"
@@ -243,7 +263,7 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 "reason": selection.reason,
                 "photo_top": str(photo_top.relative_to(root)).replace("\\", "/") if photo_top else None,
                 "photo_bottom": str(photo_bottom.relative_to(root)).replace("\\", "/") if photo_bottom else None,
-                "ai_visual": bool(visual_path),
+                "ai_visual": bool(visual_paths),
                 "image": str(image_path.relative_to(root)).replace("\\", "/"),
             },
         )

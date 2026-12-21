@@ -137,6 +137,19 @@ Barème :
 - subject_match : fidélité au sujet et aux éléments attendus.
 - composition : sujet principal dans la bande centrale, quart supérieur plutôt sombre et calme pour le titre, bas de l'image dégagé."""
 
+PHOTO_RELEVANCE_PROMPT = """Tu es chef d'édition d'une page Facebook d'actualité francophone (ghorbalife). Tu vérifies si une photo web peut illustrer directement et précisément un article.
+
+Contexte de l'article :
+{context}
+
+Évalue UNIQUEMENT la photo fournie :
+- relevant = true si la photo montre directement le sujet de l'article : personne, entreprise, lieu, bâtiment, objet, enseigne ou scène précisément concernés par cette actualité.
+- relevant = false si la photo est sans rapport, générique, décorative, publicitaire, abstraite, un paysage sans lien, une personne non concernée, ou si elle évoque un autre sujet.
+- Sois exigeant sur le lien avec l'article : une image simplement « dans le thème » (commerce, technologie, ville, forêt…) sans lien direct avec les entités ou les faits précis ne suffit pas.
+- Une photo de presse montrant l'enseigne, le bâtiment, la personne ou l'objet nommé dans l'article est pertinente, même sans texte arabe.
+Réponds STRICTEMENT en JSON :
+{"relevant": true/false, "score": 0-100, "subject": "ce que montre l'image en quelques mots", "reason": "raison courte en français"}"""
+
 
 class AIError(RuntimeError):
     pass
@@ -752,6 +765,77 @@ class AIClient:
             log.warning("Audit éditorial refusé (essai %d/5) : %s", attempt, reason)
 
         raise AIError("Article arabe non validé après 5 essais : " + " | ".join(errors[-3:]))
+
+    def check_photo_relevance(
+        self,
+        image_bytes: bytes,
+        facts: dict,
+        source_title: str = "",
+        mime_type: str = "image/jpeg",
+    ) -> dict:
+        """Vérifie par Gemini Vision que la photo illustre directement l'article."""
+        lines: list[str] = []
+        if source_title:
+            lines.append("Titre source : " + str(source_title).strip())
+        if facts.get("topic"):
+            lines.append("Sujet : " + str(facts.get("topic")).strip())
+        raw_facts = facts.get("facts") or []
+        if isinstance(raw_facts, str):
+            raw_facts = [raw_facts]
+        fact_lines = [str(item).strip() for item in raw_facts if str(item).strip()][:6]
+        if fact_lines:
+            lines.append("Faits clés : " + " | ".join(fact_lines))
+        key_numbers = facts.get("key_numbers") or []
+        if isinstance(key_numbers, str):
+            key_numbers = [key_numbers]
+        number_line = ", ".join(str(item).strip() for item in key_numbers if str(item).strip())
+        if number_line:
+            lines.append("Chiffres clés : " + number_line[:300])
+        if facts.get("context"):
+            lines.append("Contexte : " + str(facts.get("context")).strip())
+        context = "\n".join(lines)[:1800]
+        prompt = PHOTO_RELEVANCE_PROMPT.replace("{context}", context)
+        part = types.Part.from_bytes(data=image_bytes, mime_type=mime_type or "image/jpeg")
+        last_error: Exception | None = None
+        for model in self.text_models:
+            try:
+                response = self.client.models.generate_content(
+                    model=model,
+                    contents=[part, prompt],
+                    config=types.GenerateContentConfig(
+                        temperature=0.0,
+                        max_output_tokens=512,
+                        response_mime_type="application/json",
+                    ),
+                )
+                text = (getattr(response, "text", None) or "").strip()
+                if not text:
+                    continue
+                data = _parse_json(text)
+                if not isinstance(data, dict):
+                    continue
+                raw_relevant = data.get("relevant")
+                if isinstance(raw_relevant, bool):
+                    relevant = raw_relevant
+                elif isinstance(raw_relevant, (int, float)):
+                    relevant = bool(raw_relevant)
+                else:
+                    relevant = str(raw_relevant or "").strip().lower() in ("true", "vrai", "oui", "yes", "1")
+                try:
+                    score = float(data.get("score", 0))
+                except (TypeError, ValueError):
+                    score = 0.0
+                score = max(0.0, min(100.0, score))
+                return {
+                    "relevant": relevant,
+                    "score": int(round(score)),
+                    "subject": " ".join(str(data.get("subject") or "").split())[:160],
+                    "reason": " ".join(str(data.get("reason") or "").split())[:240],
+                }
+            except Exception as exc:  # noqa: BLE001
+                last_error = exc
+                log.warning("Échec Gemini Vision pertinence photo (%s) : %s", model, exc)
+        raise AIError(f"pertinence photo impossible : {last_error}" if last_error else "pertinence photo impossible")
 
     def describe_image(self, image_bytes: bytes, mime_type: str = "image/jpeg") -> str:
         part = types.Part.from_bytes(data=image_bytes, mime_type=mime_type or "image/jpeg")

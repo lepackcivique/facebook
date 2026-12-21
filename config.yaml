@@ -87,6 +87,10 @@ photos:
   download_timeout: 15
   max_candidates: 8
   cluster_max_articles: 4
+  vision_check: true
+  relevance_min_score: 60     # Gemini Vision : photo retenue seulement si pertinente et score >= 60
+  google_images_enabled: true
+  google_max_queries: 2
   bing_enabled: true
   bing_max_queries: 2
   bing_blocked_domains:
@@ -114,6 +118,7 @@ image:
   cloudflare_model: "@cf/black-forest-labs/flux-1-schnell"
   cloudflare_steps: 4
   max_ai_tries: 1              # 36 posts/jour × 1 image IA max ≈ 6 220 neurons < 10 000 gratuits
+  max_ai_images_per_post: 2    # 2e visuel IA uniquement si aucune photo web pertinente ne couvre le 2e slot
   check_ai_text: true
   pollinations_fallback: true
   pollinations_model: "flux"

@@ -6,6 +6,7 @@ import logging
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Callable
 from urllib.parse import urlsplit
 
 import cv2
@@ -20,9 +21,10 @@ from .sources import SourceItem, normalize_url
 log = logging.getLogger(__name__)
 
 BING_URL = "https://www.bing.com/images/search"
+GOOGLE_URL = "https://www.google.com/search"
 SIFT_FEATURES = cv2.SIFT_create(nfeatures=1200)
 
-KIND_BASE = {"article": 100.0, "cluster": 85.0, "bing": 65.0}
+KIND_BASE = {"article": 100.0, "cluster": 85.0, "google": 70.0, "bing": 65.0}
 DOCUMENT_WORDS = (
     "certificat", "certificate", "diplom", "décret", "decret", "arrêté", "arrete",
     "attestation", "brevet", "lettre", "letter", "journal", "affiche", "poster", "logo",
@@ -213,6 +215,91 @@ def _bing_urls(query: str, limit: int = 14) -> list[str]:
         return []
 
 
+def _google_urls(query: str, limit: int = 14) -> list[str]:
+    query = _squash(query)
+    if not query:
+        return []
+    try:
+        response = requests.get(
+            GOOGLE_URL,
+            params={"q": query, "tbm": "isch", "hl": "fr", "gl": "fr"},
+            headers={"User-Agent": extract.USER_AGENT, "Accept-Language": "fr-FR,fr;q=0.9"},
+            timeout=20,
+        )
+        response.raise_for_status()
+        text = html.unescape(response.text)
+        for escaped, plain in (
+            ("\\u003d", "="),
+            ("\\u0026", "&"),
+            ("\\u002F", "/"),
+            ("\\u003F", "?"),
+            ("\\/", "/"),
+        ):
+            text = text.replace(escaped, plain)
+        urls: list[str] = []
+        for match in re.finditer(r'https?://[^"\s<>\\]+?\.(?:jpe?g|png|webp|avif)(?:\?[^"\s<>\\]*)?', text, re.IGNORECASE):
+            url = match.group(0)
+            host = urlsplit(url).netloc.lower()
+            if any(blocked in host for blocked in ("gstatic.com", "google.com", "googleusercontent.com")):
+                continue
+            if url not in urls:
+                urls.append(url)
+            if len(urls) >= limit:
+                break
+        return urls
+    except Exception as exc:  # noqa: BLE001
+        log.info("Recherche Google Images indisponible pour « %s » : %s", query[:50], exc)
+        return []
+
+
+def _make_relevance_checker(
+    ai_client,
+    facts: dict,
+    source_title: str,
+    min_score: int = 60,
+) -> Callable[[Image.Image, str], bool] | None:
+    if ai_client is None:
+        return None
+
+    def check(image: Image.Image, url: str) -> bool:
+        try:
+            preview = image.convert("RGB").copy()
+            preview.thumbnail((512, 512), Image.Resampling.LANCZOS)
+            buffer = io.BytesIO()
+            preview.save(buffer, format="JPEG", quality=82)
+            report = ai_client.check_photo_relevance(
+                buffer.getvalue(),
+                facts,
+                source_title=source_title,
+                mime_type="image/jpeg",
+            )
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Contrôle de pertinence photo indisponible (%s) : %s — photo acceptée par défaut", url[:80], exc)
+            return True
+        if not isinstance(report, dict):
+            return True
+        try:
+            score = int(round(float(report.get("score", 0))))
+        except (TypeError, ValueError):
+            score = 0
+        relevant = bool(report.get("relevant"))
+        subject = " ".join(str(report.get("subject") or "").split())[:80]
+        reason = " ".join(str(report.get("reason") or "").split())[:120]
+        if relevant and score >= min_score:
+            log.info("Photo pertinente [%d/100] (%s) : %s", score, subject or "sujet", url[:95])
+            return True
+        log.info(
+            "Photo écartée (hors sujet, %d/100%s) : %s — %s",
+            score,
+            (", " + subject) if subject else "",
+            url[:95],
+            reason,
+        )
+        return False
+
+    return check
+
+
 def _try_download_urls(
     urls: list[str],
     kind: str,
@@ -222,6 +309,8 @@ def _try_download_urls(
     candidates: list[PhotoCandidate],
     seen_urls: set[str],
     max_new: int,
+    relevance_check: Callable[[Image.Image, str], bool] | None = None,
+    rejected_media: set[str] | None = None,
 ) -> int:
     photos_cfg = cfg.get("photos", {})
     min_width = int(photos_cfg.get("min_width", 600))
@@ -242,14 +331,17 @@ def _try_download_urls(
         lowered = str(url).lower()
         if any(word in lowered for word in ("logo", "sprite", "placeholder", "avatar", "pixel.gif", "1x1")):
             continue
-        if kind == "bing":
+        if kind in ("bing", "google"):
             host = urlsplit(str(url)).netloc.lower()
             blocked = [str(domain).lower() for domain in photos_cfg.get("bing_blocked_domains", [])]
             if any(domain and domain in host for domain in blocked):
-                log.info("Photo Bing écartée (banque d'images) : %s", url[:95])
+                log.info("Photo %s écartée (banque d'images) : %s", kind.capitalize(), url[:95])
                 continue
 
         media_key = _image_key(url)
+        if rejected_media and media_key in rejected_media:
+            log.info("Photo du même média déjà écartée (hors sujet) : %s", url[:95])
+            continue
         if any(candidate.image_id == media_key and not candidate.padded for candidate in candidates):
             log.info("Photo du même média (autre recadrage) écartée : %s", url[:95])
             continue
@@ -301,6 +393,11 @@ def _try_download_urls(
             else:
                 log.info("Photo visuellement identique (même photo recadrée) écartée : %s", url[:95])
                 continue
+
+        if relevance_check is not None and not relevance_check(image, url):
+            if rejected_media is not None:
+                rejected_media.add(media_key)
+            continue
 
         image.thumbnail((2200, 2200), Image.Resampling.LANCZOS)
         path = out_dir / f"webphoto_{stamp}_{len(candidates) + 1}_{kind}.jpg"
@@ -413,18 +510,37 @@ def find_photos(
     cfg: dict,
     out_dir: Path,
     stamp: str,
+    ai_client=None,
+    source_title: str = "",
 ) -> tuple[Path | None, Path | None]:
-    """Trouve jusqu'à 2 photos web nettes et représentatives : une pour le haut, une pour le bas."""
+    """Trouve jusqu'à 2 photos web nettes, pertinentes et représentatives : une pour le haut, une pour le bas."""
     photos_cfg = cfg.get("photos", {})
     cluster_max = int(photos_cfg.get("cluster_max_articles", 4))
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    relevance_check = None
+    if ai_client is not None and photos_cfg.get("vision_check", True):
+        min_score = int(photos_cfg.get("relevance_min_score", 60))
+        relevance_check = _make_relevance_checker(ai_client, facts, source_title, min_score)
+    rejected_media: set[str] = set()
 
     candidates: list[PhotoCandidate] = []
     seen_urls: set[str] = set()
 
     # 1) Photos de l'article choisi
     article_urls = _article_candidates(selected, article_data)
-    _try_download_urls(article_urls, "article", cfg, out_dir, stamp, candidates, seen_urls, max_new=6)
+    _try_download_urls(
+        article_urls,
+        "article",
+        cfg,
+        out_dir,
+        stamp,
+        candidates,
+        seen_urls,
+        max_new=6,
+        relevance_check=relevance_check,
+        rejected_media=rejected_media,
+    )
     clean_count = sum(1 for candidate in candidates if not candidate.padded)
     log.info(
         "Photos web : %d depuis l'article choisi (%d nettes, %d à bandes floues, %d URL(s) examinée(s))",
@@ -437,21 +553,66 @@ def find_photos(
     # 2) Photos des autres articles du même sujet (cluster) — dès qu'il manque une photo nette ou un paysage net
     if _needs_more(candidates):
         cluster_urls = _cluster_candidate_urls(items, selected, cluster_max)
-        _try_download_urls(cluster_urls, "cluster", cfg, out_dir, stamp, candidates, seen_urls, max_new=3)
+        _try_download_urls(
+            cluster_urls,
+            "cluster",
+            cfg,
+            out_dir,
+            stamp,
+            candidates,
+            seen_urls,
+            max_new=3,
+            relevance_check=relevance_check,
+            rejected_media=rejected_media,
+        )
         log.info("Photos web : %d après le cluster (%d URL(s) examinée(s))", len(candidates), len(cluster_urls))
 
     queries = _photo_queries(facts)
 
-    # 3) Bing Images (remplace Wikipédia) uniquement si nécessaire
-    if _needs_more(candidates) and photos_cfg.get("bing_enabled", True) and queries:
-        max_queries = int(photos_cfg.get("bing_max_queries", 2))
-        bing_urls: list[str] = []
-        for query in queries[:max_queries]:
-            bing_urls.extend(url for url in _bing_urls(query) if url not in bing_urls)
-            if len(bing_urls) >= 16:
-                break
-        _try_download_urls(bing_urls, "bing", cfg, out_dir, stamp, candidates, seen_urls, max_new=3)
-        log.info("Photos web : %d après Bing (%d URL(s) examinée(s))", len(candidates), len(bing_urls))
+    # 3) Google Images puis Bing Images uniquement si nécessaire
+    if _needs_more(candidates) and queries:
+        if photos_cfg.get("google_images_enabled", True):
+            max_google = int(photos_cfg.get("google_max_queries", 2))
+            google_urls: list[str] = []
+            for query in queries[:max_google]:
+                google_urls.extend(url for url in _google_urls(query) if url not in google_urls)
+                if len(google_urls) >= 16:
+                    break
+            if google_urls:
+                _try_download_urls(
+                    google_urls,
+                    "google",
+                    cfg,
+                    out_dir,
+                    stamp,
+                    candidates,
+                    seen_urls,
+                    max_new=3,
+                    relevance_check=relevance_check,
+                    rejected_media=rejected_media,
+                )
+            log.info("Photos web : %d après Google Images (%d URL(s) examinée(s))", len(candidates), len(google_urls))
+
+        if _needs_more(candidates) and photos_cfg.get("bing_enabled", True):
+            max_queries = int(photos_cfg.get("bing_max_queries", 2))
+            bing_urls: list[str] = []
+            for query in queries[:max_queries]:
+                bing_urls.extend(url for url in _bing_urls(query) if url not in bing_urls)
+                if len(bing_urls) >= 16:
+                    break
+            _try_download_urls(
+                bing_urls,
+                "bing",
+                cfg,
+                out_dir,
+                stamp,
+                candidates,
+                seen_urls,
+                max_new=3,
+                relevance_check=relevance_check,
+                rejected_media=rejected_media,
+            )
+            log.info("Photos web : %d après Bing (%d URL(s) examinée(s))", len(candidates), len(bing_urls))
 
     pool = _prefer_clean(candidates)
     top, bottom = _pick_pair(pool)
