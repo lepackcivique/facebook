@@ -56,5 +56,30 @@
     "ai_visual": true,
     "collage": true,
     "image": "outputs/post_20261221_114304.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/faits-divers/police/deux-jeunes-mis-en-examen-pour-un-projet-d-attentat-visant-notamment-des-personnalites-de-lfi_8338326.html#xtor=RSS-3-%5Bpolitique%5D",
+    "article_url": "https://www.franceinfo.fr/faits-divers/police/deux-jeunes-mis-en-examen-pour-un-projet-d-attentat-visant-notamment-des-personnalites-de-lfi_8338326.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Politique",
+    "status": "published",
+    "published_at": "2026-12-21T12:17:58+00:00",
+    "fb_post_id": "111342185251791_1143837098679264",
+    "title": "توجيه الاتهام إلى شابين بتخطيط لهجوم كان يستهدف بشكل خاص شخصيات من حزب فرنسا الأبية",
+    "title_lines": [
+      "توجيه الاتهام إلى شابين بتخطيط",
+      "لهجوم كان يستهدف بشكل خاص",
+      "شخصيات من حزب فرنسا الأبية"
+    ],
+    "source_title": "Deux jeunes mis en examen pour un projet d'attentat visant notamment des personnalités de LFI",
+    "category": "sécurité / terrorisme",
+    "score": 85.0,
+    "mentions": 2.6,
+    "google_matches": 1,
+    "reason": "Sujet fort d'actualité intérieure française touchant à la sécurité nationale et à des personnalités politiques (LFI), très relayé et distinct du précédent attentat déjoué.",
+    "photo_top": "outputs/webphoto_20261221_121749_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_121749_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_121749.png"
   }
 ]
