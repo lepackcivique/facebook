@@ -89,7 +89,11 @@ def render_card(
 
     palette = resolve_palette(cfg, article.get("palette"))
     brand = str(cfg.get("image", {}).get("brand", "ghorbalife"))
-    source_text = f"* المصدر: {source_label}".strip() if source_label else ""
+    source_text = (
+        f'* المصدر: <span dir="ltr">{html.escape(source_label)}</span>'
+        if source_label
+        else ""
+    )
 
     rendered = (
         template.replace("{{FONT_URL}}", _data_uri(font_path, "font/ttf"))
@@ -101,7 +105,7 @@ def render_card(
         .replace("{{C_ACCENT}}", palette["accent"])
         .replace("{{C_BANNER}}", palette["secondary"])
         .replace("{{TITLE_LINES_HTML}}", _title_lines_html(lines))
-        .replace("{{SOURCE_TEXT}}", html.escape(source_text))
+        .replace("{{SOURCE_TEXT}}", source_text)
         .replace("{{BRAND}}", html.escape(brand))
     )
 

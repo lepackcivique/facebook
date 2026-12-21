@@ -154,7 +154,7 @@ def run(cfg: dict, dry_run: bool) -> int:
         "oui" if visual_path else "non",
         source_label,
     )
-    source_line = f"* المصدر: {source_label}"
+    source_line = f"* المصدر: \u2066{source_label}\u2069"
     message = article["body"].strip() + "\n\n" + " ".join(article["hashtags"]) + "\n\n" + source_line
 
     if dry_run:
