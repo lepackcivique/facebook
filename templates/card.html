@@ -113,8 +113,8 @@
       const title = document.getElementById('title');
       const lines = Array.from(document.querySelectorAll('#title .tline'));
       const minSize = 42;
-      let titleSize = lines.length >= 4 ? 60 : lines.length === 3 ? 72 : lines.length === 2 ? 84 : 90;
-      if (titleSize > 84) { titleSize = 84; }
+      const initialSizes = { 2: 90, 3: 80, 4: 70, 5: 60 };
+      let titleSize = initialSizes[lines.length] || 72;
       const apply = () => {
         root.style.setProperty('--title-size', titleSize + 'px');
         root.style.setProperty('--title-stroke', Math.max(7, Math.round(titleSize * 0.15)) + 'px');

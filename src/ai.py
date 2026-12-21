@@ -45,7 +45,7 @@ Champs à produire :
 - visual_subject : description EN ANGLAIS concise d'un portrait éditorial du sujet principal (personne : rôle, âge approximatif, tenue, expression ; sinon objet ou symbole iconique fort), sur fond simple — sans micros, pupitres, banderoles, panneaux, documents, écrans ni aucun élément portant du texte.
 - visual_elements : liste EN ANGLAIS de 2 à 4 accessoires symboliques simples, sans AUCUN texte, chiffre ni logo (ex. "French tricolor fabric flag", "classical stone columns", "plain gold coins", "wooden gavel", "keys") — jamais de micros, pancartes, papiers, journaux, écrans, billets ni plaques.
 - mood : ambiance EN ANGLAIS (ex. "tense, dramatic, high contrast").
-- photo_queries : liste de 2 à 3 requêtes COURTES (français ou anglais, 2 à 5 mots) pour trouver sur Wikimedia / le web des photos réelles représentatives du sujet : nom de la personne publique, du lieu, de l'institution ou de l'objet symbole (ex. "Laurent Nuñez", "Assemblée nationale", "GIGN"). Pas les mots photo/image/actualité.
+- photo_queries : liste de 2 à 3 requêtes COURTES (français ou anglais, 2 à 5 mots) pour trouver sur Bing Images / le web des photos réelles représentatives du sujet : nom de la personne publique, du lieu, de l'institution ou de l'objet symbole (ex. "Laurent Nuñez", "Assemblée nationale", "GIGN"). Pas les mots photo/image/actualité.
 - palette : une clé parmi ["classique", "ocean", "emeraude", "ambre", "pourpre"].
 
 Réponds STRICTEMENT en JSON :
@@ -55,13 +55,13 @@ ARTICLE_SYSTEM = """Tu es rédacteur en chef d'une page Facebook d'actualité (g
 
 Tu reçois le TITRE SOURCE officiel d'un article de presse français (le vrai titre de l'article) et la fiche factuelle (JSON) de cet article.
 
-1) TITRE — traduction arabe FIDÈLE et COMPLÈTE du TITRE SOURCE :
-- Traduis le TITRE SOURCE intégralement, sans rien omettre, sans rien ajouter, sans rien inventer : garde TOUS les faits, noms, lieux, chiffres, dates et citations. Ne résume pas, ne coupe pas, ne remplace pas une information par une autre, pas de sensationnalisme qui déforme.
-- Le résultat doit être un vrai titre journalistique arabe naturel, représentatif et complet de l'article source.
-- Découpe ce titre complet en 1 à 4 lignes : LIGNE1 (obligatoire), LIGNE2/LIGNE3/LIGNE4 si nécessaire (lignes vides interdites ; n'utilise que le nombre de lignes utiles).
-  * Chaque ligne : 46 caractères maximum, coupe naturelle et grammaticalement correcte, sans point final, sans guillemets, sans emoji.
-  * Exemple de découpage : LIGNE1 = amorce, LIGNE2/LIGNE3/LIGNE4 = suite complète du titre dans l'ordre.
-- Tout le titre source doit être traduit dans ces lignes (ne laisse aucune information de côté).
+1) TITRE — traduction arabe FIDÈLE, COMPLÈTE et ACCROCHEUSE du TITRE SOURCE (style grand média d'information) :
+- Traduis le TITRE SOURCE intégralement : garde TOUS les faits, noms, lieux, chiffres, dates, citations et nuances (« notamment », « une première », « mis en examen » → « قيد التحقيق »/« إحالة على التحقيق » et non « توجيه الاتهام »).
+- Formulation accrocheuse et journalistique (verbes forts, tournures naturelles, ponctuation dynamique « .. » ou « : »), digne d'un grand média : elle doit donner envie de lire — MAIS le contenu informationnel reste STRICTEMENT identique au titre source.
+- INTERDIT : ajouter un contexte, un chiffre, un lieu, un âge, une date ou une précision absents du TITRE SOURCE (même si c'est vrai dans l'article, ex. ne jamais ajouter « depuis le début de la guerre ») ; retirer une information ; déformer une nuance, une causalité ou un degré de certitude ; ajouter un adjectif subjectif non porté par le titre.
+- Découpe ce titre complet en 2 à 5 lignes : LIGNE1 et LIGNE2 obligatoires ; LIGNE3/LIGNE4/LIGNE5 seulement si nécessaire.
+  * Chaque ligne : 46 caractères maximum, coupe naturelle et grammaticalement correcte, sans point final, sans emoji.
+  * Tout le titre source doit être traduit dans ces lignes (ne laisse rien de côté) ; si la traduction tient en une seule ligne, scinde-la en 2 lignes naturelles (sujet / prédicat ou deux groupes de sens) sans changer les mots.
 
 2) CORPS — à partir de la fiche factuelle (JSON) UNIQUEMENT :
 - Article ORIGINAL en arabe standard moderne (فصحى) de 170 à 230 mots (strictement entre 125 et 280), en 2 à 4 paragraphes séparés par une ligne vide (accroche, faits, contexte). Développe chaque fait (contexte, explications, implications) sans ajouter aucun fait nouveau. N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
@@ -75,16 +75,19 @@ LIGNE1: ...
 LIGNE2: ...
 LIGNE3: ...        (seulement si nécessaire)
 LIGNE4: ...        (seulement si nécessaire)
+LIGNE5: ...        (seulement si nécessaire)
 HASHTAGS: #... #...
 CORPS:
 ... (2 à 4 paragraphes) ...
 FIN"""
 
+TITLE_BACK_SYSTEM = """Tu es traducteur. Traduis en français le titre arabe fourni, le plus littéralement possible, sans rien ajouter, sans rien retirer et sans commentaire. Réponds uniquement par la traduction française, sans guillemets ni préambule."""
+
 AUDIT_SYSTEM = """Tu es vérificateur d'exactitude pour une page d'actualité.
 Compare l'article proposé à la fiche factuelle. Chaque fait important, chiffre, nom, date, lieu et causalité du corps de l'article doit être soutenu par la fiche.
 Les reformulations, les transitions et les formulations générales sont acceptées si elles ne déforment pas les faits. Ne refuse que les affirmations factuelles clairement absentes de la fiche ou contredites par elle. En cas de doute raisonnable, considère le passage comme soutenu (supported = true).
 
-Vérifie aussi la FIDÉLITÉ DU TITRE : les title_lines doivent être la traduction arabe COMPLÈTE et FIDÈLE du TITRE SOURCE fourni (tous les faits, noms, chiffres et nuances du titre source présents, rien d'ajouté, rien d'omis, pas de déformation). Signale dans title_errors tout manque, ajout ou déformation du titre source ; en cas de doute raisonnable, ne signale rien.
+Vérifie aussi la FIDÉLITÉ DU TITRE : les title_lines doivent être la traduction arabe COMPLÈTE et FIDÈLE du TITRE SOURCE fourni (mêmes informations, mêmes noms, chiffres, lieux, nuances, rien d'ajouté, rien d'omis, rien de déformé). Une formulation accrocheuse est acceptée tant que le contenu informationnel est identique. Utilise la TRADUCTION INVERSE (retraduction française du titre arabe) pour repérer tout ajout ou manque : par exemple, un contexte absent du TITRE SOURCE ( « depuis le début de la guerre », un chiffre, un lieu, un âge) est une erreur à signaler dans title_errors. Signale aussi tout élément du titre source non repris. En cas de doute raisonnable, ne signale rien.
 
 Vérifie aussi l'orthographe et la grammaire arabes (lettres en trop ou manquantes, mot mal orthographié, accord fautif). Ne signale que les fautes évidentes et certaines ; ne signale pas les choix de style ni les variantes admises ; en cas de doute, ne signale rien.
 
@@ -116,7 +119,7 @@ class AIError(RuntimeError):
 
 
 def _parse_article_output(raw: str) -> dict:
-    """Lit la réponse structurée par marqueurs (LIGNE1..LIGNE4, HASHTAGS, CORPS)."""
+    """Lit la réponse structurée par marqueurs (LIGNE1..LIGNE5, HASHTAGS, CORPS)."""
     text = (raw or "").strip()
     if text.startswith("{"):
         try:
@@ -128,7 +131,7 @@ def _parse_article_output(raw: str) -> dict:
     fields: dict[str, str] = {}
     body_lines: list[str] = []
     mode = "before"
-    markers = ("LIGNE1", "LIGNE2", "LIGNE3", "LIGNE4", "HASHTAGS", "CORPS")
+    markers = ("LIGNE1", "LIGNE2", "LIGNE3", "LIGNE4", "LIGNE5", "HASHTAGS", "CORPS")
     for raw_line in text.split("\n"):
         stripped = raw_line.strip()
         clean_line = re.sub(r"^[\-\*\•\s]+", "", stripped)
@@ -167,7 +170,7 @@ def _parse_article_output(raw: str) -> dict:
     hashtags = re.findall(r"#[^\s#]+", hashtags_raw)
     if not hashtags:
         hashtags = hashtags_raw.split()
-    title_lines = [fields.get(f"LIGNE{index}", "").strip() for index in range(1, 5)]
+    title_lines = [fields.get(f"LIGNE{index}", "").strip() for index in range(1, 6)]
     title_lines = [line for line in title_lines if line]
 
     missing = [] if fields.get("LIGNE1") else ["LIGNE1"]
@@ -344,6 +347,10 @@ class AIClient:
         self.image_models = list(cfg.get("ai", {}).get("image_models") or [])
         self.article_min_words = int(cfg.get("ai", {}).get("article_min_words", 150))
         self.article_max_words = int(cfg.get("ai", {}).get("article_max_words", 250))
+        title_cfg = cfg.get("title", {})
+        self.title_min_lines = int(title_cfg.get("min_lines", 2))
+        self.title_max_lines = int(title_cfg.get("max_lines", 5))
+        self.title_max_chars = int(title_cfg.get("max_chars_per_line", 46))
         palettes = cfg.get("palettes") or {}
         self.palette_keys = {str(key).lower() for key in palettes} if isinstance(palettes, dict) else set()
         default_palette = str(cfg.get("palette_default") or "classique").lower()
@@ -473,15 +480,21 @@ class AIClient:
         raw_lines = data.get("title_lines")
         if isinstance(raw_lines, str):
             raw_lines = [raw_lines]
-        if not isinstance(raw_lines, list) or not (1 <= len(raw_lines) <= 4):
-            raise ValueError("title_lines doit contenir 1 à 4 lignes")
+        if not isinstance(raw_lines, list) or not (self.title_min_lines <= len(raw_lines) <= self.title_max_lines + 1):
+            raise ValueError(
+                f"title_lines doit contenir {self.title_min_lines} à {self.title_max_lines} lignes"
+            )
         lines = [_clean_title_line(item) for item in raw_lines]
         lines = [line for line in lines if line]
-        if not (1 <= len(lines) <= 4):
-            raise ValueError("title_lines doit contenir 1 à 4 lignes non vides")
+        if not (self.title_min_lines <= len(lines) <= self.title_max_lines):
+            raise ValueError(
+                f"title_lines doit contenir {self.title_min_lines} à {self.title_max_lines} lignes non vides"
+            )
         for index, line in enumerate(lines, start=1):
-            if len(line) > 46:
-                raise ValueError(f"ligne {index} du titre = {len(line)} caractères (max 46)")
+            if len(line) > self.title_max_chars:
+                raise ValueError(
+                    f"ligne {index} du titre = {len(line)} caractères (max {self.title_max_chars})"
+                )
             if _arabic_chars(line) < 2:
                 raise ValueError(f"ligne {index} du titre non arabe")
             if "http" in line.lower() or "www." in line.lower():
@@ -519,12 +532,12 @@ class AIClient:
         )
         source_title_text = str(source_title or "")
         allowed_body = _numbers(facts_text) | _word_numbers(facts_text)
-        allowed_title = allowed_body | _numbers(source_title_text) | _word_numbers(source_title_text)
+        allowed_title = _numbers(source_title_text) | (_word_numbers(source_title_text) - {"1"})
 
         unknown_title = sorted(_numbers(" ".join(lines)) - allowed_title)
         if unknown_title:
             raise ValueError(
-                "chiffres du titre absents du titre source ou de la fiche : " + ", ".join(unknown_title)
+                "chiffres du titre absents du titre source : " + ", ".join(unknown_title)
             )
         unknown_body = sorted(_numbers(body) - allowed_body)
         if unknown_body:
@@ -537,11 +550,20 @@ class AIClient:
             "hashtags": _clean_hashtags(data.get("hashtags")),
         }
 
+    def back_translate_title(self, title_lines: list[str]) -> str:
+        arabic = " ".join(str(line).strip() for line in title_lines if str(line).strip())
+        raw = self._generate_text(TITLE_BACK_SYSTEM, arabic, json_mode=False, temperature=0.0)
+        cleaned = " ".join(str(raw or "").split()).strip(' "\'«»“”')
+        if not cleaned:
+            raise AIError("retraduction du titre vide")
+        return cleaned
+
     def audit_article(
         self,
         facts: dict,
         article: dict,
         source_title: str = "",
+        back_title: str = "",
     ) -> tuple[bool, list[str], list[str], list[str]]:
         facts_payload = {
             key: facts.get(key)
@@ -554,6 +576,8 @@ class AIClient:
         prompt = (
             "TITRE SOURCE officiel (français) :\n"
             + str(source_title or "")
+            + "\n\nTRADUCTION INVERSE DU TITRE ARABE (retraduction française, indicative) :\n"
+            + str(back_title or "")
             + "\n\nFiche factuelle :\n"
             + json.dumps(facts_payload, ensure_ascii=False, indent=2)
             + "\n\nArticle arabe à vérifier :\n"
@@ -592,7 +616,7 @@ class AIClient:
                 attempt_prompt += (
                     "\n\nIMPORTANT — la tentative précédente a été refusée pour ce motif : "
                     + feedback
-                    + "\nCorrige-le et réponds exactement au format demandé (LIGNE1, LIGNE2, LIGNE3, LIGNE4, HASHTAGS, CORPS, FIN), sans JSON ni markdown."
+                    + "\nCorrige-le et réponds exactement au format demandé (LIGNE1, LIGNE2, LIGNE3, LIGNE4, LIGNE5, HASHTAGS, CORPS, FIN), sans JSON ni markdown."
                 )
             try:
                 raw = self._generate_text(ARTICLE_SYSTEM, attempt_prompt, json_mode=False, temperature=0.85)
@@ -612,12 +636,38 @@ class AIClient:
                 continue
 
             try:
-                supported, claims, lang_errors, title_errors = self.audit_article(facts, article, source_title)
+                back_title = self.back_translate_title(article["title_lines"])
+            except Exception as exc:  # noqa: BLE001
+                feedback = f"retraduction du titre impossible : {exc}"
+                errors.append(feedback)
+                log.warning("Retraduction du titre impossible (essai %d/5) : %s", attempt, exc)
+                continue
+
+            structural_title_errors: list[str] = []
+            source_numbers = _numbers(source_title) | (_word_numbers(source_title) - {"1"})
+            back_numbers = _numbers(back_title) | (_word_numbers(back_title) - {"1"})
+            extra_numbers = sorted(back_numbers - source_numbers)
+            if extra_numbers:
+                structural_title_errors.append(
+                    "chiffres ajoutés au titre (retraduction) : " + ", ".join(extra_numbers)
+                )
+            missing_numbers = sorted(source_numbers - back_numbers)
+            if missing_numbers:
+                structural_title_errors.append(
+                    "chiffres du titre source absents de la retraduction : " + ", ".join(missing_numbers)
+                )
+
+            try:
+                supported, claims, lang_errors, title_errors = self.audit_article(
+                    facts, article, source_title, back_title
+                )
             except Exception as exc:  # noqa: BLE001 - sans audit, on ne publie pas
                 feedback = f"audit impossible : {exc}"
                 errors.append(feedback)
                 log.warning("Audit éditorial impossible (essai %d/5) : %s", attempt, exc)
                 continue
+
+            title_errors = title_errors + structural_title_errors
 
             if supported and not lang_errors and not title_errors:
                 article["palette"] = self._normalize_palette(facts.get("palette"))
@@ -638,7 +688,7 @@ class AIClient:
             feedback = (
                 "Audit éditorial — "
                 + reason
-                + ". Corrige ces points sans rien inventer (titre = traduction arabe complète et fidèle du titre source, corps fondé sur la fiche), puis renvoie tout le format complet (LIGNE1..LIGNE4, HASHTAGS, CORPS, FIN)."
+                + ". Corrige ces points sans rien inventer (titre = traduction arabe complète et fidèle du titre source, style accrocheur autorisé sans ajout ni omission, corps fondé sur la fiche), puis renvoie tout le format complet (LIGNE1..LIGNE5, HASHTAGS, CORPS, FIN)."
             )
             errors.append("audit : " + reason)
             log.warning("Audit éditorial refusé (essai %d/5) : %s", attempt, reason)

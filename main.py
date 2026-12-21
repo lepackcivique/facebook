@@ -35,11 +35,11 @@ def outlet_label(source: str) -> str:
 def _record_skipped(
     state_path: Path,
     entries: list[dict],
-    item: sources.SourceItem,
+    selection: select.Selection,
     reason: str,
-    category: str = "",
-    score: float | None = None,
+    source_title: str = "",
 ) -> None:
+    item = selection.item
     entry = {
         "id": item.id,
         "article_url": item.url,
@@ -49,10 +49,13 @@ def _record_skipped(
         "reason": reason,
         "processed_at": state.now_iso(),
         "title": item.title,
-        "category": category,
+        "source_title": source_title or item.title,
+        "category": selection.category,
+        "score": selection.score,
+        "band": selection.band,
+        "relevant": selection.relevant,
+        "real_interest": selection.real_interest,
     }
-    if score is not None:
-        entry["score"] = score
     state.add_entry(entries, entry)
     state.save_state(state_path, entries)
 
@@ -65,10 +68,25 @@ def _source_title(item: sources.SourceItem, article_data: extract.ArticleData) -
     return fallback or primary or item.title
 
 
-def run(cfg: dict, dry_run: bool) -> int:
+def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
     root = Path(cfg["_root"])
     state_path = root / cfg.get("paths", {}).get("state", "posted.json")
     entries = state.load_state(state_path)
+    now = datetime.now(timezone.utc)
+
+    # Garde-fou anti-doublon : pas deux publications à moins de min_gap_minutes (sauf dry-run / force)
+    if not dry_run and not force:
+        last = state.last_published_at(entries)
+        min_gap = int(cfg.get("publish", {}).get("min_gap_minutes", 36))
+        if last is not None:
+            elapsed = (now - last).total_seconds() / 60.0
+            if elapsed < min_gap:
+                log.info(
+                    "Garde-fou : dernière publication il y a %.1f min (< %d min) — créneau ignoré.",
+                    elapsed,
+                    min_gap,
+                )
+                return 0
 
     log.info("Lecture des flux RSS français…")
     items, google_titles, errors = sources.fetch_sources(cfg)
@@ -82,114 +100,173 @@ def run(cfg: dict, dry_run: bool) -> int:
         raise RuntimeError("Aucun article récupéré depuis les flux RSS (tous les flux sont en échec ?)")
 
     ai_client = ai_mod.AIClient(cfg)
-    selection = select.choose_topic(ai_client, cfg, items, google_titles, entries)
-    if selection is None:
-        log.info("Aucun sujet retenu pour ce passage (seuil non atteint ou sujets déjà traités).")
+    selections = select.choose_topics(ai_client, cfg, items, google_titles, entries, now=now)
+    if not selections:
+        log.info("Aucun sujet éligible pour ce créneau (seuils hybrides / doublons / file vide).")
         return 0
-
-    item = selection.item
-    article_data = extract.fetch_article(item.url)
-    log.info(
-        "Article source : %d caractère(s) de texte | %d image(s) repérée(s) | %s",
-        len(article_data.text),
-        len(article_data.images),
-        item.url,
-    )
-    material = extract.build_material(item, article_data)
-    if len(material) < 80:
-        log.warning("Matériau source insuffisant : sujet ignoré.")
-        if not dry_run:
-            _record_skipped(state_path, entries, item, "matériau source insuffisant", selection.category, selection.score)
-        return 0
-
-    facts = ai_client.make_facts(material)
-    if not facts.get("newsworthy", True) or not facts.get("facts"):
-        log.info("Sujet jugé non publiable par l'IA (newsworthy=false) : ignoré.")
-        if not dry_run:
-            _record_skipped(state_path, entries, item, "newsworthy=false", selection.category, selection.score)
-        return 0
-
-    source_title = _source_title(item, article_data)
-    log.info("Titre source officiel : %s", source_title)
-    log.info(
-        "Fiche de faits : %d fait(s) | sujet : %s | palette : %s",
-        len(facts["facts"]),
-        facts.get("topic", "?"),
-        facts.get("palette", "classique"),
-    )
-
-    article = ai_client.write_article(facts, source_title)
-    log.info("Titre arabe (%d ligne(s), %d mots) : %s", len(article["title_lines"]), len(article["title"].split()), " | ".join(article["title_lines"]))
-    log.info("Article : %d mots | hashtags : %s", len(article["body"].split()), " ".join(article["hashtags"]))
-
-    out_dir = root / cfg.get("paths", {}).get("outputs", "outputs")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-
-    photo_top, photo_bottom = web_images.find_photos(items, item, article_data, facts, cfg, out_dir, stamp)
-    visual_path: Path | None = None
-    if photo_top is None or photo_bottom is None:
-        log.info("Moins de 2 photos web : génération d'un visuel IA de secours")
-        visual_path = image_ai.generate_visual(ai_client, facts, cfg, out_dir, stamp)
-        if visual_path is not None:
-            if photo_top is None:
-                photo_top = visual_path
-            elif photo_bottom is None:
-                photo_bottom = visual_path
-
-    source_label = outlet_label(item.source)
-    image_path = card.render_card(
-        article,
-        photo_top,
-        photo_bottom,
-        source_label,
-        out_dir / f"post_{stamp}.png",
-        cfg,
-    )
 
     log.info(
-        "Composition finale : photo haut=%s | photo bas=%s | visuel IA=%s | source=%s",
-        "oui" if photo_top else "non",
-        "oui" if photo_bottom else "non",
-        "oui" if visual_path else "non",
-        source_label,
+        "%d candidat(s) éligible(s) à essayer (bandes : %s)",
+        len(selections),
+        ", ".join(f"{sel.band}:{sel.score:.0f}" for sel in selections),
     )
-    source_line = f"* المصدر: \u2066{source_label}\u2069"
-    message = article["body"].strip() + "\n\n" + " ".join(article["hashtags"]) + "\n\n" + source_line
+    had_error = False
 
-    if dry_run:
-        log.info("[DRY-RUN] Image : %s", image_path)
-        log.info("[DRY-RUN] Message qui serait publié :\n%s", message)
+    for attempt, selection in enumerate(selections, start=1):
+        item = selection.item
+        log.info(
+            "Essai %d/%d : [%.0f/100 · %s] %s — %s (%s)",
+            attempt,
+            len(selections),
+            selection.score,
+            selection.band,
+            item.title[:100],
+            item.source,
+            item.url,
+        )
+        try:
+            article_data = extract.fetch_article(item.url)
+            log.info(
+                "Article source : %d caractère(s) de texte | %d image(s) repérée(s) | %s",
+                len(article_data.text),
+                len(article_data.images),
+                item.url,
+            )
+            material = extract.build_material(item, article_data)
+            if len(material) < 80:
+                log.warning("Matériau source insuffisant : candidat ignoré.")
+                if not dry_run:
+                    _record_skipped(state_path, entries, selection, "matériau source insuffisant")
+                continue
+
+            facts = ai_client.make_facts(material)
+            if not facts.get("newsworthy", True) or not facts.get("facts"):
+                log.info("Sujet jugé non publiable par l'IA (newsworthy=false) : candidat ignoré.")
+                if not dry_run:
+                    _record_skipped(state_path, entries, selection, "newsworthy=false")
+                continue
+
+            if selection.band == "interet_reel" and len(facts["facts"]) < 3:
+                log.info(
+                    "Bande 55–59 : fiche de %d fait(s) (<3) — intérêt réel non confirmé, candidat suivant.",
+                    len(facts["facts"]),
+                )
+                if not dry_run:
+                    _record_skipped(
+                        state_path,
+                        entries,
+                        selection,
+                        "intérêt réel non confirmé (moins de 3 faits solides)",
+                    )
+                continue
+
+            source_title = _source_title(item, article_data)
+            log.info("Titre source officiel : %s", source_title)
+            log.info(
+                "Fiche de faits : %d fait(s) | sujet : %s | palette : %s",
+                len(facts["facts"]),
+                facts.get("topic", "?"),
+                facts.get("palette", "classique"),
+            )
+
+            article = ai_client.write_article(facts, source_title)
+        except ai_mod.AIError as exc:
+            had_error = True
+            log.warning("Échec IA pour ce candidat (essai %d/%d) : %s", attempt, len(selections), exc)
+            continue
+        except Exception as exc:  # noqa: BLE001
+            had_error = True
+            log.warning("Échec technique pour ce candidat (essai %d/%d) : %s", attempt, len(selections), exc)
+            continue
+
+        log.info(
+            "Titre arabe (%d ligne(s), %d mots) : %s",
+            len(article["title_lines"]),
+            len(article["title"].split()),
+            " | ".join(article["title_lines"]),
+        )
+        log.info("Article : %d mots | hashtags : %s", len(article["body"].split()), " ".join(article["hashtags"]))
+
+        out_dir = root / cfg.get("paths", {}).get("outputs", "outputs")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+
+        photo_top, photo_bottom = web_images.find_photos(items, item, article_data, facts, cfg, out_dir, stamp)
+        visual_path: Path | None = None
+        if photo_top is None or photo_bottom is None:
+            log.info("Moins de 2 photos web nettes : génération d'un visuel IA de secours (1 essai max)")
+            visual_path = image_ai.generate_visual(ai_client, facts, cfg, out_dir, stamp)
+            if visual_path is not None:
+                if photo_top is None and photo_bottom is None:
+                    photo_top = visual_path
+                elif photo_top is None:
+                    photo_top = visual_path
+                elif photo_bottom is None:
+                    photo_bottom = visual_path
+
+        source_label = outlet_label(item.source)
+        image_path = card.render_card(
+            article,
+            photo_top,
+            photo_bottom,
+            source_label,
+            out_dir / f"post_{stamp}.png",
+            cfg,
+        )
+
+        log.info(
+            "Composition finale : photo haut=%s | photo bas=%s | visuel IA=%s | source=%s",
+            "oui" if photo_top else "non",
+            "oui" if photo_bottom else "non",
+            "oui" if visual_path else "non",
+            source_label,
+        )
+        source_line = f"* المصدر: \u2066{source_label}\u2069"
+        message = article["body"].strip() + "\n\n" + " ".join(article["hashtags"]) + "\n\n" + source_line
+
+        if dry_run:
+            log.info("[DRY-RUN] Image : %s", image_path)
+            log.info("[DRY-RUN] Message qui serait publié :\n%s", message)
+            return 0
+
+        fb_post_id = facebook.publish_photo(image_path, message, cfg)
+        state.add_entry(
+            entries,
+            {
+                "id": item.id,
+                "article_url": item.url,
+                "source": source_label,
+                "source_feed": item.source,
+                "status": "published",
+                "published_at": state.now_iso(),
+                "fb_post_id": fb_post_id,
+                "title": article["title"],
+                "title_lines": article["title_lines"],
+                "source_title": source_title,
+                "category": selection.category,
+                "score": selection.score,
+                "band": selection.band,
+                "relevant": selection.relevant,
+                "real_interest": selection.real_interest,
+                "mentions": selection.mentions,
+                "google_matches": selection.google_matches,
+                "reason": selection.reason,
+                "photo_top": str(photo_top.relative_to(root)).replace("\\", "/") if photo_top else None,
+                "photo_bottom": str(photo_bottom.relative_to(root)).replace("\\", "/") if photo_bottom else None,
+                "ai_visual": bool(visual_path),
+                "image": str(image_path.relative_to(root)).replace("\\", "/"),
+            },
+        )
+        state.save_state(state_path, entries)
+        log.info("Publication réussie : %s", fb_post_id)
         return 0
 
-    fb_post_id = facebook.publish_photo(image_path, message, cfg)
-    state.add_entry(
-        entries,
-        {
-            "id": item.id,
-            "article_url": item.url,
-            "source": source_label,
-            "source_feed": item.source,
-            "status": "published",
-            "published_at": state.now_iso(),
-            "fb_post_id": fb_post_id,
-            "title": article["title"],
-            "title_lines": article["title_lines"],
-            "source_title": source_title,
-            "category": selection.category,
-            "score": selection.score,
-            "mentions": selection.mentions,
-            "google_matches": selection.google_matches,
-            "reason": selection.reason,
-            "photo_top": str(photo_top.relative_to(root)).replace("\\", "/") if photo_top else None,
-            "photo_bottom": str(photo_bottom.relative_to(root)).replace("\\", "/") if photo_bottom else None,
-            "ai_visual": bool(visual_path),
-            "image": str(image_path.relative_to(root)).replace("\\", "/"),
-        },
+    log.warning(
+        "Aucun candidat n'a pu être publié sur ce créneau (%d essayé(s)).%s",
+        len(selections),
+        " Erreurs IA/techniques rencontrées." if had_error else "",
     )
-    state.save_state(state_path, entries)
-    log.info("Publication réussie : %s", fb_post_id)
-    return 0
+    return 1 if had_error else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -199,7 +276,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Sélectionne, génère l'article et l'image sans publier ni modifier posted.json",
+        help="Sélectionne et génère l'article et l'image sans publier ni modifier posted.json",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Ignore le garde-fou de 36 min entre deux publications (tests manuels)",
     )
     parser.add_argument("--config", default=None, help="Chemin vers config.yaml")
     args = parser.parse_args(argv)
@@ -207,7 +289,7 @@ def main(argv: list[str] | None = None) -> int:
     setup_logging()
     try:
         cfg = config_mod.load_config(args.config)
-        return run(cfg, args.dry_run)
+        return run(cfg, args.dry_run, args.force)
     except Exception:  # noqa: BLE001
         logging.getLogger("main").exception("Échec du run")
         return 1

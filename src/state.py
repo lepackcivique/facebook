@@ -42,12 +42,32 @@ def posted_urls(entries: list[dict]) -> set[str]:
 def recent_titles(entries: list[dict], limit: int = 12) -> list[str]:
     titles: list[str] = []
     for entry in reversed(entries):
-        title = str(entry.get("title") or "").strip()
+        title = str(entry.get("source_title") or entry.get("title") or "").strip()
         if title and title not in titles:
             titles.append(title)
         if len(titles) >= limit:
             break
     return titles
+
+
+def last_published_at(entries: list[dict]) -> datetime | None:
+    latest: datetime | None = None
+    for entry in entries:
+        if entry.get("status") != "published":
+            continue
+        raw = entry.get("published_at")
+        if not raw:
+            continue
+        try:
+            value = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+        value = value.astimezone(timezone.utc)
+        if latest is None or value > latest:
+            latest = value
+    return latest
 
 
 def recent_categories(entries: list[dict], limit: int = 5) -> list[str]:

@@ -17,11 +17,9 @@ from .sources import SourceItem, normalize_url
 
 log = logging.getLogger(__name__)
 
-WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
-WIKIMEDIA_UA = "ghorbalife-news-bot/1.0 (https://github.com/lepackcivique/facebook; editorial photo sourcing)"
 BING_URL = "https://www.bing.com/images/search"
 
-KIND_BASE = {"article": 100.0, "cluster": 85.0, "wikimedia": 65.0, "bing": 55.0}
+KIND_BASE = {"article": 100.0, "cluster": 85.0, "bing": 65.0}
 DOCUMENT_WORDS = (
     "certificat", "certificate", "diplom", "décret", "decret", "arrêté", "arrete",
     "attestation", "brevet", "lettre", "letter", "journal", "affiche", "poster", "logo",
@@ -132,113 +130,19 @@ def _cluster_candidate_urls(items: list[SourceItem], selected: SourceItem, max_a
     return urls
 
 
-def _wikipedia_pageimage_urls(queries: list[str]) -> list[str]:
-    """Image principale (portrait/infobox) des pages Wikipédia correspondant aux requêtes."""
-    urls: list[str] = []
-    for query in queries[:3]:
-        query = _squash(query)
-        if not query:
-            continue
-        for lang in ("fr", "en"):
-            params = {
-                "action": "query",
-                "format": "json",
-                "generator": "search",
-                "gsrsearch": query,
-                "gsrlimit": 3,
-                "prop": "pageimages",
-                "piprop": "thumbnail|original",
-                "pithumbsize": 1600,
-                "redirects": 1,
-            }
-            try:
-                response = requests.get(
-                    f"https://{lang}.wikipedia.org/w/api.php",
-                    params=params,
-                    headers={"User-Agent": WIKIMEDIA_UA},
-                    timeout=20,
-                )
-                response.raise_for_status()
-                pages = (response.json().get("query") or {}).get("pages") or {}
-                ordered = sorted(pages.values(), key=lambda page: page.get("index", 999))
-                for page in ordered:
-                    title = str(page.get("title", ""))
-                    if _is_document_like(title):
-                        continue
-                    image = (page.get("thumbnail") or {}).get("source") or (page.get("original") or {}).get("source")
-                    if not image or not str(image).startswith("http"):
-                        continue
-                    if _is_document_like(image):
-                        continue
-                    if image not in urls:
-                        urls.append(str(image))
-                    if len(urls) >= 4:
-                        return urls
-            except Exception as exc:  # noqa: BLE001
-                log.info("Wikipédia indisponible (%s) pour « %s » : %s", lang, query[:50], exc)
-            if len(urls) >= 2:
-                break
-    return urls
-
-
-def _wikimedia_urls(queries: list[str], limit_per_query: int = 6) -> list[str]:
-    urls: list[str] = _wikipedia_pageimage_urls(queries)
-    if len(urls) >= 3:
-        return urls
-    for query in queries[:2]:
-        query = _squash(query)
-        if not query:
-            continue
-        params = {
-            "action": "query",
-            "format": "json",
-            "generator": "search",
-            "gsrsearch": query,
-            "gsrnamespace": 6,
-            "gsrlimit": limit_per_query,
-            "prop": "imageinfo",
-            "iiprop": "url|size|mime",
-            "iiurlwidth": 1800,
-        }
-        try:
-            response = requests.get(WIKIMEDIA_API, params=params, headers={"User-Agent": WIKIMEDIA_UA}, timeout=20)
-            response.raise_for_status()
-            pages = (response.json().get("query") or {}).get("pages") or {}
-            for page in pages.values():
-                if _is_document_like(str(page.get("title", ""))):
-                    continue
-                info_list = page.get("imageinfo") or []
-                if not info_list:
-                    continue
-                info = info_list[0]
-                mime = str(info.get("mime", "")).lower()
-                if mime not in ("image/jpeg", "image/png", "image/webp"):
-                    continue
-                width = int(info.get("width") or 0)
-                height = int(info.get("height") or 0)
-                if width < 700 or height < 500:
-                    continue
-                ratio = width / float(max(height, 1))
-                if ratio < 0.5 or ratio > 2.2:
-                    continue
-                url = str(info.get("thumburl") or info.get("url") or "")
-                if url.startswith("http") and not _is_document_like(url) and url not in urls:
-                    urls.append(url)
-                if len(urls) >= 8:
-                    return urls
-        except Exception as exc:  # noqa: BLE001
-            log.info("Wikimedia indisponible pour « %s » : %s", query[:50], exc)
-    return urls
-
-
-def _bing_urls(query: str, limit: int = 12) -> list[str]:
+def _bing_urls(query: str, limit: int = 14) -> list[str]:
     query = _squash(query)
     if not query:
         return []
     try:
         response = requests.get(
             BING_URL,
-            params={"q": query, "form": "HDRSC2", "first": 1},
+            params={
+                "q": query,
+                "form": "HDRSC2",
+                "first": 1,
+                "qft": "+filterui:imagesize-large",
+            },
             headers={"User-Agent": extract.USER_AGENT, "Accept-Language": "fr-FR,fr;q=0.9"},
             timeout=20,
         )
@@ -286,6 +190,12 @@ def _try_download_urls(
         lowered = str(url).lower()
         if any(word in lowered for word in ("logo", "sprite", "placeholder", "avatar", "pixel.gif", "1x1")):
             continue
+        if kind == "bing":
+            host = urlsplit(str(url)).netloc.lower()
+            blocked = [str(domain).lower() for domain in photos_cfg.get("bing_blocked_domains", [])]
+            if any(domain and domain in host for domain in blocked):
+                log.info("Photo Bing écartée (banque d'images) : %s", url[:95])
+                continue
 
         padded = _is_padded_url(url)
         fetched = extract.fetch_image_bytes(url, timeout=timeout, max_bytes=12_000_000)
@@ -454,21 +364,16 @@ def find_photos(
 
     queries = _photo_queries(facts)
 
-    # 3) Wikimedia / Wikipédia uniquement si nécessaire
-    if _needs_more(candidates) and photos_cfg.get("wikimedia_enabled", True) and queries:
-        wiki_urls = _wikimedia_urls(queries)
-        _try_download_urls(wiki_urls, "wikimedia", cfg, out_dir, stamp, candidates, seen_urls, max_new=2)
-        log.info("Photos web : %d après Wikimedia (%d URL(s))", len(candidates), len(wiki_urls))
-
-    # 4) Bing Images uniquement en dernier recours
+    # 3) Bing Images (remplace Wikipédia) uniquement si nécessaire
     if _needs_more(candidates) and photos_cfg.get("bing_enabled", True) and queries:
+        max_queries = int(photos_cfg.get("bing_max_queries", 2))
         bing_urls: list[str] = []
-        for query in queries[:2]:
+        for query in queries[:max_queries]:
             bing_urls.extend(url for url in _bing_urls(query) if url not in bing_urls)
-            if len(bing_urls) >= 10:
+            if len(bing_urls) >= 16:
                 break
-        _try_download_urls(bing_urls, "bing", cfg, out_dir, stamp, candidates, seen_urls, max_new=2)
-        log.info("Photos web : %d après Bing (%d URL(s))", len(candidates), len(bing_urls))
+        _try_download_urls(bing_urls, "bing", cfg, out_dir, stamp, candidates, seen_urls, max_new=3)
+        log.info("Photos web : %d après Bing (%d URL(s) examinée(s))", len(candidates), len(bing_urls))
 
     pool = _prefer_clean(candidates)
     top, bottom = _pick_pair(pool)

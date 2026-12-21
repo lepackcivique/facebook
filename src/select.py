@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import re
 import unicodedata
@@ -22,18 +23,11 @@ STOPWORDS = {
     "premier", "premiere", "premiers", "premieres", "nouveau", "nouvelle", "nouveaux",
     "nouvelles", "info", "infos", "video", "videos", "direct", "live", "exclusif",
     "exclusive", "apres", "avec", "sans", "cest", "qu", "quil", "quelle", "quels",
-    "quelles", "cest", "voici", "voila", "selon", "face", "tout", "rien",
+    "quelles", "voici", "voila", "selon", "face", "tout", "rien",
 }
 
-CATEGORY_HINTS = (
-    "immigration", "aides", "démarches", "demarches", "loi", "gouvernement", "politique",
-    "société", "societe", "économie", "economie", "faits divers", "sécurité", "securite",
-    "santé", "sante", "logement", "éducation", "education", "transport", "emploi",
-    "international", "justice", "pouvoir d'achat", "retraites", "énergie", "energie",
-)
-
 SELECTION_SYSTEM = """Tu es rédacteur en chef de « ghorbalife », page Facebook d'information pour un public arabophone en France et en Europe.
-Tu dois choisir LE meilleur sujet à publier maintenant (un seul), à partir des articles candidats fournis.
+Tu dois classer les sujets candidats pour choisir celui à publier maintenant, à partir des articles fournis.
 
 LIGNE ÉDITORIALE (à privilégier fortement) :
 immigration, aides sociales, démarches administratives, lois, gouvernement, faits divers marquants, sécurité/terrorisme en France, pouvoir d'achat, santé, logement, éducation, transport, énergie, emploi — tout sujet chaud qui touche la vie quotidienne en France.
@@ -46,15 +40,25 @@ GRILLE DE NOTATION /100 :
 - Chiffres, dates, conséquences concrètes exploitables : 15 points
 - Originalité par rapport aux derniers posts et équilibre des rubriques : 15 points
 
+CALIBRAGE DU SCORE (important) :
+- 65 à 100 : sujet chaud majeur, priorité absolue.
+- 60 à 64 : sujet pertinent pour la ligne éditoriale (France / vie quotidienne) mais moins chaud.
+- 55 à 59 : sujet d'intérêt réel et vérifiable (fait précis, source sérieuse, enjeu concret).
+- Moins de 55 : sujet à écarter.
+
+DEUX INDICATEURS À RETOURNER POUR CHAQUE SUJET :
+- relevant : true si le sujet appartient à la ligne éditoriale ci-dessus (France, vie quotidienne), sinon false.
+- real_interest : true si l'information présente un intérêt réel et vérifiable (enjeu concret, faits précis, source sérieuse) ; false pour rumeur, buzz, people, pub, contenu anodin.
+
 À REFUSER OU NOTER TRÈS BAS :
 - rumeurs non confirmées, buzz sans enjeu, people, publicité, contenus anodins ;
 - faits divers glauques sans portée utile/générale ;
-- sujets déjà traités récemment (liste fournie) ;
+- sujets déjà traités récemment (liste fournie, y compris le même événement reformulé) ;
 - sujets sportifs ordinaires, météo banale, horoscopes, résumés fourre-tout (« toute l'info en 2 minutes »).
 
 Réponds STRICTEMENT en JSON :
-{"top": [{"id": "c1", "score": 0, "category": "une catégorie courte en français", "reason": "justification courte"}]}
-Classe uniquement les 5 meilleurs candidats, du meilleur au moins bon. N'invente aucun id."""
+{"top": [{"id": "c1", "score": 0, "category": "une catégorie courte en français", "relevant": true, "real_interest": true, "reason": "justification courte"}]}
+Classe uniquement les 6 meilleurs candidats, du meilleur au moins bon. N'invente aucun id."""
 
 
 @dataclass
@@ -65,6 +69,9 @@ class Selection:
     reason: str
     mentions: float
     google_matches: int
+    relevant: bool = False
+    real_interest: bool = False
+    band: str = "priorite"
 
 
 def _strip_accents(text: str) -> str:
@@ -96,6 +103,14 @@ def similarity(first: str, second: str) -> float:
     return intersection / union if union else 0.0
 
 
+def _as_bool(value: object) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return bool(value)
+    return str(value or "").strip().lower() in ("true", "vrai", "oui", "1", "yes")
+
+
 def _is_candidate(item: SourceItem, now: datetime, fresh_hours: int, posted: set[str]) -> bool:
     if not item.title or len(item.title) < 18:
         return False
@@ -114,22 +129,38 @@ def _is_candidate(item: SourceItem, now: datetime, fresh_hours: int, posted: set
     return True
 
 
-def choose_topic(
+def _eligible_band(score: float, relevant: bool, real_interest: bool, cfg: dict) -> str | None:
+    high = float(cfg.get("score_high", 65))
+    relevant_min = float(cfg.get("score_relevant_min", 60))
+    real_min = float(cfg.get("score_real_interest_min", 55))
+    reject_below = float(cfg.get("reject_below", 55))
+    if score >= high:
+        return "priorite"
+    if score >= relevant_min:
+        return "pertinent" if relevant else None
+    if score >= real_min and score >= reject_below:
+        return "interet_reel" if real_interest else None
+    return None
+
+
+def choose_topics(
     ai_client,
     cfg: dict,
     items: list[SourceItem],
     google_titles: list[str],
     entries: list[dict],
     now: datetime | None = None,
-) -> Selection | None:
+) -> list[Selection]:
+    """Classe les sujets (mode hybride) et renvoie jusqu'à N candidats éligibles, ordonnés."""
     now = now or datetime.now(timezone.utc)
     selection_cfg = cfg.get("selection") or {}
-    fresh_hours = int(selection_cfg.get("fresh_hours", 6))
+    fresh_hours = int(selection_cfg.get("fresh_hours", 8))
     limit = int(selection_cfg.get("max_candidates_for_ai", 24))
-    min_score = float(selection_cfg.get("min_score", 65))
     duplicate_similarity = float(selection_cfg.get("duplicate_similarity", 0.35))
-    prompt_recent = int(selection_cfg.get("recent_titles_in_prompt", 12))
+    prompt_recent = int(selection_cfg.get("recent_titles_in_prompt", 40))
     prompt_google = int(selection_cfg.get("google_titles_in_prompt", 16))
+    max_eligible = int(selection_cfg.get("max_eligible_candidates", 3))
+    recency_points = float(selection_cfg.get("recency_tiebreak_points", 2))
 
     posted = {str(entry.get("article_url")) for entry in entries if entry.get("article_url")}
     candidates = [item for item in items if _is_candidate(item, now, fresh_hours, posted)]
@@ -140,7 +171,7 @@ def choose_topic(
         fresh_hours,
     )
     if not candidates:
-        return None
+        return []
 
     # Signal de chaleur : articles qui parlent du même événement + couverture Google News
     for item in candidates:
@@ -188,10 +219,8 @@ def choose_topic(
         if len(unique_google) >= prompt_google:
             break
 
-    import json
-
     prompt = (
-        "Derniers sujets déjà publiés (à ne pas refaire) : "
+        "Derniers sujets déjà publiés (NE PAS refaire le même événement, même formulé autrement) : "
         + json.dumps(recent_topics, ensure_ascii=False)
         + "\nDernières rubriques publiées : "
         + json.dumps(recent_cats, ensure_ascii=False)
@@ -199,17 +228,18 @@ def choose_topic(
         + "\n".join(f"- {title}" for title in unique_google)
         + "\n\nArticles candidats :\n"
         + json.dumps(payload, ensure_ascii=False, indent=1)
-        + "\n\nChoisis le meilleur sujet maintenant. Rappel : impact France/vie quotidienne d'abord, pas de répétition des derniers sujets."
+        + "\n\nClasse les candidats selon la grille et le calibrage, avec relevant et real_interest. "
+        "Rappel : impact France/vie quotidienne d'abord, pas de répétition des derniers sujets."
     )
 
     data = ai_client.complete_json(SELECTION_SYSTEM, prompt, temperature=0.2)
     top = data.get("top")
     if not isinstance(top, list) or not top:
         log.warning("Sélection : réponse IA sans classement exploitable (%s)", str(data)[:200])
-        return None
+        return []
 
     by_id = {f"c{index}": item for index, item in enumerate(candidates, start=1)}
-    parsed: list[tuple[float, dict]] = []
+    scored: list[tuple[float, SourceItem, dict]] = []
     for entry in top:
         if not isinstance(entry, dict):
             continue
@@ -220,38 +250,89 @@ def choose_topic(
             score = float(entry.get("score", 0))
         except (TypeError, ValueError):
             score = 0.0
-        parsed.append((score, entry))
-    parsed.sort(key=lambda pair: pair[0], reverse=True)
+        scored.append((score, candidate, entry))
 
-    for score, entry in parsed:
-        candidate = by_id[str(entry.get("id"))]
-        if score < min_score:
-            log.info("Sélection : score %.0f < seuil %.0f (meilleur candidat ignoré)", score, min_score)
-            break
-        if any(similarity(candidate.title, previous) >= duplicate_similarity for previous in recent_topics):
-            log.info("Sélection : '%s' ignoré (proche d'un sujet déjà publié)", candidate.title[:70])
+    # Filtre : éligibilité hybride + doublon déterministe + doublon sémantique signalé par l'IA
+    eligible_entries: list[tuple[float, SourceItem, dict]] = []
+    for score, candidate, entry in scored:
+        relevant = _as_bool(entry.get("relevant"))
+        real_interest = _as_bool(entry.get("real_interest"))
+        band = _eligible_band(score, relevant, real_interest, selection_cfg)
+        if band is None:
+            log.info(
+                "Sélection : [%.0f/100] écarté (seuil hybride) — %s | relevant=%s real_interest=%s",
+                score,
+                candidate.title[:80],
+                relevant,
+                real_interest,
+            )
             continue
+        duplicate = False
+        for previous in recent_topics:
+            if similarity(candidate.title, previous) >= duplicate_similarity:
+                log.info(
+                    "Sélection : [%.0f/100] écarté (doublon probable de « %s ») — %s",
+                    score,
+                    previous[:70],
+                    candidate.title[:70],
+                )
+                duplicate = True
+                break
+        if duplicate:
+            continue
+        eligible_entries.append((score, candidate, entry))
 
+    if not eligible_entries:
+        log.info("Sélection : aucun candidat éligible (seuils hybrides / doublons).")
+        return []
+
+    # Tri : meilleur score d'abord ; si écart <= 2 points, le plus récent gagne
+    ordered: list[tuple[float, SourceItem, dict]] = []
+    remaining = sorted(
+        eligible_entries,
+        key=lambda triple: (
+            triple[0],
+            triple[1].published_at or datetime.min.replace(tzinfo=timezone.utc),
+        ),
+        reverse=True,
+    )
+    while remaining and len(ordered) < max_eligible:
+        top_score = remaining[0][0]
+        contenders = [triple for triple in remaining if triple[0] >= top_score - recency_points]
+        chosen = max(
+            contenders,
+            key=lambda triple: triple[1].published_at or datetime.min.replace(tzinfo=timezone.utc),
+        )
+        ordered.append(chosen)
+        remaining.remove(chosen)
+
+    results: list[Selection] = []
+    for score, candidate, entry in ordered:
+        relevant = _as_bool(entry.get("relevant"))
+        real_interest = _as_bool(entry.get("real_interest"))
+        band = _eligible_band(score, relevant, real_interest, selection_cfg) or "priorite"
         category = str(entry.get("category") or "autre").strip().lower()[:40] or "autre"
         reason = " ".join(str(entry.get("reason") or "").split())[:240]
-        log.info(
-            "Sujet retenu : [%.0f/100] %s | %s — %s (%s, mentions=%.1f, Google=%d)",
-            score,
-            category,
-            candidate.title[:90],
-            candidate.source,
-            candidate.url,
-            getattr(candidate, "_mentions", 1.0),
-            getattr(candidate, "_google", 0),
-        )
-        return Selection(
+        selection = Selection(
             item=candidate,
             score=score,
             category=category,
             reason=reason,
             mentions=float(getattr(candidate, "_mentions", 1.0)),
             google_matches=int(getattr(candidate, "_google", 0)),
+            relevant=relevant,
+            real_interest=real_interest,
+            band=band,
         )
-
-    log.info("Sélection : aucun candidat au-dessus du seuil ou tous déjà traités.")
-    return None
+        results.append(selection)
+        log.info(
+            "Sélection : candidat éligible [%.0f/100 · %s] %s — %s (%s, mentions=%.1f, Google=%d)",
+            score,
+            band,
+            candidate.title[:90],
+            candidate.source,
+            candidate.url,
+            selection.mentions,
+            selection.google_matches,
+        )
+    return results

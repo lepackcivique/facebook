@@ -25,6 +25,14 @@ sources:
       url: "https://www.cnews.fr/rss.xml"
     - name: "Le Figaro"
       url: "https://www.lefigaro.fr/rss/figaro_actualites.xml"
+    - name: "Europe 1"
+      url: "https://www.europe1.fr/rss.xml"
+    - name: "L'Express"
+      url: "https://www.lexpress.fr/rss/lexpress.xml"
+    - name: "La Dépêche"
+      url: "https://www.ladepeche.fr/rss.xml"
+    - name: "Le Monde"
+      url: "https://www.lemonde.fr/rss/une.xml"
   google_feeds:
     - name: "Google News France"
       url: "https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr"
@@ -36,12 +44,26 @@ sources:
       url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=fr&gl=FR&ceid=FR:fr"
 
 selection:
-  fresh_hours: 6
+  fresh_hours: 8
   max_candidates_for_ai: 24
-  min_score: 65
+  # Mode hybride (sur 100) :
+  score_high: 65              # >= 65 : priorité absolue
+  score_relevant_min: 60      # 60–64 : publiable si le sujet est pertinent (ligne éditoriale)
+  score_real_interest_min: 55 # 55–59 : publiable seulement si intérêt réel et vérifiable
+  reject_below: 55            # < 55 : jamais publié
   duplicate_similarity: 0.35
-  recent_titles_in_prompt: 12
+  recent_titles_in_prompt: 40
   google_titles_in_prompt: 16
+  max_eligible_candidates: 3  # on essaie jusqu'à 3 éligibles dans le même créneau
+  recency_tiebreak_points: 2  # écart de score <= 2 -> le plus récent gagne
+
+publish:
+  min_gap_minutes: 36         # garde-fou anti-doublon (cron 40 min)
+
+title:
+  min_lines: 2
+  max_lines: 5
+  max_chars_per_line: 46
 
 ai:
   # gemini-3.5-flash-lite : rapide et fiable sur le palier gratuit.
@@ -61,8 +83,25 @@ photos:
   download_timeout: 15
   max_candidates: 8
   cluster_max_articles: 4
-  wikimedia_enabled: true
   bing_enabled: true
+  bing_max_queries: 2
+  bing_blocked_domains:
+    - "shutterstock."
+    - "gettyimages."
+    - "alamy."
+    - "istockphoto."
+    - "dreamstime."
+    - "freepik."
+    - "123rf."
+    - "depositphotos."
+    - "pngtree."
+    - "vecteezy."
+    - "stock.adobe."
+    - "adobestock."
+    - "stocksy."
+    - "canstockphoto."
+    - "colourbox."
+    - "pinterest."
 
 image:
   width: 1080
@@ -70,7 +109,7 @@ image:
   provider: "cloudflare"                 # cloudflare | pollinations
   cloudflare_model: "@cf/black-forest-labs/flux-1-schnell"
   cloudflare_steps: 4
-  max_ai_tries: 2
+  max_ai_tries: 1              # 36 posts/jour × 1 image IA max ≈ 6 220 neurons < 10 000 gratuits
   check_ai_text: true
   pollinations_fallback: true
   pollinations_model: "flux"
