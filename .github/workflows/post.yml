@@ -1,11 +1,8 @@
 name: Publication Facebook
 
 on:
-  schedule:
-    # 40 minutes exactes en UTC : 00:00, 00:40, 01:20, 02:00, 02:40, 03:20…
-    - cron: "0 */2 * * *"
-    - cron: "40 */2 * * *"
-    - cron: "20 1-23/2 * * *"
+  # Déclenchement principal : Cloudflare Worker cron (toutes les 5 min).
+  # GitHub schedule n'est plus utilisé (déclenchements retardés/perdus).
   workflow_dispatch:
     inputs:
       dry_run:
@@ -32,16 +29,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Garde-fou horaire
+        id: gate
+        env:
+          DRY_RUN_INPUT: ${{ inputs.dry_run }}
+          FORCE_INPUT: ${{ inputs.force }}
+        run: python3 scripts/should_run.py check >> "$GITHUB_OUTPUT"
+
       - name: Python 3.12
+        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Dépendances Python
+        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Cache Playwright
+        if: steps.gate.outputs.run == 'true'
         uses: actions/cache@v6.1.0
         with:
           path: ~/.cache/ms-playwright
@@ -49,9 +56,11 @@ jobs:
           restore-keys: ${{ runner.os }}-playwright-
 
       - name: Installer Chromium (Playwright)
+        if: steps.gate.outputs.run == 'true'
         run: playwright install --with-deps chromium
 
       - name: Publier
+        if: steps.gate.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -70,7 +79,7 @@ jobs:
           fi
 
       - name: Conserver l'image générée (artefact)
-        if: always()
+        if: ${{ always() && steps.gate.outputs.run == 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: post-image-${{ github.run_id }}
@@ -78,15 +87,18 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: Sauvegarder posted.json
-        if: ${{ !inputs.dry_run }}
+      - name: Enregistrer la tentative et sauvegarder l'état
+        if: ${{ always() && steps.gate.outputs.run == 'true' && !inputs.dry_run }}
+        env:
+          DRY_RUN_INPUT: ${{ inputs.dry_run }}
         run: |
+          python3 scripts/should_run.py record
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add posted.json
+          git add posted.json attempt.json
           if git diff --cached --quiet; then
             echo "Aucun changement d'état"
           else
-            git commit -m "chore: mise à jour de posted.json"
+            git commit -m "chore: mise à jour posted.json"
             git push || (git pull --rebase && git push)
           fi

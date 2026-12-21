@@ -46,6 +46,7 @@ sources:
 selection:
   fresh_hours: 8
   max_candidates_for_ai: 24
+  max_per_source_candidates: 3  # plafond par média dans le pool envoyé à l'IA
   # Mode hybride (sur 100) :
   score_high: 65              # >= 65 : priorité absolue
   score_relevant_min: 60      # 60–64 : publiable si le sujet est pertinent (ligne éditoriale)
@@ -54,11 +55,14 @@ selection:
   duplicate_similarity: 0.35
   recent_titles_in_prompt: 40
   google_titles_in_prompt: 16
-  max_eligible_candidates: 3  # on essaie jusqu'à 3 éligibles dans le même créneau
-  recency_tiebreak_points: 2  # écart de score <= 2 -> le plus récent gagne
+  max_eligible_candidates: 5  # on essaie jusqu'à 5 éligibles dans le même créneau
+  diversity_window: 5         # nombre de derniers posts examinés pour la diversité des médias
+  diversity_fresh_bonus: 8    # bonus si le média n'apparaît pas dans la fenêtre
+  diversity_recent_bonus: 4   # bonus si le média apparaît une fois (hors dernier post)
 
 publish:
-  min_gap_minutes: 36         # garde-fou anti-doublon (cron 40 min)
+  min_gap_minutes: 36         # garde-fou anti-doublon (ticks Worker toutes les 5 min -> ~40 min)
+  retry_after_failed_minutes: 10  # délai minimal avant de retenter après un run sans publication
 
 title:
   min_lines: 2

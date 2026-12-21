@@ -7,8 +7,9 @@ import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
+from .outlets import outlet_label
 from .sources import SourceItem
-from .state import recent_categories, recent_titles
+from .state import recent_categories, recent_sources, recent_titles
 
 log = logging.getLogger(__name__)
 
@@ -72,6 +73,8 @@ class Selection:
     relevant: bool = False
     real_interest: bool = False
     band: str = "priorite"
+    diversity_bonus: float = 0.0
+    rank_score: float = 0.0
 
 
 def _strip_accents(text: str) -> str:
@@ -159,8 +162,11 @@ def choose_topics(
     duplicate_similarity = float(selection_cfg.get("duplicate_similarity", 0.35))
     prompt_recent = int(selection_cfg.get("recent_titles_in_prompt", 40))
     prompt_google = int(selection_cfg.get("google_titles_in_prompt", 16))
-    max_eligible = int(selection_cfg.get("max_eligible_candidates", 3))
-    recency_points = float(selection_cfg.get("recency_tiebreak_points", 2))
+    max_eligible = int(selection_cfg.get("max_eligible_candidates", 5))
+    max_per_source = int(selection_cfg.get("max_per_source_candidates", 3))
+    diversity_window = int(selection_cfg.get("diversity_window", 5))
+    fresh_bonus = float(selection_cfg.get("diversity_fresh_bonus", 8))
+    recent_bonus = float(selection_cfg.get("diversity_recent_bonus", 4))
 
     posted = {str(entry.get("article_url")) for entry in entries if entry.get("article_url")}
     candidates = [item for item in items if _is_candidate(item, now, fresh_hours, posted)]
@@ -189,7 +195,25 @@ def choose_topics(
         key=lambda item: (getattr(item, "_mentions", 1.0), item.published_at or datetime.min.replace(tzinfo=timezone.utc)),
         reverse=True,
     )
-    candidates = candidates[:limit]
+    if max_per_source > 0:
+        capped: list[SourceItem] = []
+        per_source: dict[str, int] = {}
+        for item in candidates:
+            label = outlet_label(item.source)
+            if per_source.get(label, 0) >= max_per_source:
+                continue
+            per_source[label] = per_source.get(label, 0) + 1
+            capped.append(item)
+            if len(capped) >= limit:
+                break
+        candidates = capped
+    else:
+        candidates = candidates[:limit]
+    log.info(
+        "Sélection : %d candidat(s) retenus pour l'IA (max %d par média)",
+        len(candidates),
+        max_per_source,
+    )
 
     payload = []
     for index, item in enumerate(candidates, start=1):
@@ -286,28 +310,40 @@ def choose_topics(
         log.info("Sélection : aucun candidat éligible (seuils hybrides / doublons).")
         return []
 
-    # Tri : meilleur score d'abord ; si écart <= 2 points, le plus récent gagne
-    ordered: list[tuple[float, SourceItem, dict]] = []
-    remaining = sorted(
-        eligible_entries,
-        key=lambda triple: (
-            triple[0],
-            triple[1].published_at or datetime.min.replace(tzinfo=timezone.utc),
+    # Diversité des médias : bonus si la source n'a pas été publiée dans les derniers posts
+    recent_media = [outlet_label(source) for source in recent_sources(entries, diversity_window)]
+
+    def _source_bonus(source: str) -> float:
+        label = outlet_label(source)
+        if not recent_media:
+            return 0.0
+        if label == recent_media[0]:
+            return 0.0
+        occurrences = recent_media.count(label)
+        if occurrences == 0:
+            return fresh_bonus
+        if occurrences == 1:
+            return recent_bonus
+        return 0.0
+
+    # Tri : score ajusté (score + bonus diversité), puis bonus, puis score brut, puis récence
+    ranked: list[tuple[float, float, float, SourceItem, dict]] = []
+    for score, candidate, entry in eligible_entries:
+        bonus = _source_bonus(candidate.source)
+        ranked.append((score + bonus, bonus, score, candidate, entry))
+    ranked.sort(
+        key=lambda row: (
+            row[0],
+            row[1],
+            row[2],
+            row[3].published_at or datetime.min.replace(tzinfo=timezone.utc),
         ),
         reverse=True,
     )
-    while remaining and len(ordered) < max_eligible:
-        top_score = remaining[0][0]
-        contenders = [triple for triple in remaining if triple[0] >= top_score - recency_points]
-        chosen = max(
-            contenders,
-            key=lambda triple: triple[1].published_at or datetime.min.replace(tzinfo=timezone.utc),
-        )
-        ordered.append(chosen)
-        remaining.remove(chosen)
+    ordered = ranked[:max_eligible]
 
     results: list[Selection] = []
-    for score, candidate, entry in ordered:
+    for rank_score, bonus, score, candidate, entry in ordered:
         relevant = _as_bool(entry.get("relevant"))
         real_interest = _as_bool(entry.get("real_interest"))
         band = _eligible_band(score, relevant, real_interest, selection_cfg) or "priorite"
@@ -323,15 +359,19 @@ def choose_topics(
             relevant=relevant,
             real_interest=real_interest,
             band=band,
+            diversity_bonus=bonus,
+            rank_score=rank_score,
         )
         results.append(selection)
         log.info(
-            "Sélection : candidat éligible [%.0f/100 · %s] %s — %s (%s, mentions=%.1f, Google=%d)",
+            "Sélection : candidat éligible [%.0f/100 · %s] %s — %s (%s, rang=%.1f, bonus=+%.0f, mentions=%.1f, Google=%d)",
             score,
             band,
             candidate.title[:90],
-            candidate.source,
+            outlet_label(candidate.source),
             candidate.url,
+            rank_score,
+            bonus,
             selection.mentions,
             selection.google_matches,
         )

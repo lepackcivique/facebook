@@ -1,0 +1,13 @@
+name = "ghorbalife-scheduler"
+main = "src/index.js"
+compatibility_date = "2026-12-21"
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+GITHUB_OWNER = "lepackcivique"
+GITHUB_REPO = "facebook"
+GITHUB_REF = "main"
+WORKFLOW_FILE = "post.yml"

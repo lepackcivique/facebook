@@ -81,6 +81,20 @@ def recent_categories(entries: list[dict], limit: int = 5) -> list[str]:
     return categories
 
 
+def recent_sources(entries: list[dict], limit: int = 5) -> list[str]:
+    sources: list[str] = []
+    for entry in reversed(entries):
+        if entry.get("status") != "published":
+            continue
+        source = str(entry.get("source") or "").strip()
+        if not source:
+            continue
+        sources.append(source)
+        if len(sources) >= limit:
+            break
+    return sources
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 

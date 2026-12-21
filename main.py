@@ -9,10 +9,9 @@ from pathlib import Path
 
 from src import ai as ai_mod
 from src import card, config as config_mod, extract, facebook, image_ai, select, sources, state, web_images
+from src.outlets import outlet_label
 
 log = logging.getLogger("main")
-
-OUTLET_BRANDS = ("France 24", "20 Minutes", "Le Figaro", "Franceinfo", "RFI", "BFMTV", "CNews")
 
 
 def setup_logging() -> None:
@@ -21,15 +20,6 @@ def setup_logging() -> None:
         format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )
-
-
-def outlet_label(source: str) -> str:
-    text = " ".join(str(source or "").split())
-    lowered = text.lower()
-    for brand in OUTLET_BRANDS:
-        if lowered.startswith(brand.lower()):
-            return brand
-    return text or "Source"
 
 
 def _record_skipped(
