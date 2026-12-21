@@ -56,6 +56,8 @@ ai:
 photos:
   min_width: 600
   min_height: 380
+  portrait_min_width: 400
+  portrait_min_height: 600
   download_timeout: 15
   max_candidates: 8
   cluster_max_articles: 4
