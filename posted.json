@@ -278,5 +278,33 @@
     "photo_bottom": "outputs/webphoto_20261221_194302_1_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_194302.png"
+  },
+  {
+    "id": "https://www.20minutes.fr/politique/4271505-20261221-presidentielle-2027-amine-kessaci-quitte-fonctions-porte-parole-ecologistes-apres-accord-lfi?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/politique/4271505-20261221-presidentielle-2027-amine-kessaci-quitte-fonctions-porte-parole-ecologistes-apres-accord-lfi",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-21T20:22:27+00:00",
+    "fb_post_id": "111342185251791_1144237108639263",
+    "title": "أمين كيساسي يستقيل من حزب الخضر رافضاً التحالف مع فرنسا الأبيّة لانتخابات رئاسة الجمهورية 2027",
+    "title_lines": [
+      "أمين كيساسي يستقيل من حزب الخضر",
+      "رافضاً التحالف مع فرنسا الأبيّة",
+      "لانتخابات رئاسة الجمهورية 2027"
+    ],
+    "source_title": "Face à l’alliance avec LFI, Amine Kessaci claque la porte des Écologistes",
+    "category": "politique / élections",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 6.2,
+    "google_matches": 2,
+    "reason": "Démission d'Amine Kessaci des Écologistes suite à l'accord avec LFI, fort enjeu politique national en vue de 2027.",
+    "photo_top": "outputs/webphoto_20261221_202201_2_cluster.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_202201_3_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_202201.png"
   }
 ]
