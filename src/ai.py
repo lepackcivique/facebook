@@ -45,43 +45,51 @@ Champs à produire :
 - visual_subject : description EN ANGLAIS concise d'un portrait éditorial du sujet principal (personne : rôle, âge approximatif, tenue, expression ; sinon objet ou symbole iconique fort), sur fond simple — sans micros, pupitres, banderoles, panneaux, documents, écrans ni aucun élément portant du texte.
 - visual_elements : liste EN ANGLAIS de 2 à 4 accessoires symboliques simples, sans AUCUN texte, chiffre ni logo (ex. "French tricolor fabric flag", "classical stone columns", "plain gold coins", "wooden gavel", "keys") — jamais de micros, pancartes, papiers, journaux, écrans, billets ni plaques.
 - mood : ambiance EN ANGLAIS (ex. "tense, dramatic, high contrast").
+- photo_queries : liste de 2 à 3 requêtes COURTES (français ou anglais, 2 à 5 mots) pour trouver sur Wikimedia / le web des photos réelles représentatives du sujet : nom de la personne publique, du lieu, de l'institution ou de l'objet symbole (ex. "Laurent Nuñez", "Assemblée nationale", "GIGN"). Pas les mots photo/image/actualité.
 - palette : une clé parmi ["classique", "ocean", "emeraude", "ambre", "pourpre"].
 
 Réponds STRICTEMENT en JSON :
-{"newsworthy": true, "topic": "...", "facts": ["..."], "key_numbers": ["..."], "context": "...", "visual_subject": "...", "visual_elements": ["..."], "mood": "...", "palette": "classique"}"""
+{"newsworthy": true, "topic": "...", "facts": ["..."], "key_numbers": ["..."], "context": "...", "visual_subject": "...", "visual_elements": ["..."], "mood": "...", "photo_queries": ["..."], "palette": "classique"}"""
 
 ARTICLE_SYSTEM = """Tu es rédacteur en chef d'une page Facebook d'actualité (ghorbalife) pour un public arabophone.
-Style : accrocheur, énergique et moderne, comme les grandes pages d'information — mais 100 % factuel.
 
-À partir de la fiche factuelle (JSON) UNIQUEMENT, rédige un article ORIGINAL en arabe standard moderne (فصحى) :
+Tu reçois le TITRE SOURCE officiel d'un article de presse français (le vrai titre de l'article) et la fiche factuelle (JSON) de cet article.
 
-- LIGNE1 : première ligne du titre arabe (amorce forte, affichée en blanc).
-- LIGNE2 : seconde ligne du titre arabe (chute marquante, affichée en jaune).
-  * Ensemble : 6 à 12 mots ; chaque ligne 34 caractères maximum (40 tolérés), sans point final, sans guillemets, sans emoji.
-  * La coupe entre les deux lignes doit être naturelle et grammaticalement correcte.
-- CORPS : article de 170 à 230 mots (strictement entre 125 et 280), en 2 à 4 paragraphes séparés par une ligne vide (accroche, faits, contexte). Développe chaque fait (contexte, explications, implications) sans ajouter aucun fait nouveau. N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
-- INFO : une ligne d'information courte et factuelle (4 à 12 mots, 85 caractères maximum), contenant si possible un chiffre ou une date clé de la fiche.
-- EMPHASES : 1 à 3 passages EXACTS (sous-chaînes littérales de INFO, séparés par « | ») à mettre en évidence ; privilégie les chiffres, dates et montants issus de la fiche.
-- HASHTAGS : 3 à 5 hashtags arabes pertinents séparés par des espaces, chacun commençant par #.
-- LANGUE : tout le texte (titre, corps, INFO) doit être entièrement en arabe. Aucun mot en caractères latins (translittère les noms propres et les termes étrangers, ex. « placement » → « الإيداع » ou « الوضع »). Seuls les sigles usuels en majuscules (GSPR, GIGN, LFI, UE, ONU…) sont tolérés.
+1) TITRE — traduction arabe FIDÈLE et COMPLÈTE du TITRE SOURCE :
+- Traduis le TITRE SOURCE intégralement, sans rien omettre, sans rien ajouter, sans rien inventer : garde TOUS les faits, noms, lieux, chiffres, dates et citations. Ne résume pas, ne coupe pas, ne remplace pas une information par une autre, pas de sensationnalisme qui déforme.
+- Le résultat doit être un vrai titre journalistique arabe naturel, représentatif et complet de l'article source.
+- Découpe ce titre complet en 1 à 4 lignes : LIGNE1 (obligatoire), LIGNE2/LIGNE3/LIGNE4 si nécessaire (lignes vides interdites ; n'utilise que le nombre de lignes utiles).
+  * Chaque ligne : 46 caractères maximum, coupe naturelle et grammaticalement correcte, sans point final, sans guillemets, sans emoji.
+  * Exemple de découpage : LIGNE1 = amorce, LIGNE2/LIGNE3/LIGNE4 = suite complète du titre dans l'ordre.
+- Tout le titre source doit être traduit dans ces lignes (ne laisse aucune information de côté).
+
+2) CORPS — à partir de la fiche factuelle (JSON) UNIQUEMENT :
+- Article ORIGINAL en arabe standard moderne (فصحى) de 170 à 230 mots (strictement entre 125 et 280), en 2 à 4 paragraphes séparés par une ligne vide (accroche, faits, contexte). Développe chaque fait (contexte, explications, implications) sans ajouter aucun fait nouveau. N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
+
+3) HASHTAGS — 3 à 5 hashtags arabes pertinents séparés par des espaces, chacun commençant par #.
+
+4) LANGUE : tout le texte (titre et corps) doit être entièrement en arabe. Aucun mot en caractères latins (translittère les noms propres et les termes étrangers, ex. « placement » → « الإيداع » ou « الوضع »). Seuls les sigles usuels en majuscules (GSPR, GIGN, LFI, UE, ONU…) sont tolérés.
 
 Réponds EXACTEMENT dans ce format, sans JSON, sans markdown, sans texte avant ou après :
 LIGNE1: ...
 LIGNE2: ...
-INFO: ...
-EMPHASES: ... | ...
+LIGNE3: ...        (seulement si nécessaire)
+LIGNE4: ...        (seulement si nécessaire)
 HASHTAGS: #... #...
 CORPS:
 ... (2 à 4 paragraphes) ...
 FIN"""
 
 AUDIT_SYSTEM = """Tu es vérificateur d'exactitude pour une page d'actualité.
-Compare l'article proposé à la fiche factuelle. Chaque fait important, chiffre, nom, date, lieu et causalité de l'article doit être soutenu par la fiche.
-Les reformulations, les titres accrocheurs, les transitions et les formulations générales sont acceptés s'ils ne déforment pas les faits. Ne refuse que les affirmations factuelles clairement absentes de la fiche ou contredites par elle. En cas de doute raisonnable, considère le passage comme soutenu (supported = true).
+Compare l'article proposé à la fiche factuelle. Chaque fait important, chiffre, nom, date, lieu et causalité du corps de l'article doit être soutenu par la fiche.
+Les reformulations, les transitions et les formulations générales sont acceptées si elles ne déforment pas les faits. Ne refuse que les affirmations factuelles clairement absentes de la fiche ou contredites par elle. En cas de doute raisonnable, considère le passage comme soutenu (supported = true).
+
+Vérifie aussi la FIDÉLITÉ DU TITRE : les title_lines doivent être la traduction arabe COMPLÈTE et FIDÈLE du TITRE SOURCE fourni (tous les faits, noms, chiffres et nuances du titre source présents, rien d'ajouté, rien d'omis, pas de déformation). Signale dans title_errors tout manque, ajout ou déformation du titre source ; en cas de doute raisonnable, ne signale rien.
+
 Vérifie aussi l'orthographe et la grammaire arabes (lettres en trop ou manquantes, mot mal orthographié, accord fautif). Ne signale que les fautes évidentes et certaines ; ne signale pas les choix de style ni les variantes admises ; en cas de doute, ne signale rien.
 
 Réponds STRICTEMENT en JSON :
-{"supported": true, "unsupported_claims": [], "arabic_errors": []}"""
+{"supported": true, "unsupported_claims": [], "arabic_errors": [], "title_errors": []}"""
 
 VISION_PROMPT = """Décris factuellement cette image et transcris intégralement le texte visible (citation exacte). Donne les éléments informatifs utiles pour rédiger une brève : lieux, personnes publiques, objets, contexte. Réponds en français, sans commentaire inutile."""
 
@@ -108,7 +116,7 @@ class AIError(RuntimeError):
 
 
 def _parse_article_output(raw: str) -> dict:
-    """Lit la réponse structurée par marqueurs (LIGNE1, LIGNE2, INFO, EMPHASES, HASHTAGS, CORPS)."""
+    """Lit la réponse structurée par marqueurs (LIGNE1..LIGNE4, HASHTAGS, CORPS)."""
     text = (raw or "").strip()
     if text.startswith("{"):
         try:
@@ -120,7 +128,7 @@ def _parse_article_output(raw: str) -> dict:
     fields: dict[str, str] = {}
     body_lines: list[str] = []
     mode = "before"
-    markers = ("LIGNE1", "LIGNE2", "INFO", "EMPHASES", "HASHTAGS", "CORPS")
+    markers = ("LIGNE1", "LIGNE2", "LIGNE3", "LIGNE4", "HASHTAGS", "CORPS")
     for raw_line in text.split("\n"):
         stripped = raw_line.strip()
         clean_line = re.sub(r"^[\-\*\•\s]+", "", stripped)
@@ -159,19 +167,17 @@ def _parse_article_output(raw: str) -> dict:
     hashtags = re.findall(r"#[^\s#]+", hashtags_raw)
     if not hashtags:
         hashtags = hashtags_raw.split()
-    emphasis_raw = fields.get("EMPHASES", "")
-    emphasis = [part.strip() for part in re.split(r"[|｜]", emphasis_raw) if part.strip()]
+    title_lines = [fields.get(f"LIGNE{index}", "").strip() for index in range(1, 5)]
+    title_lines = [line for line in title_lines if line]
 
-    missing = [name for name in ("LIGNE1", "LIGNE2", "INFO") if not fields.get(name)]
+    missing = [] if fields.get("LIGNE1") else ["LIGNE1"]
     if missing or not body:
         raise ValueError("format de réponse incomplet (manque : " + ", ".join(missing + ([] if body else ["CORPS"])) + ")")
 
     return {
-        "title_lines": [fields.get("LIGNE1", ""), fields.get("LIGNE2", "")],
+        "title_lines": title_lines,
         "body": body,
         "hashtags": hashtags,
-        "info_line": fields.get("INFO", ""),
-        "info_emphasis": emphasis,
     }
 
 
@@ -439,6 +445,16 @@ class AIClient:
                 else []
             )
             data["mood"] = _squash(data.get("mood")) or "dramatic, serious, cinematic"
+            raw_queries = data.get("photo_queries") or []
+            if isinstance(raw_queries, str):
+                raw_queries = [raw_queries]
+            data["photo_queries"] = (
+                [str(item).strip() for item in raw_queries if str(item).strip()][:3]
+                if isinstance(raw_queries, list)
+                else []
+            )
+            if not data["photo_queries"] and data["topic"]:
+                data["photo_queries"] = [data["topic"]]
             data["palette"] = self._normalize_palette(data.get("palette"))
 
             if not data["newsworthy"] or facts:
@@ -446,25 +462,26 @@ class AIClient:
             last_error = "aucun fait extrait"
         raise AIError(f"Fiche de faits invalide : {last_error}")
 
-    def _validate_article(self, data: dict, facts: dict) -> dict:
+    def _validate_article(self, data: dict, facts: dict, source_title: str = "") -> dict:
         raw_lines = data.get("title_lines")
         if isinstance(raw_lines, str):
             raw_lines = [raw_lines]
-        if not isinstance(raw_lines, list) or len(raw_lines) != 2:
-            raise ValueError("title_lines doit contenir exactement 2 lignes")
+        if not isinstance(raw_lines, list) or not (1 <= len(raw_lines) <= 4):
+            raise ValueError("title_lines doit contenir 1 à 4 lignes")
         lines = [_clean_title_line(item) for item in raw_lines]
-        if not lines[0] or not lines[1]:
-            raise ValueError("title_lines : les 2 lignes doivent être non vides")
+        lines = [line for line in lines if line]
+        if not (1 <= len(lines) <= 4):
+            raise ValueError("title_lines doit contenir 1 à 4 lignes non vides")
         for index, line in enumerate(lines, start=1):
-            if len(line) > 40:
-                raise ValueError(f"ligne {index} du titre = {len(line)} caractères (max 40)")
-            if _arabic_chars(line) < 4:
+            if len(line) > 46:
+                raise ValueError(f"ligne {index} du titre = {len(line)} caractères (max 46)")
+            if _arabic_chars(line) < 2:
                 raise ValueError(f"ligne {index} du titre non arabe")
             if "http" in line.lower() or "www." in line.lower():
                 raise ValueError("URL interdite dans le titre")
         title_words = sum(len(line.split()) for line in lines)
-        if not (6 <= title_words <= 12):
-            raise ValueError(f"titre de {title_words} mots (attendu 6–12)")
+        if not (3 <= title_words <= 32):
+            raise ValueError(f"titre de {title_words} mots (attendu 3–32)")
 
         body = re.sub(r"\n{3,}", "\n\n", str(data.get("body", "")).strip())
         body_words = len(body.split())
@@ -478,24 +495,10 @@ class AIClient:
         if "http" in lowered or "www." in lowered:
             raise ValueError("URL interdite dans l'article")
 
-        info_line = _clean_title_line(data.get("info_line"))
-        if not info_line:
-            raise ValueError("info_line manquante")
-        info_words = len(info_line.split())
-        if not (4 <= info_words <= 14):
-            raise ValueError(f"info_line de {info_words} mots (attendu 4–14)")
-        if len(info_line) > 96:
-            raise ValueError(f"info_line de {len(info_line)} caractères (max 96)")
-        if _arabic_chars(info_line) < 8:
-            raise ValueError("info_line non arabe")
-        if "http" in info_line.lower() or "www." in info_line.lower():
-            raise ValueError("URL interdite dans info_line")
-
         latin_in_title = _latin_words(" ".join(lines))
         latin_in_body = _latin_words(body)
-        latin_in_info = _latin_words(info_line)
-        if latin_in_title or latin_in_body or latin_in_info:
-            examples = (latin_in_title + latin_in_body + latin_in_info)[:5]
+        if latin_in_title or latin_in_body:
+            examples = (latin_in_title + latin_in_body)[:5]
             raise ValueError("mots en caractères latins interdits : " + ", ".join(examples))
 
         facts_text = json.dumps(
@@ -507,36 +510,46 @@ class AIClient:
             },
             ensure_ascii=False,
         )
-        allowed_numbers = _numbers(facts_text) | _word_numbers(facts_text)
-        produced_numbers = _numbers(" ".join(lines + [body, info_line]))
-        unknown = sorted(produced_numbers - allowed_numbers)
-        if unknown:
-            raise ValueError("chiffres absents de la fiche de faits : " + ", ".join(unknown))
+        source_title_text = str(source_title or "")
+        allowed_body = _numbers(facts_text) | _word_numbers(facts_text)
+        allowed_title = allowed_body | _numbers(source_title_text) | _word_numbers(source_title_text)
 
-        clean_emphasis = _normalize_emphasis(info_line, data.get("info_emphasis"))
+        unknown_title = sorted(_numbers(" ".join(lines)) - allowed_title)
+        if unknown_title:
+            raise ValueError(
+                "chiffres du titre absents du titre source ou de la fiche : " + ", ".join(unknown_title)
+            )
+        unknown_body = sorted(_numbers(body) - allowed_body)
+        if unknown_body:
+            raise ValueError("chiffres absents de la fiche de faits : " + ", ".join(unknown_body))
 
         return {
             "title": " ".join(lines),
             "title_lines": lines,
             "body": body,
             "hashtags": _clean_hashtags(data.get("hashtags")),
-            "info_line": info_line,
-            "info_emphasis": clean_emphasis,
         }
 
-    def audit_article(self, facts: dict, article: dict) -> tuple[bool, list[str], list[str]]:
+    def audit_article(
+        self,
+        facts: dict,
+        article: dict,
+        source_title: str = "",
+    ) -> tuple[bool, list[str], list[str], list[str]]:
         facts_payload = {
             key: facts.get(key)
             for key in ("topic", "facts", "key_numbers", "context")
         }
         article_payload = {
             key: article.get(key)
-            for key in ("title_lines", "body", "info_line")
+            for key in ("title_lines", "body")
         }
         prompt = (
-            "Fiche factuelle :\n"
+            "TITRE SOURCE officiel (français) :\n"
+            + str(source_title or "")
+            + "\n\nFiche factuelle :\n"
             + json.dumps(facts_payload, ensure_ascii=False, indent=2)
-            + "\n\nArticle à vérifier :\n"
+            + "\n\nArticle arabe à vérifier :\n"
             + json.dumps(article_payload, ensure_ascii=False, indent=2)
         )
         raw = self._generate_text(AUDIT_SYSTEM, prompt, temperature=0.0)
@@ -553,10 +566,17 @@ class AIClient:
             bool(data.get("supported", False)),
             _items(data.get("unsupported_claims")),
             _items(data.get("arabic_errors")),
+            _items(data.get("title_errors")),
         )
 
-    def write_article(self, facts: dict) -> dict:
-        prompt = "Fiche factuelle (JSON) :\n" + json.dumps(facts, ensure_ascii=False, indent=2)
+    def write_article(self, facts: dict, source_title: str = "") -> dict:
+        facts_json = json.dumps(facts, ensure_ascii=False, indent=2)
+        prompt = (
+            "TITRE SOURCE officiel (français — à traduire intégralement et fidèlement en arabe) :\n"
+            + (str(source_title or facts.get("topic") or "").strip())
+            + "\n\nFiche factuelle (JSON) :\n"
+            + facts_json
+        )
         errors: list[str] = []
         feedback = ""
         for attempt in range(1, 6):
@@ -565,7 +585,7 @@ class AIClient:
                 attempt_prompt += (
                     "\n\nIMPORTANT — la tentative précédente a été refusée pour ce motif : "
                     + feedback
-                    + "\nCorrige-le et réponds exactement au format demandé (LIGNE1, LIGNE2, INFO, EMPHASES, HASHTAGS, CORPS, FIN), sans JSON ni markdown."
+                    + "\nCorrige-le et réponds exactement au format demandé (LIGNE1, LIGNE2, LIGNE3, LIGNE4, HASHTAGS, CORPS, FIN), sans JSON ni markdown."
                 )
             try:
                 raw = self._generate_text(ARTICLE_SYSTEM, attempt_prompt, json_mode=False, temperature=0.85)
@@ -577,7 +597,7 @@ class AIClient:
 
             try:
                 data = _parse_article_output(raw)
-                article = self._validate_article(data, facts)
+                article = self._validate_article(data, facts, source_title)
             except (AIError, ValueError, json.JSONDecodeError) as exc:
                 feedback = str(exc)
                 errors.append(feedback)
@@ -585,16 +605,16 @@ class AIClient:
                 continue
 
             try:
-                supported, claims, lang_errors = self.audit_article(facts, article)
+                supported, claims, lang_errors, title_errors = self.audit_article(facts, article, source_title)
             except Exception as exc:  # noqa: BLE001 - sans audit, on ne publie pas
                 feedback = f"audit impossible : {exc}"
                 errors.append(feedback)
                 log.warning("Audit éditorial impossible (essai %d/5) : %s", attempt, exc)
                 continue
 
-            if supported and not lang_errors:
+            if supported and not lang_errors and not title_errors:
                 article["palette"] = self._normalize_palette(facts.get("palette"))
-                log.info("Audit éditorial : article soutenu par la fiche de faits, arabe correct")
+                log.info("Audit éditorial : article soutenu par la fiche, titre source fidèle, arabe correct")
                 return article
 
             problems: list[str] = []
@@ -603,13 +623,15 @@ class AIClient:
                     "passages non soutenus par la fiche : "
                     + (" ; ".join(claims) or "affirmation non soutenue")
                 )
+            if title_errors:
+                problems.append("titre non fidèle au titre source : " + " ; ".join(title_errors))
             if lang_errors:
                 problems.append("fautes d'orthographe ou de grammaire arabes : " + " ; ".join(lang_errors))
             reason = " | ".join(problems)
             feedback = (
                 "Audit éditorial — "
                 + reason
-                + ". Corrige ces points sans rien inventer, avec les seuls faits de la fiche, puis renvoie tout le JSON complet."
+                + ". Corrige ces points sans rien inventer (titre = traduction arabe complète et fidèle du titre source, corps fondé sur la fiche), puis renvoie tout le format complet (LIGNE1..LIGNE4, HASHTAGS, CORPS, FIN)."
             )
             errors.append("audit : " + reason)
             log.warning("Audit éditorial refusé (essai %d/5) : %s", attempt, reason)

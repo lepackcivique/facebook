@@ -14,130 +14,110 @@
   :root {
     --bg1: {{C_BG1}};
     --bg2: {{C_BG2}};
-    --panel: {{C_PANEL}};
     --accent: {{C_ACCENT}};
-    --banner: {{C_SECONDARY}};
-    --ink: #ffffff;
-    --title-size: 90px;
-    --title-stroke: 13px;
-    --info-size: 40px;
+    --banner: {{C_BANNER}};
+    --title-size: 84px;
+    --title-stroke: 12px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg2); }
   #card {
     position: relative; width: 1080px; height: 1350px; overflow: hidden;
-    font-family: 'Cairo', 'Segoe UI', sans-serif; color: var(--ink);
+    display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) 50px;
+    font-family: 'Cairo', 'Segoe UI', sans-serif; color: #ffffff;
     background:
-      radial-gradient(760px 520px at 88% 0%, rgba(255, 255, 255, .10), transparent 64%),
-      radial-gradient(820px 620px at 0% 100%, rgba(0, 0, 0, .45), transparent 66%),
+      radial-gradient(700px 480px at 88% 0%, rgba(255, 255, 255, .10), transparent 64%),
       linear-gradient(168deg, var(--bg1) 0%, var(--bg2) 100%);
   }
-  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
-  .top-shade {
-    position: absolute; inset: 0 0 auto 0; height: 230px;
-    background: linear-gradient(180deg, rgba(4, 8, 16, .82) 0%, rgba(4, 8, 16, .46) 42%, rgba(4, 8, 16, 0) 100%);
+  .photo {
+    position: relative; overflow: hidden; min-height: 0;
+    background:
+      radial-gradient(700px 480px at 85% 5%, rgba(255, 255, 255, .10), transparent 65%),
+      linear-gradient(165deg, var(--bg1) 0%, var(--bg2) 100%);
   }
-  .bottom-shade {
-    position: absolute; inset: auto 0 0 0; height: 660px;
-    background: linear-gradient(0deg,
-      rgba(4, 8, 16, .97) 0%,
-      rgba(4, 8, 16, .90) 30%,
-      rgba(4, 8, 16, .55) 58%,
-      rgba(4, 8, 16, 0) 100%);
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo.top img { object-position: center 42%; }
+  .photo.bottom img { object-position: center 42%; }
+  .top-shade {
+    position: absolute; top: 0; left: 0; right: 0; height: 170px; z-index: 6; pointer-events: none;
+    background: linear-gradient(180deg, rgba(4, 8, 16, .74) 0%, rgba(4, 8, 16, .32) 58%, rgba(4, 8, 16, 0) 100%);
   }
   .brand {
-    position: absolute; top: 30px; left: 32px; z-index: 6;
-    display: flex; align-items: center; gap: 14px; direction: ltr;
+    position: absolute; top: 24px; left: 28px; z-index: 8;
+    display: flex; align-items: center; gap: 12px; direction: ltr;
   }
   .brand-logo {
-    width: 62px; height: 62px; border-radius: 50%; overflow: hidden; flex: 0 0 auto;
+    width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex: 0 0 auto;
     border: 3px solid rgba(255, 255, 255, .95); background: #ffffff;
     box-shadow: 0 8px 22px rgba(0, 0, 0, .5);
   }
   .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .brand-name {
     direction: ltr; text-align: left;
-    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 34px; line-height: 1;
-    color: #ffffff; letter-spacing: .4px; text-shadow: 0 4px 14px rgba(0, 0, 0, .65);
+    font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 31px; line-height: 1;
+    color: #ffffff; letter-spacing: .4px; text-shadow: 0 4px 14px rgba(0, 0, 0, .68);
   }
   .brand-name::after {
-    content: ''; display: block; width: 52px; height: 4px; margin-top: 6px;
+    content: ''; display: block; width: 48px; height: 4px; margin-top: 5px;
     border-radius: 2px; background: var(--accent);
   }
-  .bottom-stack {
-    position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 5;
-    display: flex; flex-direction: column; gap: 12px;
+  .title-band {
+    position: relative; z-index: 4; overflow: hidden;
+    background: var(--banner); padding: 14px 24px 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .38);
   }
-  .banner {
-    position: relative; overflow: hidden; border-radius: 18px;
-    background: var(--banner); padding: 16px 30px 18px;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(255, 255, 255, .10);
-  }
-  .banner::before {
+  .title-band::before {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg,
-      rgba(255, 255, 255, .17) 0%,
-      rgba(255, 255, 255, 0) 34%,
-      rgba(0, 0, 0, .24) 100%);
+      rgba(255, 255, 255, .16) 0%,
+      rgba(255, 255, 255, 0) 36%,
+      rgba(0, 0, 0, .20) 100%);
   }
-  #title { position: relative; display: flex; flex-direction: column; gap: 0; direction: rtl; }
-  .line {
-    display: block; width: 100%; white-space: nowrap; direction: rtl; text-align: right;
+  #title { position: relative; display: flex; flex-direction: column; gap: 0; width: 100%; direction: rtl; }
+  .tline {
+    display: block; width: 100%; white-space: nowrap; direction: rtl; text-align: center;
     font-family: 'Cairo', sans-serif; font-weight: 900; font-size: var(--title-size); line-height: 1.18;
     -webkit-text-stroke: var(--title-stroke) #05070c; paint-order: stroke fill;
     filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .5)) drop-shadow(0 8px 18px rgba(0, 0, 0, .5));
   }
-  .line.l1 { color: #ffffff; }
-  .line.l2 { color: var(--accent); }
-  .line.l2:empty { display: none; }
-  .info-panel {
-    position: relative; overflow: hidden; border-radius: 20px;
-    background: linear-gradient(180deg, var(--panel) 0%, rgba(4, 9, 20, .97) 125%);
-    border: 4px solid var(--accent); padding: 14px 26px 16px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .06);
+  .tline.white { color: #ffffff; }
+  .tline.accent { color: var(--accent); }
+  .source-strip {
+    position: relative; z-index: 5; display: flex; align-items: center; justify-content: flex-start;
+    background: #f3ead6; color: #171717; padding: 0 22px; direction: rtl;
+    font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 23px; line-height: 1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  #info-line {
-    font-family: 'Cairo', sans-serif; font-weight: 800; font-size: var(--info-size); line-height: 1.34;
-    color: #ffffff; text-align: right; direction: rtl;
-    text-shadow: 0 3px 8px rgba(0, 0, 0, .65); overflow-wrap: break-word;
-  }
-  #info-line .em { color: var(--accent); font-weight: 900; white-space: nowrap; }
 </style>
 </head>
 <body>
   <div id="card">
-    {{BG_TAG}}
+    <div class="photo top">{{TOP_TAG}}</div>
+    <header class="title-band">
+      <h1 id="title">{{TITLE_LINES_HTML}}</h1>
+    </header>
+    <div class="photo bottom">{{BOTTOM_TAG}}</div>
+    <footer class="source-strip">{{SOURCE_TEXT}}</footer>
     <div class="top-shade"></div>
-    <div class="bottom-shade"></div>
     <div class="brand">
       <div class="brand-logo"><img src="{{LOGO_URL}}" alt=""></div>
       <div class="brand-name">{{BRAND}}</div>
-    </div>
-    <div class="bottom-stack">
-      <div class="banner">
-        <h1 id="title">
-          <span class="line l1">{{TITLE_1}}</span>
-          <span class="line l2">{{TITLE_2}}</span>
-        </h1>
-      </div>
-      <section class="info-panel">
-        <p id="info-line">{{INFO_HTML}}</p>
-      </section>
     </div>
   </div>
   <script>
     window.fitCard = async function () {
       const root = document.documentElement;
-      try { await document.fonts.load('900 90px Cairo'); } catch (e) {}
+      try { await document.fonts.load('900 84px Cairo'); } catch (e) {}
       try { await document.fonts.ready; } catch (e) {}
 
       const title = document.getElementById('title');
-      const lines = Array.from(document.querySelectorAll('#title .line'));
-      const minTitle = 50;
-      let titleSize = 90;
-      const applyTitle = () => {
+      const lines = Array.from(document.querySelectorAll('#title .tline'));
+      const minSize = 42;
+      let titleSize = lines.length >= 4 ? 60 : lines.length === 3 ? 72 : lines.length === 2 ? 84 : 90;
+      if (titleSize > 84) { titleSize = 84; }
+      const apply = () => {
         root.style.setProperty('--title-size', titleSize + 'px');
-        root.style.setProperty('--title-stroke', Math.max(8, Math.round(titleSize * 0.145)) + 'px');
+        root.style.setProperty('--title-stroke', Math.max(7, Math.round(titleSize * 0.15)) + 'px');
       };
       const textWidth = (element) => {
         const range = document.createRange();
@@ -145,24 +125,14 @@
         const rect = range.getBoundingClientRect();
         return rect ? rect.width : 0;
       };
-      const titleFits = () => lines.every((line) => textWidth(line) <= title.clientWidth + 2);
-      applyTitle();
-      while (titleSize > minTitle && !titleFits()) {
+      const fits = () => lines.every((line) => textWidth(line) <= title.clientWidth + 2);
+      apply();
+      while (titleSize > minSize && !fits()) {
         titleSize -= 2;
-        applyTitle();
+        apply();
       }
-
-      const info = document.getElementById('info-line');
-      const minInfo = 26;
-      let infoSize = 40;
-      root.style.setProperty('--info-size', infoSize + 'px');
-      while (infoSize > minInfo && info.scrollHeight > 112) {
-        infoSize -= 2;
-        root.style.setProperty('--info-size', infoSize + 'px');
-      }
-
       root.setAttribute('data-title-size', String(titleSize));
-      root.setAttribute('data-info-size', String(infoSize));
+      root.setAttribute('data-title-lines', String(lines.length));
     };
     window.fitCard();
   </script>

@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import html
+import json
 import logging
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, field
 from urllib.parse import urljoin, urlsplit
 
 import requests
@@ -33,6 +36,134 @@ class ArticleData:
     text: str = ""
     image_url: str = ""
     site: str = ""
+    images: list[str] = field(default_factory=list)
+
+
+KNOWN_OUTLETS = (
+    "franceinfo", "france 24", "france24", "rfi", "20 minutes", "bfmtv", "cnews",
+    "le figaro", "le parisien", "france bleu", "midi libre", "la depeche",
+)
+
+
+def _squash(text: str) -> str:
+    return " ".join(str(text or "").split())
+
+
+def clean_article_title(raw_title: str, source: str = "", site: str = "") -> str:
+    """Titre réel de l'article, débarrassé du suffixe du média (« - Le Figaro », « | Franceinfo »)."""
+    title = _squash(html.unescape(str(raw_title or "")))
+    match = re.search(r"^(.*?)\s+[-–—|]\s+([^-–—|]{1,35})$", title)
+    if match:
+        suffix = match.group(2).strip().lower()
+        source_low = str(source or "").strip().lower()
+        site_low = str(site or "").strip().lower()
+        brand_match = any(outlet in suffix or suffix in outlet for outlet in KNOWN_OUTLETS)
+        source_match = bool(source_low and (source_low in suffix or suffix in source_low))
+        site_match = bool(site_low and (site_low.split(".")[0] in suffix))
+        if brand_match or source_match or site_match:
+            title = match.group(1).strip()
+    return title.strip().strip('"').strip("'").strip()
+
+
+def _absolute(base_url: str, candidate: str) -> str:
+    candidate = str(candidate or "").strip()
+    if not candidate:
+        return ""
+    if candidate.startswith("//"):
+        candidate = "https:" + candidate
+    absolute = urljoin(base_url, candidate)
+    return absolute if absolute.startswith("http") else ""
+
+
+def _jsonld_images(node, output: list[str]) -> None:
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if str(key).lower() == "image":
+                if isinstance(value, str):
+                    output.append(value)
+                elif isinstance(value, list):
+                    for item in value:
+                        if isinstance(item, str):
+                            output.append(item)
+                        elif isinstance(item, dict):
+                            url = item.get("url") or item.get("contentUrl") or item.get("@id")
+                            if url:
+                                output.append(str(url))
+                elif isinstance(value, dict):
+                    url = value.get("url") or value.get("contentUrl") or value.get("@id")
+                    if url:
+                        output.append(str(url))
+            else:
+                _jsonld_images(value, output)
+    elif isinstance(node, list):
+        for item in node:
+            _jsonld_images(item, output)
+
+
+def _srcset_best(srcset: str) -> str:
+    best_url = ""
+    best_width = -1
+    for part in str(srcset or "").split(","):
+        bits = part.strip().split()
+        if not bits:
+            continue
+        url = bits[0]
+        width = 0
+        if len(bits) > 1 and bits[1].endswith("w"):
+            try:
+                width = int(bits[1][:-1])
+            except ValueError:
+                width = 0
+        if width > best_width:
+            best_width = width
+            best_url = url
+    return best_url
+
+
+def _collect_images(soup: BeautifulSoup, base_url: str) -> list[str]:
+    raw_candidates: list[str] = []
+    primary = _meta_image(soup, base_url)
+    if primary:
+        raw_candidates.append(primary)
+
+    for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
+        try:
+            data = json.loads(script.string or script.get_text() or "")
+        except (json.JSONDecodeError, TypeError):
+            continue
+        jsonld: list[str] = []
+        _jsonld_images(data, jsonld)
+        raw_candidates.extend(jsonld)
+
+    for img in soup.find_all("img"):
+        for attr in ("src", "data-src", "data-lazy-src", "data-original", "data-full-url"):
+            value = str(img.get(attr) or "").strip()
+            if value:
+                raw_candidates.append(value)
+        srcset = img.get("srcset") or img.get("data-srcset")
+        if srcset:
+            best = _srcset_best(str(srcset))
+            if best:
+                raw_candidates.append(best)
+
+    seen: set[str] = set()
+    images: list[str] = []
+    for candidate in raw_candidates:
+        absolute = _absolute(base_url, candidate)
+        if not absolute or absolute in seen:
+            continue
+        lowered = absolute.lower().split("?")[0]
+        if any(word in lowered for word in ("logo", "sprite", "placeholder", "avatar", "pixel.gif", "1x1")):
+            continue
+        if not re.search(r"\.(jpe?g|png|webp|avif)(?:$)|[?&](?:w|width|auto)=|/cms/|/media/|/images?/", lowered + absolute.lower()):
+            # pas d'extension ni de motif image reconnaissable : on garde quand même les URLs og:image
+            if absolute != primary and "/" not in absolute:
+                continue
+        seen.add(absolute)
+        images.append(absolute)
+        if len(images) >= 14:
+            break
+    return images
 
 
 def _meta_image(soup: BeautifulSoup, base_url: str) -> str:
@@ -64,13 +195,14 @@ def _meta_image(soup: BeautifulSoup, base_url: str) -> str:
 
 def _parse_article_html(html_text: str, base_url: str, max_chars: int = 8000) -> ArticleData:
     soup = BeautifulSoup(html_text, "html.parser")
-    image_url = _meta_image(soup, base_url)
+    images = _collect_images(soup, base_url)
+    image_url = images[0] if images else ""
+    site = urlsplit(base_url).netloc.lower()
 
     title = ""
     title_tag = soup.find("meta", attrs={"property": "og:title"}) or soup.title
     if title_tag is not None:
         title = " ".join(str(title_tag.get("content") or title_tag.get_text(" ", strip=True)).split())
-    site = urlsplit(base_url).netloc.lower()
 
     for tag in soup(["script", "style", "noscript", "nav", "header", "footer", "aside", "form", "svg", "figure"]):
         tag.decompose()
@@ -100,7 +232,7 @@ def _parse_article_html(html_text: str, base_url: str, max_chars: int = 8000) ->
         if meta and meta.get("content"):
             body = str(meta["content"]).strip() + "\n" + body
 
-    return ArticleData(title=title, text=body[:max_chars], image_url=image_url, site=site)
+    return ArticleData(title=title, text=body[:max_chars], image_url=image_url, site=site, images=images)
 
 
 def _fetch_html_with_browser(url: str, timeout_ms: int = 28000) -> tuple[str, str] | None:
@@ -150,6 +282,19 @@ def fetch_article(url: str, timeout: int = 25, max_chars: int = 8000) -> Article
         html_text, final_url = fetched
         return _parse_article_html(html_text, final_url, max_chars=max_chars)
     return ArticleData()
+
+
+def fetch_og_image(url: str, timeout: int = 12) -> str:
+    """Récupération légère (sans navigateur) de l'image principale d'un article lié."""
+    try:
+        response = requests.get(url, timeout=timeout, headers=BROWSER_HEADERS)
+        response.raise_for_status()
+        if "html" not in response.headers.get("content-type", "").lower():
+            return ""
+        soup = BeautifulSoup(response.text, "html.parser")
+        return _meta_image(soup, response.url or url)
+    except Exception:  # noqa: BLE001
+        return ""
 
 
 def fetch_image_bytes(url: str, timeout: int = 30, max_bytes: int = 10_000_000) -> tuple[bytes, str] | None:

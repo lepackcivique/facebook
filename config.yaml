@@ -53,6 +53,15 @@ ai:
   article_min_words: 125
   article_max_words: 280
 
+photos:
+  min_width: 600
+  min_height: 380
+  download_timeout: 15
+  max_candidates: 8
+  cluster_max_articles: 4
+  wikimedia_enabled: true
+  bing_enabled: true
+
 image:
   width: 1080
   height: 1350

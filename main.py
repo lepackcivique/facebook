@@ -2,18 +2,17 @@
 from __future__ import annotations
 
 import argparse
-import io
 import logging
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image
-
 from src import ai as ai_mod
-from src import card, collage, config as config_mod, extract, facebook, image_ai, select, sources, state
+from src import card, config as config_mod, extract, facebook, image_ai, select, sources, state, web_images
 
 log = logging.getLogger("main")
+
+OUTLET_BRANDS = ("France 24", "20 Minutes", "Le Figaro", "Franceinfo", "RFI", "BFMTV", "CNews")
 
 
 def setup_logging() -> None:
@@ -22,6 +21,15 @@ def setup_logging() -> None:
         format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )
+
+
+def outlet_label(source: str) -> str:
+    text = " ".join(str(source or "").split())
+    lowered = text.lower()
+    for brand in OUTLET_BRANDS:
+        if lowered.startswith(brand.lower()):
+            return brand
+    return text or "Source"
 
 
 def _record_skipped(
@@ -35,7 +43,8 @@ def _record_skipped(
     entry = {
         "id": item.id,
         "article_url": item.url,
-        "source": item.source,
+        "source": outlet_label(item.source),
+        "source_feed": item.source,
         "status": "skipped",
         "reason": reason,
         "processed_at": state.now_iso(),
@@ -48,32 +57,12 @@ def _record_skipped(
     state.save_state(state_path, entries)
 
 
-def _save_article_image(item: sources.SourceItem, article_data: extract.ArticleData, out_dir: Path, stamp: str) -> Path | None:
-    for url in (article_data.image_url, item.image_url):
-        if not url:
-            continue
-        fetched = extract.fetch_image_bytes(url)
-        if not fetched:
-            continue
-        data, _mime = fetched
-        try:
-            with Image.open(io.BytesIO(data)) as probe:
-                width, height = probe.size
-            if width < 300 or height < 200:
-                log.info("Image d'article trop petite (%dx%d) : %s", width, height, url[:90])
-                continue
-            with Image.open(io.BytesIO(data)) as source_image:
-                image = source_image.convert("RGB")
-            image.thumbnail((2200, 2200), Image.Resampling.LANCZOS)
-            out_path = out_dir / f"article_{stamp}.jpg"
-            image.save(out_path, format="JPEG", quality=91, optimize=True)
-            log.info("Image article retenue : %dx%d — %s", width, height, url[:100])
-            return out_path
-        except Exception as exc:  # noqa: BLE001
-            log.info("Image d'article illisible (%s) : %s", url[:90], exc)
-            continue
-    log.info("Aucune image d'article exploitable pour ce sujet.")
-    return None
+def _source_title(item: sources.SourceItem, article_data: extract.ArticleData) -> str:
+    primary = extract.clean_article_title(article_data.title, item.source, article_data.site)
+    fallback = extract.clean_article_title(item.title, item.source, article_data.site)
+    if primary and len(primary) >= 12:
+        return primary
+    return fallback or primary or item.title
 
 
 def run(cfg: dict, dry_run: bool) -> int:
@@ -101,9 +90,9 @@ def run(cfg: dict, dry_run: bool) -> int:
     item = selection.item
     article_data = extract.fetch_article(item.url)
     log.info(
-        "Article source : %d caractère(s) de texte | image og:%s | %s",
+        "Article source : %d caractère(s) de texte | %d image(s) repérée(s) | %s",
         len(article_data.text),
-        "oui" if article_data.image_url else "non",
+        len(article_data.images),
         item.url,
     )
     material = extract.build_material(item, article_data)
@@ -120,50 +109,53 @@ def run(cfg: dict, dry_run: bool) -> int:
             _record_skipped(state_path, entries, item, "newsworthy=false", selection.category, selection.score)
         return 0
 
+    source_title = _source_title(item, article_data)
+    log.info("Titre source officiel : %s", source_title)
     log.info(
         "Fiche de faits : %d fait(s) | sujet : %s | palette : %s",
         len(facts["facts"]),
         facts.get("topic", "?"),
         facts.get("palette", "classique"),
     )
-    article = ai_client.write_article(facts)
-    log.info(
-        "Titre arabe (%d mots, 2 lignes) : %s | %s",
-        len(article["title"].split()),
-        article["title_lines"][0],
-        article["title_lines"][1] if len(article["title_lines"]) > 1 else "",
-    )
+
+    article = ai_client.write_article(facts, source_title)
+    log.info("Titre arabe (%d ligne(s), %d mots) : %s", len(article["title_lines"]), len(article["title"].split()), " | ".join(article["title_lines"]))
     log.info("Article : %d mots | hashtags : %s", len(article["body"].split()), " ".join(article["hashtags"]))
-    log.info(
-        "Info : %s | passages surlignés : %s",
-        article["info_line"],
-        " / ".join(article["info_emphasis"]) or "(aucun)",
-    )
 
     out_dir = root / cfg.get("paths", {}).get("outputs", "outputs")
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
 
-    article_image_path = _save_article_image(item, article_data, out_dir, stamp)
-    visual_path = image_ai.generate_visual(ai_client, facts, cfg, out_dir, stamp)
+    photo_top, photo_bottom = web_images.find_photos(items, item, article_data, facts, cfg, out_dir, stamp)
+    visual_path: Path | None = None
+    if photo_top is None or photo_bottom is None:
+        log.info("Moins de 2 photos web : génération d'un visuel IA de secours")
+        visual_path = image_ai.generate_visual(ai_client, facts, cfg, out_dir, stamp)
+        if visual_path is not None:
+            if photo_top is None:
+                photo_top = visual_path
+            elif photo_bottom is None:
+                photo_bottom = visual_path
 
-    palette = card.resolve_palette(cfg, article.get("palette"))
-    collage_path = collage.build_collage(
-        article_image_path,
-        visual_path,
-        out_dir / f"collage_{stamp}.png",
+    source_label = outlet_label(item.source)
+    image_path = card.render_card(
+        article,
+        photo_top,
+        photo_bottom,
+        source_label,
+        out_dir / f"post_{stamp}.png",
         cfg,
-        palette,
     )
-    image_path = card.render_card(article, collage_path, out_dir / f"post_{stamp}.png", cfg)
 
     log.info(
-        "Composition finale : photo article=%s | visuel IA=%s | collage=%s",
-        "oui" if article_image_path else "non",
+        "Composition finale : photo haut=%s | photo bas=%s | visuel IA=%s | source=%s",
+        "oui" if photo_top else "non",
+        "oui" if photo_bottom else "non",
         "oui" if visual_path else "non",
-        "oui" if collage_path else "non (dégradé)",
+        source_label,
     )
-    message = article["body"].strip() + "\n\n" + " ".join(article["hashtags"])
+    source_line = f"* المصدر: {source_label}"
+    message = article["body"].strip() + "\n\n" + " ".join(article["hashtags"]) + "\n\n" + source_line
 
     if dry_run:
         log.info("[DRY-RUN] Image : %s", image_path)
@@ -176,20 +168,22 @@ def run(cfg: dict, dry_run: bool) -> int:
         {
             "id": item.id,
             "article_url": item.url,
-            "source": item.source,
+            "source": source_label,
+            "source_feed": item.source,
             "status": "published",
             "published_at": state.now_iso(),
             "fb_post_id": fb_post_id,
             "title": article["title"],
             "title_lines": article["title_lines"],
+            "source_title": source_title,
             "category": selection.category,
             "score": selection.score,
             "mentions": selection.mentions,
             "google_matches": selection.google_matches,
             "reason": selection.reason,
-            "article_image": bool(article_image_path),
+            "photo_top": str(photo_top.relative_to(root)).replace("\\", "/") if photo_top else None,
+            "photo_bottom": str(photo_bottom.relative_to(root)).replace("\\", "/") if photo_bottom else None,
             "ai_visual": bool(visual_path),
-            "collage": bool(collage_path),
             "image": str(image_path.relative_to(root)).replace("\\", "/"),
         },
     )

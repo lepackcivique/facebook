@@ -47,44 +47,32 @@ def resolve_palette(cfg: dict, key: str | None) -> dict[str, str]:
     return palette
 
 
-def _info_html(info_line: str, emphasis: list[str]) -> str:
-    line = str(info_line or "")
-    if not line:
-        return ""
-    ranges: list[tuple[int, int]] = []
-    for phrase in emphasis or []:
-        phrase = str(phrase).strip()
-        if len(phrase) < 2:
-            continue
-        start = 0
-        while True:
-            index = line.find(phrase, start)
-            if index < 0:
-                break
-            ranges.append((index, index + len(phrase)))
-            start = index + len(phrase)
-
-    ranges.sort()
-    merged: list[tuple[int, int]] = []
-    for start, end in ranges:
-        if merged and start <= merged[-1][1]:
-            merged[-1] = (merged[-1][0], max(merged[-1][1], end))
-        else:
-            merged.append((start, end))
-
+def _title_lines_html(lines: list[str]) -> str:
+    split = (len(lines) + 1) // 2  # première moitié blanche, seconde moitié jaune
     parts: list[str] = []
-    position = 0
-    for start, end in merged:
-        if start > position:
-            parts.append(html.escape(line[position:start]))
-        parts.append(f'<span class="em">{html.escape(line[start:end])}</span>')
-        position = end
-    if position < len(line):
-        parts.append(html.escape(line[position:]))
-    return "".join(parts)
+    for index, line in enumerate(lines):
+        css_class = "white" if index < split else "accent"
+        parts.append(f'<span class="tline {css_class}">{html.escape(line, quote=True)}</span>')
+    return "\n".join(parts)
 
 
-def render_card(article: dict, bg_path: Path | None, out_path: Path, cfg: dict) -> Path:
+def _photo_tag(path: Path | None) -> str:
+    if not path:
+        return ""
+    candidate = Path(path)
+    if not candidate.exists():
+        return ""
+    return f'<img src="{_data_uri(candidate)}" alt="">'
+
+
+def render_card(
+    article: dict,
+    photo_top: Path | None,
+    photo_bottom: Path | None,
+    source_label: str,
+    out_path: Path,
+    cfg: dict,
+) -> Path:
     root = Path(cfg["_root"])
     template = (root / cfg["paths"]["template"]).read_text(encoding="utf-8")
     font_path = root / cfg["paths"]["font"]
@@ -98,32 +86,22 @@ def render_card(article: dict, bg_path: Path | None, out_path: Path, cfg: dict) 
         lines = [str(article.get("title", "")).strip()]
     if not lines or not lines[0]:
         raise ValueError("Titre manquant pour la carte")
-    line1 = lines[0]
-    line2 = lines[1] if len(lines) > 1 else ""
 
-    info_html = _info_html(
-        str(article.get("info_line") or ""),
-        [str(item) for item in (article.get("info_emphasis") or [])],
-    )
     palette = resolve_palette(cfg, article.get("palette"))
     brand = str(cfg.get("image", {}).get("brand", "ghorbalife"))
-
-    bg_tag = ""
-    if bg_path and Path(bg_path).exists():
-        bg_tag = f'<img class="bg" src="{_data_uri(Path(bg_path))}" alt="">'
+    source_text = f"* المصدر: {source_label}".strip() if source_label else ""
 
     rendered = (
         template.replace("{{FONT_URL}}", _data_uri(font_path, "font/ttf"))
         .replace("{{LOGO_URL}}", _data_uri(logo_path))
-        .replace("{{BG_TAG}}", bg_tag)
+        .replace("{{TOP_TAG}}", _photo_tag(photo_top))
+        .replace("{{BOTTOM_TAG}}", _photo_tag(photo_bottom))
         .replace("{{C_BG1}}", palette["bg1"])
         .replace("{{C_BG2}}", palette["bg2"])
-        .replace("{{C_PANEL}}", palette["panel"])
         .replace("{{C_ACCENT}}", palette["accent"])
-        .replace("{{C_SECONDARY}}", palette["secondary"])
-        .replace("{{TITLE_1}}", html.escape(line1, quote=True))
-        .replace("{{TITLE_2}}", html.escape(line2, quote=True))
-        .replace("{{INFO_HTML}}", info_html)
+        .replace("{{C_BANNER}}", palette["secondary"])
+        .replace("{{TITLE_LINES_HTML}}", _title_lines_html(lines))
+        .replace("{{SOURCE_TEXT}}", html.escape(source_text))
         .replace("{{BRAND}}", html.escape(brand))
     )
 
@@ -138,11 +116,12 @@ def render_card(article: dict, bg_path: Path | None, out_path: Path, cfg: dict) 
             page.evaluate("() => window.fitCard && window.fitCard()")
             page.wait_for_timeout(120)
             title_size = page.evaluate("() => document.documentElement.getAttribute('data-title-size')")
+            title_lines = page.evaluate("() => document.documentElement.getAttribute('data-title-lines')")
             page.locator("#card").screenshot(path=str(out_path), type="png")
         finally:
             browser.close()
 
     if not out_path.exists() or out_path.stat().st_size < 10_000:
         raise RuntimeError(f"Capture d'image invalide : {out_path}")
-    log.info("Carte générée (titre %spx) : %s", title_size, out_path)
+    log.info("Carte générée (titre %spx, %s ligne(s)) : %s", title_size, title_lines, out_path)
     return out_path
