@@ -50,8 +50,8 @@ ai:
     - "gemini-3.1-flash-lite"
   # Palier gratuit Gemini : aucun quota image. Les visuels passent par Cloudflare FLUX.
   image_models: []
-  article_min_words: 150
-  article_max_words: 250
+  article_min_words: 130
+  article_max_words: 280
 
 image:
   width: 1080

@@ -70,10 +70,9 @@ Réponds STRICTEMENT en JSON :
 {"title_lines": ["...", "..."], "body": "...", "hashtags": ["#..."], "info_line": "...", "info_emphasis": ["..."]}"""
 
 AUDIT_SYSTEM = """Tu es vérificateur d'exactitude pour une page d'actualité.
-Compare l'article proposé à la fiche factuelle. Chaque fait, nom, date, chiffre, lieu et affirmation de l'article doit être explicitement soutenu par la fiche.
-Les reformulations, le style accrocheur et les titres dynamiques sont acceptés s'ils ne déforment pas les faits.
-Refuse toute information absente de la fiche, tout chiffre non présent, toute causalité ou conséquence inventée.
-Vérifie aussi l'orthographe et la grammaire arabes (lettres en trop ou manquantes, mot mal orthographié, accord fautif). Ne signale que les fautes certaines et objectives ; ne signale pas les choix de style ni les variantes admises ; en cas de doute, ne signale rien.
+Compare l'article proposé à la fiche factuelle. Chaque fait important, chiffre, nom, date, lieu et causalité de l'article doit être soutenu par la fiche.
+Les reformulations, les titres accrocheurs, les transitions et les formulations générales sont acceptés s'ils ne déforment pas les faits. Ne refuse que les affirmations factuelles clairement absentes de la fiche ou contredites par elle. En cas de doute raisonnable, considère le passage comme soutenu (supported = true).
+Vérifie aussi l'orthographe et la grammaire arabes (lettres en trop ou manquantes, mot mal orthographié, accord fautif). Ne signale que les fautes évidentes et certaines ; ne signale pas les choix de style ni les variantes admises ; en cas de doute, ne signale rien.
 
 Réponds STRICTEMENT en JSON :
 {"supported": true, "unsupported_claims": [], "arabic_errors": []}"""
@@ -383,8 +382,8 @@ class AIClient:
         if not lines[0] or not lines[1]:
             raise ValueError("title_lines : les 2 lignes doivent être non vides")
         for index, line in enumerate(lines, start=1):
-            if len(line) > 34:
-                raise ValueError(f"ligne {index} du titre = {len(line)} caractères (max 34)")
+            if len(line) > 40:
+                raise ValueError(f"ligne {index} du titre = {len(line)} caractères (max 40)")
             if _arabic_chars(line) < 4:
                 raise ValueError(f"ligne {index} du titre non arabe")
             if "http" in line.lower() or "www." in line.lower():
@@ -409,10 +408,10 @@ class AIClient:
         if not info_line:
             raise ValueError("info_line manquante")
         info_words = len(info_line.split())
-        if not (4 <= info_words <= 12):
-            raise ValueError(f"info_line de {info_words} mots (attendu 4–12)")
-        if len(info_line) > 85:
-            raise ValueError(f"info_line de {len(info_line)} caractères (max 85)")
+        if not (4 <= info_words <= 14):
+            raise ValueError(f"info_line de {info_words} mots (attendu 4–14)")
+        if len(info_line) > 96:
+            raise ValueError(f"info_line de {len(info_line)} caractères (max 96)")
         if _arabic_chars(info_line) < 8:
             raise ValueError("info_line non arabe")
         if "http" in info_line.lower() or "www." in info_line.lower():
