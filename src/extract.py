@@ -77,8 +77,15 @@ def _absolute(base_url: str, candidate: str) -> str:
 
 def _jsonld_images(node, output: list[str]) -> None:
     if isinstance(node, dict):
+        node_type = node.get("@type")
+        types = {str(item).lower() for item in (node_type if isinstance(node_type, list) else [node_type])}
+        if "person" in types:
+            return
         for key, value in node.items():
-            if str(key).lower() == "image":
+            lowered_key = str(key).lower()
+            if lowered_key in {"author", "creator", "publisher", "editor"}:
+                continue
+            if lowered_key == "image":
                 if isinstance(value, str):
                     output.append(value)
                 elif isinstance(value, list):
@@ -146,11 +153,15 @@ def _collect_images(soup: BeautifulSoup, base_url: str) -> list[str]:
             if best:
                 raw_candidates.append(best)
 
+    primary_date = _dated_image_date(primary)
     seen: set[str] = set()
     images: list[str] = []
     for candidate in raw_candidates:
         absolute = _absolute(base_url, candidate)
         if not absolute or absolute in seen:
+            continue
+        candidate_date = _dated_image_date(absolute)
+        if primary_date and candidate_date and candidate_date != primary_date:
             continue
         lowered = absolute.lower().split("?")[0]
         if any(word in lowered for word in ("logo", "sprite", "placeholder", "avatar", "pixel.gif", "1x1")):
@@ -164,6 +175,14 @@ def _collect_images(soup: BeautifulSoup, base_url: str) -> list[str]:
         if len(images) >= 14:
             break
     return images
+
+
+def _dated_image_date(url: str) -> str:
+    path = urlsplit(str(url or "")).path
+    match = re.search(r"/20\d{2}/\d{2}/\d{2}/[0-9a-fA-F]{16,}(?:\.[^/]*)?$", path)
+    if not match:
+        return ""
+    return match.group(0).rsplit("/", 1)[0]
 
 
 def _meta_image(soup: BeautifulSoup, base_url: str) -> str:
