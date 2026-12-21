@@ -152,5 +152,33 @@
     "photo_bottom": "outputs/webphoto_20261221_140633_2_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_140633.png"
+  },
+  {
+    "id": "1262462 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/economie/cyberattaques-bancaires-la-bce-conseille-de-garder-du-liquide-chez-soi-1262462",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-21T17:42:09+00:00",
+    "fb_post_id": "111342185251791_1144128741983433",
+    "title": "الهجمات السيبرانية البنكية البنك المركزي الأوروبي ينصح بالاحتفاظ بسيولة نقدية بالمنزل",
+    "title_lines": [
+      "الهجمات السيبرانية البنكية",
+      "البنك المركزي الأوروبي ينصح",
+      "بالاحتفاظ بسيولة نقدية بالمنزل"
+    ],
+    "source_title": "Cyberattaques bancaires : la BCE conseille de garder du liquide chez soi",
+    "category": "consommation / banque",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 5.2,
+    "google_matches": 2,
+    "reason": "Conseil de la BCE de garder de l'argent liquide face aux cyberattaques, impact direct sur le quotidien des Français.",
+    "photo_top": "outputs/webphoto_20261221_174203_2_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_174203_1_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_174203.png"
   }
 ]
