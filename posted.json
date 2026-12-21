@@ -81,5 +81,48 @@
     "photo_bottom": "outputs/webphoto_20261221_121749_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_121749.png"
+  },
+  {
+    "id": "https://www.lemonde.fr/guerre-au-proche-orient/article/2026/12/21/gaza-jean-noel-barrot-entre-symboliquement-dans-l-enclave-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_6824054_6325529.html",
+    "article_url": "https://www.lemonde.fr/guerre-au-proche-orient/article/2026/12/21/gaza-jean-noel-barrot-entre-symboliquement-dans-l-enclave-une-premiere-pour-un-ministre-des-affaires-etrangeres-depuis-le-debut-de-la-guerre_6824054_6325529.html",
+    "source": "Le Monde",
+    "source_feed": "Le Monde",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-21T13:25:36+00:00",
+    "title": "Jean-Noël Barrot entre « symboliquement » dans la bande de Gaza, une première pour un ministre des affaires étrangères depuis le début de la guerre",
+    "source_title": "Jean-Noël Barrot entre « symboliquement » dans la bande de Gaza, une première pour un ministre des affaires étrangères depuis le début de la guerre",
+    "category": "international / diplomatie",
+    "score": 58.0,
+    "band": "interet_reel",
+    "relevant": false,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.franceinfo.fr/faits-divers/bloque-dans-un-ascenseur-un-enfant-chute-de-6-metres_8338643.html#xtor=RSS-3-%5Bfaits-divers%5D",
+    "article_url": "https://www.franceinfo.fr/faits-divers/bloque-dans-un-ascenseur-un-enfant-chute-de-6-metres_8338643.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Faits divers",
+    "status": "published",
+    "published_at": "2026-12-21T13:26:13+00:00",
+    "fb_post_id": "111342185251791_1143905078672466",
+    "title": "عالق داخل مصعد كهربائي طفل يسقط من ارتفاع ستة أمتار",
+    "title_lines": [
+      "عالق داخل مصعد كهربائي",
+      "طفل يسقط من ارتفاع ستة أمتار"
+    ],
+    "source_title": "Bloqué dans un ascenseur, un enfant chute de 6 mètres",
+    "category": "fait divers",
+    "score": 55.0,
+    "band": "interet_reel",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 3.0,
+    "google_matches": 0,
+    "reason": "Enfant blessé après une chute dans un ascenseur à Vienne",
+    "photo_top": "outputs/webphoto_20261221_132559_7_cluster.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_132559_6_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_132559.png"
   }
 ]
