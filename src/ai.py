@@ -66,7 +66,7 @@ Tu reçois le TITRE SOURCE officiel d'un article de presse français (le vrai ti
 2) CORPS — à partir de la fiche factuelle (JSON) UNIQUEMENT :
 - Article ORIGINAL en arabe standard moderne (فصحى) de 170 à 230 mots (strictement entre 125 et 280), en 2 à 4 paragraphes séparés par une ligne vide (accroche, faits, contexte). Développe chaque fait (contexte, explications, implications) sans ajouter aucun fait nouveau. N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
 
-3) HASHTAGS — 3 à 5 hashtags arabes pertinents séparés par des espaces, chacun commençant par #.
+3) HASHTAGS — 3 à 5 hashtags 100 % arabes (aucune lettre latine, aucun mélange arabe/latin), séparés par des espaces, chacun commençant par #.
 
 4) LANGUE : tout le texte (titre et corps) doit être entièrement en arabe. Aucun mot en caractères latins (translittère les noms propres et les termes étrangers, ex. « placement » → « الإيداع » ou « الوضع »). Seuls les sigles usuels en majuscules (GSPR, GIGN, LFI, UE, ONU…) sont tolérés.
 
@@ -275,9 +275,16 @@ def _clean_hashtags(raw: Any) -> list[str]:
             candidate = "#" + candidate
         if _arabic_chars(candidate) < 2:
             continue
+        if re.search(r"[A-Za-zÀ-ÖØ-öø-ÿ]", candidate):
+            continue
         if candidate not in clean:
             clean.append(candidate)
-    return clean[:5] or ["#أخبار"]
+    for fallback in ("#أخبار", "#فرنسا", "#عاجل"):
+        if len(clean) >= 3:
+            break
+        if fallback not in clean:
+            clean.append(fallback)
+    return clean[:5]
 
 
 def _normalize_emphasis(info_line: str, raw: Any) -> list[str]:
