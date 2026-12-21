@@ -47,11 +47,12 @@ Style : accrocheur, énergique et moderne, comme les grandes pages d'information
   * Ligne 1 = amorce forte (elle sera affichée en blanc).
   * Ligne 2 = chute marquante (elle sera affichée en jaune).
   * La coupe entre les deux lignes doit être naturelle et grammaticalement correcte.
-- body : un article ORIGINAL en arabe standard moderne (فصحى) de 150 à 250 mots, en 2 à 4 paragraphes séparés par \n\n (accroche, faits, contexte). N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner.
+- body : un article ORIGINAL en arabe standard moderne (فصحى) de 170 à 230 mots (strictement entre 150 et 250), en 2 à 4 paragraphes séparés par \n\n (accroche, faits, contexte). Développe chaque fait (contexte, explications, implications) sans ajouter aucun fait nouveau. N'invente aucun fait, chiffre, nom ou date absent de la fiche. Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
 - hashtags : 3 à 5 hashtags arabes pertinents, chacun commençant par #, sans espace.
 - info_line : une ligne d'information courte et factuelle (4 à 12 mots, 70 caractères maximum), contenant si possible un chiffre ou une date clé de la fiche.
 - info_emphasis : 1 à 3 passages EXACTS (sous-chaînes littérales de info_line) à mettre en évidence ; privilégie les chiffres, dates et montants issus de la fiche.
 
+Format : n'utilise aucun guillemet double (") ni antislash dans les valeurs ; échappe correctement le JSON.
 Réponds STRICTEMENT en JSON :
 {"title_lines": ["...", "..."], "body": "...", "hashtags": ["#..."], "info_line": "...", "info_emphasis": ["..."]}"""
 
@@ -256,13 +257,13 @@ class AIClient:
     def make_facts(self, material: str) -> dict:
         prompt = "Matériau source :\n<<<\n" + material[:14000] + "\n>>>"
         last_error = "fiche vide"
-        for attempt in range(1, 3):
-            raw = self._generate_text(FACTS_SYSTEM, prompt, temperature=0.4)
+        for attempt in range(1, 4):
             try:
+                raw = self._generate_text(FACTS_SYSTEM, prompt, temperature=0.4)
                 data = _parse_json(raw)
-            except (AIError, json.JSONDecodeError) as exc:
+            except (AIError, json.JSONDecodeError, ValueError) as exc:
                 last_error = str(exc)
-                log.warning("Fiche de faits illisible (essai %d/2) : %s", attempt, exc)
+                log.warning("Fiche de faits illisible (essai %d/3) : %s", attempt, exc)
                 continue
 
             raw_facts = data.get("facts") or []
@@ -400,21 +401,38 @@ class AIClient:
     def write_article(self, facts: dict) -> dict:
         prompt = "Fiche factuelle (JSON) :\n" + json.dumps(facts, ensure_ascii=False, indent=2)
         errors: list[str] = []
-        for attempt in range(1, 4):
-            raw = self._generate_text(ARTICLE_SYSTEM, prompt, temperature=0.9)
+        feedback = ""
+        for attempt in range(1, 6):
+            attempt_prompt = prompt
+            if feedback:
+                attempt_prompt += (
+                    "\n\nIMPORTANT — la tentative précédente a été refusée pour ce motif : "
+                    + feedback
+                    + "\nCorrige-le et respecte strictement le format JSON demandé."
+                )
+            try:
+                raw = self._generate_text(ARTICLE_SYSTEM, attempt_prompt, temperature=0.85)
+            except AIError as exc:
+                feedback = f"appel IA impossible : {exc}"
+                errors.append(feedback)
+                log.warning("Appel IA impossible (essai %d/5) : %s", attempt, exc)
+                continue
+
             try:
                 data = _parse_json(raw)
                 article = self._validate_article(data, facts)
             except (AIError, ValueError, json.JSONDecodeError) as exc:
-                errors.append(str(exc))
-                log.warning("Article arabe invalide (essai %d/3) : %s", attempt, exc)
+                feedback = str(exc)
+                errors.append(feedback)
+                log.warning("Article arabe invalide (essai %d/5) : %s", attempt, exc)
                 continue
 
             try:
                 supported, claims = self.audit_article(facts, article)
             except Exception as exc:  # noqa: BLE001 - sans audit, on ne publie pas
-                errors.append(f"audit impossible : {exc}")
-                log.warning("Audit éditorial impossible (essai %d/3) : %s", attempt, exc)
+                feedback = f"audit impossible : {exc}"
+                errors.append(feedback)
+                log.warning("Audit éditorial impossible (essai %d/5) : %s", attempt, exc)
                 continue
 
             if supported:
@@ -423,10 +441,15 @@ class AIClient:
                 return article
 
             reason = " ; ".join(claims) or "affirmation non soutenue"
-            errors.append(f"audit : {reason}")
-            log.warning("Audit éditorial refusé (essai %d/3) : %s", attempt, reason)
+            feedback = (
+                "Audit éditorial — passages non soutenus par la fiche : "
+                + reason
+                + ". Supprime ou reformule-les sans inventer, avec les seuls faits de la fiche."
+            )
+            errors.append("audit : " + reason)
+            log.warning("Audit éditorial refusé (essai %d/5) : %s", attempt, reason)
 
-        raise AIError("Article arabe non validé après 3 essais : " + " | ".join(errors))
+        raise AIError("Article arabe non validé après 5 essais : " + " | ".join(errors[-3:]))
 
     def describe_image(self, image_bytes: bytes, mime_type: str = "image/jpeg") -> str:
         part = types.Part.from_bytes(data=image_bytes, mime_type=mime_type or "image/jpeg")
