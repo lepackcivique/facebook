@@ -92,7 +92,6 @@ def _cloudflare_flux(prompt: str, cfg: dict, timeout: int = 90) -> bytes | None:
     body = {
         "prompt": prompt[:2048],
         "steps": steps,
-        "seed": random.randint(1, 2_147_483_647),
     }
     try:
         response = requests.post(

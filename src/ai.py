@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import time
 from typing import Any
 
 from google import genai
@@ -51,6 +52,7 @@ Style : accrocheur, énergique et moderne, comme les grandes pages d'information
 - hashtags : 3 à 5 hashtags arabes pertinents, chacun commençant par #, sans espace.
 - info_line : une ligne d'information courte et factuelle (4 à 12 mots, 70 caractères maximum), contenant si possible un chiffre ou une date clé de la fiche.
 - info_emphasis : 1 à 3 passages EXACTS (sous-chaînes littérales de info_line) à mettre en évidence ; privilégie les chiffres, dates et montants issus de la fiche.
+- LANGUE : tout le texte (titre, corps, info_line) doit être entièrement en arabe. Aucun mot en caractères latins (translittère les noms propres et les termes étrangers, ex. « placement » → « الإيداع » ou « الوضع »). Seuls les sigles usuels en majuscules (GSPR, GIGN, LFI, UE, ONU…) sont tolérés.
 
 Format : n'utilise aucun guillemet double (") ni antislash dans les valeurs ; échappe correctement le JSON.
 Réponds STRICTEMENT en JSON :
@@ -112,6 +114,12 @@ def _parse_json(text: str) -> dict:
 
 def _arabic_chars(text: str) -> int:
     return len(ARABIC_RE.findall(text or ""))
+
+
+def _latin_words(text: str) -> list[str]:
+    """Mots en caractères latins non désirables (sigles en majuscules tolérés)."""
+    found = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ]{2,}", text or "")
+    return [word for word in found if not word.isupper() or len(word) > 6]
 
 
 def _canonical_number(token: str) -> str:
@@ -227,26 +235,41 @@ class AIClient:
     def _generate_text(self, system: str, prompt: str, json_mode: bool = True, temperature: float = 0.7) -> str:
         errors: list[str] = []
         for model in self.text_models:
-            try:
-                kwargs: dict[str, Any] = {
-                    "system_instruction": system,
-                    "temperature": temperature,
-                    "max_output_tokens": 8192,
-                }
-                if json_mode:
-                    kwargs["response_mime_type"] = "application/json"
-                response = self.client.models.generate_content(
-                    model=model,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(**kwargs),
-                )
-                text = (getattr(response, "text", None) or "").strip()
-                if text:
-                    return text
-                errors.append(f"{model} : réponse vide")
-            except Exception as exc:  # noqa: BLE001 - on essaie le modèle suivant
-                errors.append(f"{model} : {exc}")
-                log.warning("Échec Gemini texte (%s) : %s", model, exc)
+            for retry in range(2):
+                try:
+                    kwargs: dict[str, Any] = {
+                        "system_instruction": system,
+                        "temperature": temperature,
+                        "max_output_tokens": 8192,
+                    }
+                    if json_mode:
+                        kwargs["response_mime_type"] = "application/json"
+                    response = self.client.models.generate_content(
+                        model=model,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(**kwargs),
+                    )
+                    text = (getattr(response, "text", None) or "").strip()
+                    if text:
+                        return text
+                    errors.append(f"{model} : réponse vide")
+                    break
+                except Exception as exc:  # noqa: BLE001 - on essaie le modèle suivant
+                    transient = any(
+                        marker in str(exc)
+                        for marker in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED")
+                    )
+                    if retry == 0 and transient:
+                        log.warning(
+                            "Gemini %s momentanément indisponible, nouvel essai : %s",
+                            model,
+                            str(exc)[:160],
+                        )
+                        time.sleep(1.5)
+                        continue
+                    errors.append(f"{model} : {exc}")
+                    log.warning("Échec Gemini texte (%s) : %s", model, exc)
+                    break
         raise AIError("Échec des modèles texte : " + " | ".join(errors))
 
     def complete_json(self, system: str, prompt: str, temperature: float = 0.2, attempts: int = 2) -> dict:
@@ -361,6 +384,13 @@ class AIClient:
             raise ValueError("info_line non arabe")
         if "http" in info_line.lower() or "www." in info_line.lower():
             raise ValueError("URL interdite dans info_line")
+
+        latin_in_title = _latin_words(" ".join(lines))
+        latin_in_body = _latin_words(body)
+        latin_in_info = _latin_words(info_line)
+        if latin_in_title or latin_in_body or latin_in_info:
+            examples = (latin_in_title + latin_in_body + latin_in_info)[:5]
+            raise ValueError("mots en caractères latins interdits : " + ", ".join(examples))
 
         allowed_numbers = _numbers(
             json.dumps(
