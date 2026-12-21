@@ -306,5 +306,33 @@
     "photo_bottom": "outputs/webphoto_20261221_202201_3_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_202201.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/politique/emmanuel-macron/au-liban-emmanuel-macron-appelle-au-deploiement-d-une-nouvelle-mission-multinationale-apres-la-finul_8339099.html#xtor=RSS-3-%5Bpolitique%5D",
+    "article_url": "https://www.franceinfo.fr/politique/emmanuel-macron/au-liban-emmanuel-macron-appelle-au-deploiement-d-une-nouvelle-mission-multinationale-apres-la-finul_8339099.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Politique",
+    "status": "published",
+    "published_at": "2026-12-21T21:02:35+00:00",
+    "fb_post_id": "111342185251791_1144260838636890",
+    "title": "إيمانويل ماكرون يدعو في لبنان إلى نشر بعثة متعددة الجنسيات بعد رحيل اليونيفيل بحلول عام 2027 وسط توترات الإقليم",
+    "title_lines": [
+      "إيمانويل ماكرون يدعو في لبنان إلى نشر",
+      "بعثة متعددة الجنسيات بعد رحيل اليونيفيل",
+      "بحلول عام 2027 وسط توترات الإقليم"
+    ],
+    "source_title": "Au Liban, Emmanuel Macron appelle au déploiement d'une \"nouvelle mission multinationale\" après la Finul",
+    "category": "international / politique",
+    "score": 58.0,
+    "band": "interet_reel",
+    "relevant": false,
+    "real_interest": true,
+    "mentions": 8.6,
+    "google_matches": 1,
+    "reason": "Déplacement de Macron au Liban et appel à une mission multinationale, sujet principalement international malgré la présence de troupes françaises.",
+    "photo_top": "outputs/webphoto_20261221_210211_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_210211_3_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_210211.png"
   }
 ]
