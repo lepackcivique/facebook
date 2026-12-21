@@ -435,5 +435,33 @@
     "photo_bottom": "outputs/webphoto_20261221_230224_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_230224.png"
+  },
+  {
+    "id": "72c39a46-fd7a-11f1-88da-8d29ef3d5304",
+    "article_url": "https://www.rfi.fr/fr/culture/20261221-france-canal-menace-de-r%C3%A9silier-ses-accords-de-financement-avec-le-cin%C3%A9ma",
+    "source": "RFI",
+    "source_feed": "RFI",
+    "status": "published",
+    "published_at": "2026-12-21T23:42:29+00:00",
+    "fb_post_id": "111342185251791_1144351455294495",
+    "title": "فرنسا.. قناة كينال بلس تهدد بإنهاء تمويل السينما الفرنسية إثر مضاعفة ضريبة القيمة المضافة",
+    "title_lines": [
+      "فرنسا.. قناة كينال بلس تهدد",
+      "بإنهاء تمويل السينما الفرنسية",
+      "إثر مضاعفة ضريبة القيمة المضافة"
+    ],
+    "source_title": "France: Canal+ menace de résilier ses accords de financement avec le cinéma",
+    "category": "économie / culture",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 4.2,
+    "google_matches": 2,
+    "reason": "Canal+ menace de résilier ses accords de financement du cinéma suite au budget 2027 et la hausse de la TVA, sujet économique et politique fort en France.",
+    "photo_top": "outputs/webphoto_20261221_234205_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_234205_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_234205.png"
   }
 ]
