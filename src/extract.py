@@ -143,6 +143,16 @@ def _collect_images(soup: BeautifulSoup, base_url: str) -> list[str]:
         raw_candidates.extend(jsonld)
 
     for img in soup.find_all("img"):
+        classes = " ".join(str(item) for item in (img.get("class") or [])).lower()
+        if str(img.get("aria-hidden") or "").lower() == "true":
+            continue
+        parent_classes = " ".join(
+            " ".join(str(item) for item in (parent.get("class") or []))
+            for parent in list(img.parents)[:4]
+        ).lower()
+        noise_context = classes + " " + parent_classes
+        if any(token in noise_context for token in ("card-shuffle", "related", "recommend", "teaser", "promo", "sidebar")):
+            continue
         for attr in ("src", "data-src", "data-lazy-src", "data-original", "data-full-url"):
             value = str(img.get(attr) or "").strip()
             if value:
