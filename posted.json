@@ -251,5 +251,32 @@
     "photo_bottom": "outputs/webphoto_20261221_190212_2_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_190212.png"
+  },
+  {
+    "id": "https://www.20minutes.fr/societe/4271458-20261221-cyberattaques-apres-e-leclerc-donnees-clients-ikea-fnac-darty-exposees?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/societe/4271458-20261221-cyberattaques-apres-e-leclerc-donnees-clients-ikea-fnac-darty-exposees",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-21T19:43:32+00:00",
+    "fb_post_id": "111342185251791_1144213325308308",
+    "title": "إيكيا وفناك دارتي ضحيتا هجمات سيبرانية أسفرت عن تسرب بيانات شخصية لزبائن عديدين",
+    "title_lines": [
+      "إيكيا وفناك دارتي ضحيتا هجمات سيبرانية",
+      "أسفرت عن تسرب بيانات شخصية لزبائن عديدين"
+    ],
+    "source_title": "IKEA et Fnac-Darty victimes d’une cyberattaque",
+    "category": "consommation / numérique",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 4.6,
+    "google_matches": 1,
+    "reason": "Nouvelles cyberattaques ciblant de grandes enseignes (IKEA, Fnac-Darty) touchant directement les données des clients en France.",
+    "photo_top": "outputs/webphoto_20261221_194302_2_cluster.jpg",
+    "photo_bottom": "outputs/webphoto_20261221_194302_1_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261221_194302.png"
   }
 ]
