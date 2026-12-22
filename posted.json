@@ -988,5 +988,33 @@
     "photo_bottom": null,
     "ai_visual": false,
     "image": "outputs/post_20261222_114719.png"
+  },
+  {
+    "id": "https://www.lefigaro.fr/elections/presidentielles/presidentielle-2027-jean-luc-melenchon-veut-limoger-le-gouverneur-de-la-banque-de-france-en-cas-de-victoire-20261222",
+    "article_url": "https://www.lefigaro.fr/elections/presidentielles/presidentielle-2027-jean-luc-melenchon-veut-limoger-le-gouverneur-de-la-banque-de-france-en-cas-de-victoire-20261222",
+    "source": "Le Figaro",
+    "source_feed": "Le Figaro",
+    "status": "published",
+    "published_at": "2026-12-22T12:27:26+00:00",
+    "fb_post_id": "111342185251791_1144874098575564",
+    "title": "ميلينشون يهدد بإقالة محافظ بنك فرنسا إيمانويل مولان في حال فوزه برئاسيات 2027 المتوقعة في شهر مايو المقبل",
+    "title_lines": [
+      "ميلينشون يهدد بإقالة محافظ بنك فرنسا",
+      "إيمانويل مولان في حال فوزه برئاسيات",
+      "2027 المتوقعة في شهر مايو المقبل"
+    ],
+    "source_title": "Présidentielle 2027 : Jean-Luc Mélenchon veut limoger le gouverneur de la Banque de France en cas de victoire",
+    "category": "politique française",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 4.8,
+    "google_matches": 3,
+    "reason": "Sujet politique français fort : Jean-Luc Mélenchon annonce vouloir limoger le gouverneur de la Banque de France en cas de victoire, impliquant des enjeux institutionnels majeurs.",
+    "photo_top": "outputs/webphoto_20261222_122707_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_122707_3_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_122707.png"
   }
 ]
