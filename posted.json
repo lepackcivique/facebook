@@ -1427,5 +1427,43 @@
     "photo_bottom": "outputs/webphoto_20261222_195242_4_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_195242.png"
+  },
+  {
+    "id": "https://www.webdo.tn/fr/?p=410057",
+    "article_url": "https://www.webdo.tn/fr/actualite/national/londres-six-eleves-tunisiens-toujours-recherches-leur-accompagnateur-maintenu-en-detention/410057/",
+    "source": "Webdo",
+    "source_feed": "Webdo",
+    "status": "published",
+    "published_at": "2026-12-22T20:32:53+00:00",
+    "fb_post_id": "111342185251791_1145297615199879",
+    "title": "لندن.. تواصل البحث عن ستة تلاميذ تونسيين وتثبيت إيقاف المرافق البالغ من العمر ستة وعشرين عاما",
+    "title_lines": [
+      "لندن.. تواصل البحث عن ستة تلاميذ",
+      "تونسيين وتثبيت إيقاف المرافق",
+      "البالغ من العمر ستة وعشرين عاما"
+    ],
+    "source_title": "Londres : Six élèves tunisiens toujours recherchés, leur accompagnateur maintenu en détention",
+    "category": "faits divers & diaspora",
+    "score": 67.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "faits_divers_communaute",
+    "themes": [
+      "faits_divers",
+      "lois_justice",
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "disparition-eleves-tunisiens-londres",
+    "event_summary": "Poursuite des recherches de six élèves tunisiens disparus à Londres et maintien en détention de l'accompagnateur mis en cause.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Suivi de l'affaire des élèves tunisiens disparus à Londres avec le maintien en détention de l'accompagnateur, sujet très suivi par la communauté maghrébine.",
+    "photo_top": "outputs/webphoto_20261222_203228_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_203228_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_203228.png"
   }
 ]
