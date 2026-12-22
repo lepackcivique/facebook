@@ -688,5 +688,33 @@
     "photo_bottom": "outputs/webphoto_20261222_054702_4_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_054702.png"
+  },
+  {
+    "id": "1976553 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/france/2026-12-22/neige-verglas-voici-les-12-departements-places-en-vigilance-jaune-ce-mardi",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "published",
+    "published_at": "2026-12-22T06:28:49+00:00",
+    "fb_post_id": "111342185251791_1144611968601777",
+    "title": "تحذير من الثلوج والجليد في فرنسا اثنا عشر إقليماً تحت اليقظة الصفراء مع توقع تساقطات كثيفة اليوم الثلاثاء",
+    "title_lines": [
+      "تحذير من الثلوج والجليد في فرنسا",
+      "اثنا عشر إقليماً تحت اليقظة الصفراء",
+      "مع توقع تساقطات كثيفة اليوم الثلاثاء"
+    ],
+    "source_title": "Neige-verglas : voici les 12 départements placés en vigilance jaune ce mardi",
+    "category": "météo / vigilance",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 4.6,
+    "google_matches": 1,
+    "reason": "Alerte météo concrète (neige-verglas) concernant plusieurs départements français en période hivernale, impact direct sur les déplacements et la vie quotidienne.",
+    "photo_top": "outputs/webphoto_20261222_062721_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_062721_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_062721.png"
   }
 ]
