@@ -491,5 +491,34 @@
     "photo_bottom": "outputs/webphoto_20261222_002247_3_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_002247.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/societe/religion/pedophilie-de-l-eglise/des-victimes-de-violences-sexuelles-demandent-au-pape-de-ne-pas-nommer-cardinal-l-archeveque-de-paris_8339111.html#xtor=RSS-3-%5Bsociete%5D",
+    "article_url": "https://www.franceinfo.fr/societe/religion/pedophilie-de-l-eglise/des-victimes-de-violences-sexuelles-demandent-au-pape-de-ne-pas-nommer-cardinal-l-archeveque-de-paris_8339111.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Société",
+    "status": "published",
+    "published_at": "2026-12-22T01:03:00+00:00",
+    "fb_post_id": "111342185251791_1144398581956449",
+    "title": "ضحايا عنف جنسي يطالبون البابا بعدم تعيين رئيس أساقفة باريس لوران أولريش كاردينالاً رغم إعلان الفاتيكان المرتقب في فبراير بسبب إدارته المثيرة للجدل لقضية كاهن",
+    "title_lines": [
+      "ضحايا عنف جنسي يطالبون البابا بعدم تعيين",
+      "رئيس أساقفة باريس لوران أولريش كاردينالاً",
+      "رغم إعلان الفاتيكان المرتقب في فبراير",
+      "بسبب إدارته المثيرة للجدل لقضية كاهن"
+    ],
+    "source_title": "Des victimes de violences sexuelles demandent au pape de ne pas nommer cardinal l'archevêque de Paris",
+    "category": "société / justice",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 3.6,
+    "google_matches": 1,
+    "reason": "Appel d'un collectif de victimes demandant au pape de ne pas nommer cardinal l'archevêque de Paris, sujet sociétal important en France.",
+    "photo_top": "outputs/webphoto_20261222_010243_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_010243_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_010243.png"
   }
 ]
