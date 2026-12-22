@@ -1465,5 +1465,57 @@
     "photo_bottom": "outputs/webphoto_20261222_203228_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_203228.png"
+  },
+  {
+    "id": "https://www.lemonde.fr/politique/article/2026/12/22/marine-le-pen-confrontee-au-risque-d-ineligibilite-reflechit-au-retrait-de-son-pourvoi-synonyme-de-condamnation-definitive_6824560_823448.html",
+    "article_url": "https://www.lemonde.fr/politique/article/2026/12/22/marine-le-pen-confrontee-au-risque-d-ineligibilite-reflechit-au-retrait-de-son-pourvoi-synonyme-de-condamnation-definitive_6824560_823448.html",
+    "source": "Le Monde",
+    "source_feed": "Le Monde",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-22T21:12:07+00:00",
+    "title": "Marine Le Pen réfléchit au retrait de son pourvoi en cassation, synonyme de condamnation définitive, pour éviter l’inéligibilité",
+    "source_title": "Marine Le Pen réfléchit au retrait de son pourvoi en cassation, synonyme de condamnation définitive, pour éviter l’inéligibilité",
+    "category": "politique française",
+    "score": 65.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "tag:https://www.saphirnews.com,2026:rss-99129255",
+    "article_url": "https://www.saphirnews.com/Etats-Unis-l-ambassadrice-chargee-de-defendre-la-liberte-religieuse-inquiete-les-Americains-musulmans_a31429.html",
+    "source": "SaphirNews",
+    "source_feed": "SaphirNews",
+    "status": "published",
+    "published_at": "2026-12-22T21:13:05+00:00",
+    "fb_post_id": "111342185251791_1145320215197619",
+    "title": "تعيين سفيرة جديدة للحرية الدينية بأمريكا يثير قلق المسلمين بسبب مواقفها السابقة وتصريحاتها حول الإسلام",
+    "title_lines": [
+      "تعيين سفيرة جديدة للحرية الدينية بأمريكا",
+      "يثير قلق المسلمين بسبب مواقفها السابقة",
+      "وتصريحاتها حول الإسلام"
+    ],
+    "source_title": "Etats-Unis : l'ambassadrice chargée de défendre la liberté religieuse inquiète les Américains musulmans",
+    "category": "communauté musulmane",
+    "score": 60.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "communaute_musulmane",
+    "themes": [
+      "communaute_musulmane",
+      "lois_justice"
+    ],
+    "event_key": "cissie-graham-lynch-liberte-religieuse-usa",
+    "event_summary": "La confirmation de Cissie Graham Lynch au poste d'ambassadrice américaine pour la liberté religieuse suscite l'inquiétude des musulmans américains.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Nomination américaine touchant aux libertés religieuses et suscitant l'inquiétude des musulmans, pertinent pour la rubrique communauté.",
+    "photo_top": "outputs/webphoto_20261222_211240_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261222_211240.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261222_211240.png"
   }
 ]
