@@ -1283,5 +1283,43 @@
     "photo_bottom": "outputs/webphoto_20261222_165252_3_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_165252.png"
+  },
+  {
+    "id": "https://www.jeuneafrique.com/1873052/politique/algerie-kamel-el-bouchi-condamne-a-la-perpetuite-dans-laffaire-des-701-kg-de-cocaine/",
+    "article_url": "https://www.jeuneafrique.com/1873052/politique/algerie-kamel-el-bouchi-condamne-a-la-perpetuite-dans-laffaire-des-701-kg-de-cocaine/",
+    "source": "Jeune Afrique",
+    "source_feed": "Jeune Afrique",
+    "status": "published",
+    "published_at": "2026-12-22T17:34:05+00:00",
+    "fb_post_id": "111342185251791_1145146431881664",
+    "title": "السجن المؤبد بحق كمال البوشي في قضية تهريب 701 كيلوغرام من الكوكايين المحجوزة بوهران بمحكمة الدار البيضاء بالجزائر",
+    "title_lines": [
+      "السجن المؤبد بحق كمال البوشي",
+      "في قضية تهريب 701 كيلوغرام",
+      "من الكوكايين المحجوزة بوهران",
+      "بمحكمة الدار البيضاء بالجزائر"
+    ],
+    "source_title": "Algérie : Kamel El Bouchi condamné à la perpétuité dans l’affaire des 701 kg de cocaïne",
+    "category": "faits divers et justice",
+    "score": 58.0,
+    "band": "interet_reel",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "faits_divers_communaute",
+    "themes": [
+      "faits_divers",
+      "lois_justice",
+      "maghreb"
+    ],
+    "event_key": "kamel-el-bouchi-condamnation-perpetuite",
+    "event_summary": "Kamel El Bouchi a été condamné à la perpétuité en Algérie dans l'affaire du trafic de 701 kg de cocaïne de 2018.",
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Épilogue de l'affaire de cocaïne en Algérie avec la condamnation à perpétuité, information d'actualité majeure au Maghreb.",
+    "photo_top": "outputs/webphoto_20261222_173340_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_173340_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_173340.png"
   }
 ]
