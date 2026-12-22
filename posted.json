@@ -549,5 +549,33 @@
     "photo_bottom": "outputs/webphoto_20261222_014147_3_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_014147.png"
+  },
+  {
+    "id": "c47e1108-fd94-11f1-8ccb-b58ee4fac40e",
+    "article_url": "https://www.rfi.fr/fr/%C3%A9conomie/20261221-le-congr%C3%A8s-am%C3%A9ricain-restreint-l-exportation-de-puces-informatiques-la-chine-s-agace-de-la-mesure",
+    "source": "RFI",
+    "source_feed": "RFI",
+    "status": "published",
+    "published_at": "2026-12-22T02:22:48+00:00",
+    "fb_post_id": "111342185251791_1144451735284467",
+    "title": "قيود أمريكية جديدة على تصدير الرقاقات الإلكترونية بدعم من الكونغرس وسط غضب الصين وانتقادات أوروبية حادة",
+    "title_lines": [
+      "قيود أمريكية جديدة على تصدير الرقاقات",
+      "الإلكترونية بدعم من الكونغرس",
+      "وسط غضب الصين وانتقادات أوروبية حادة"
+    ],
+    "source_title": "Le Congrès américain restreint l'exportation de puces informatiques, la Chine s'agace de la mesure",
+    "category": "technologie / économie",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 3.8,
+    "google_matches": 3,
+    "reason": "Nouvelle importante sur le commerce international et les technologies (puces informatiques), impactant l'industrie et l'économie mondiale.",
+    "photo_top": "outputs/webphoto_20261222_022216_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_022216_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_022216.png"
   }
 ]
