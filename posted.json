@@ -832,5 +832,48 @@
     "photo_bottom": "outputs/webphoto_20261222_082654_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_082654.png"
+  },
+  {
+    "id": "https://www.lemonde.fr/pixels/article/2026/12/22/skinnytok-derriere-la-panique-autour-du-hashtag-un-effet-de-loupe-mediatique-et-politique_6824307_4408996.html",
+    "article_url": "https://www.lemonde.fr/pixels/article/2026/12/22/skinnytok-derriere-la-panique-autour-du-hashtag-un-effet-de-loupe-mediatique-et-politique_6824307_4408996.html",
+    "source": "Le Monde",
+    "source_feed": "Le Monde",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-22T09:06:45+00:00",
+    "title": "SkinnyTok : derrière la panique autour du hashtag, « un effet de loupe médiatique » et politique",
+    "source_title": "SkinnyTok : derrière la panique autour du hashtag, « un effet de loupe médiatique » et politique",
+    "category": "société / santé",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.ladepeche.fr/2026/12/22/recit-mes-filles-auraient-pu-y-passer-une-conductrice-sans-permis-pulverise-le-jardin-dune-famille-a-albi-13714228.php",
+    "article_url": "https://www.ladepeche.fr/2026/12/22/recit-mes-filles-auraient-pu-y-passer-une-conductrice-sans-permis-pulverise-le-jardin-dune-famille-a-albi-13714228.php",
+    "source": "La Dépêche",
+    "source_feed": "La Dépêche",
+    "status": "published",
+    "published_at": "2026-12-22T09:09:04+00:00",
+    "fb_post_id": "111342185251791_1144723805257260",
+    "title": "سيارة بدون رخصة تقتحم حديقة منزل في ألبي وتكاد تدهس طفلتين صغيرتين خلف زجاج النافذة",
+    "title_lines": [
+      "سيارة بدون رخصة تقتحم حديقة منزل في ألبي",
+      "وتكاد تدهس طفلتين صغيرتين خلف زجاج النافذة"
+    ],
+    "source_title": "RÉCIT. \"Mes filles auraient pu y passer\" : une conductrice sans permis pulvérise le jardin d'une famille à Albi",
+    "category": "fait divers",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Fait divers marquant touchant la sécurité routière quotidienne en France, fort impact émotionnel.",
+    "photo_top": "outputs/webphoto_20261222_090707_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_090707_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_090707.png"
   }
 ]
