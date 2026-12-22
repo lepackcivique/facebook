@@ -904,5 +904,33 @@
     "photo_bottom": "outputs/webphoto_20261222_094711_3_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_094711.png"
+  },
+  {
+    "id": "1262696 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/politique/presidentielle-bruno-le-maire-renonce-et-defend-les-positions-de-lisnard-1262696",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-22T10:27:03+00:00",
+    "fb_post_id": "111342185251791_1144780721918235",
+    "title": "برونو لومير يتخلى عن سباق الرئاسة ويدعم ترشيح ديفيد ليسنار بوضوح مع تسجيل بعض التحفظات والانتقادات",
+    "title_lines": [
+      "برونو لومير يتخلى عن سباق الرئاسة",
+      "ويدعم ترشيح ديفيد ليسنار بوضوح",
+      "مع تسجيل بعض التحفظات والانتقادات"
+    ],
+    "source_title": "Présidentielle : Bruno Le Maire renonce et défend les positions de Lisnard",
+    "category": "politique française",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 5.2,
+    "google_matches": 2,
+    "reason": "Bruno Le Maire renonce à la présidentielle et soutient la démarche de David Lisnard, forte actualité politique nationale.",
+    "photo_top": "outputs/webphoto_20261222_102647_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_102647_3_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_102647.png"
   }
 ]
