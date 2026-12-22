@@ -605,5 +605,33 @@
     "photo_bottom": "outputs/ai_20261222_031712.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261222_031712.png"
+  },
+  {
+    "id": "https://www.20minutes.fr/monde/etats-unis/4271540-20261222-etats-unis-congres-adopte-loi-limiter-exportations-puces-ia-vers-chine?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/monde/etats-unis/4271540-20261222-etats-unis-congres-adopte-loi-limiter-exportations-puces-ia-vers-chine",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-22T03:57:21+00:00",
+    "fb_post_id": "111342185251791_1144515868611387",
+    "title": "الكونغرس الأمريكي يشدد القيود على تصدير رقائق الذكاء الاصطناعي ويهدد بفرض عقوبات على الحلفاء الرافضين",
+    "title_lines": [
+      "الكونغرس الأمريكي يشدد القيود",
+      "على تصدير رقائق الذكاء الاصطناعي",
+      "ويهدد بفرض عقوبات على الحلفاء الرافضين"
+    ],
+    "source_title": "Le Congrès durcit les restrictions sur les exportations de puces pour l’IA",
+    "category": "technologie / économie",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Mesure internationale majeure sur les puces IA et la tech, impactant l'économie et la géopolitique technologique suivies en France.",
+    "photo_top": "outputs/webphoto_20261222_035654_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_035654_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_035654.png"
   }
 ]
