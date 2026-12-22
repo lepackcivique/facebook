@@ -463,5 +463,33 @@
     "photo_bottom": "outputs/webphoto_20261221_234205_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261221_234205.png"
+  },
+  {
+    "id": "1262567 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/sante/grippe-la-ministre-de-la-sante-entend-renforcer-loffre-de-soins-en-amont-des-urgences-1262567",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-22T00:23:08+00:00",
+    "fb_post_id": "111342185251791_1144375701958737",
+    "title": "مواجهة الثلاثي الوبائي للحرص على صحة المواطنين وزيرة الصحة تعتزم تعزيز الرعاية قبل الطوارئ في ظل انتشار الإنفلونزا وكوفيد والتهاب القصبات",
+    "title_lines": [
+      "مواجهة الثلاثي الوبائي للحرص على صحة المواطنين",
+      "وزيرة الصحة تعتزم تعزيز الرعاية قبل الطوارئ",
+      "في ظل انتشار الإنفلونزا وكوفيد والتهاب القصبات"
+    ],
+    "source_title": "Grippe : la ministre de la Santé entend «renforcer» l'offre de soins en amont des urgences",
+    "category": "santé",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 3.6,
+    "google_matches": 1,
+    "reason": "Mesures de la ministre de la Santé face à la triple épidémie hivernale et la tension dans les hôpitaux en France.",
+    "photo_top": "outputs/webphoto_20261222_002247_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_002247_3_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_002247.png"
   }
 ]
