@@ -520,5 +520,34 @@
     "photo_bottom": "outputs/webphoto_20261222_010243_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_010243.png"
+  },
+  {
+    "id": "c3505452-fd86-11f1-82fb-d10dda036e5e",
+    "article_url": "https://www.france24.com/fr/%C3%A9co-tech/20261221-la-fus%C3%A9e-starship-de-spacex-d%C3%A9colle-pour-tenter-de-rattraper-ses-deux-%C3%A9tages",
+    "source": "France 24",
+    "source_feed": "France 24",
+    "status": "published",
+    "published_at": "2026-12-22T01:42:02+00:00",
+    "fb_post_id": "111342185251791_1144424075287233",
+    "title": "انطلاق صاروخ سبيس إكس العملاق بطول ١٢٤ مترا من تكساس الأمريكية لتحقيق أول محاولة مزدوجة ناجحة لاستعادة المرحلتين معا",
+    "title_lines": [
+      "انطلاق صاروخ سبيس إكس العملاق",
+      "بطول ١٢٤ مترا من تكساس الأمريكية",
+      "لتحقيق أول محاولة مزدوجة ناجحة",
+      "لاستعادة المرحلتين معا"
+    ],
+    "source_title": "La fusée Starship de SpaceX décolle pour tenter de rattraper ses deux étages",
+    "category": "science / technologie",
+    "score": 58.0,
+    "band": "interet_reel",
+    "relevant": false,
+    "real_interest": true,
+    "mentions": 3.6,
+    "google_matches": 1,
+    "reason": "Nouvel essai réussi de la fusée Starship de SpaceX, fort intérêt technologique mais hors de la ligne éditoriale stricte sur la vie quotidienne en France.",
+    "photo_top": "outputs/webphoto_20261222_014147_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_014147_3_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_014147.png"
   }
 ]
