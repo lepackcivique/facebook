@@ -42,6 +42,8 @@ def posted_urls(entries: list[dict]) -> set[str]:
 def recent_titles(entries: list[dict], limit: int = 12) -> list[str]:
     titles: list[str] = []
     for entry in reversed(entries):
+        if entry.get("status") != "published":
+            continue
         title = str(entry.get("source_title") or entry.get("title") or "").strip()
         if title and title not in titles:
             titles.append(title)
@@ -73,12 +75,61 @@ def last_published_at(entries: list[dict]) -> datetime | None:
 def recent_categories(entries: list[dict], limit: int = 5) -> list[str]:
     categories: list[str] = []
     for entry in reversed(entries):
+        if entry.get("status") != "published":
+            continue
         category = str(entry.get("category") or "").strip().lower()
         if category and category not in categories:
             categories.append(category)
         if len(categories) >= limit:
             break
     return categories
+
+
+def _parse_timestamp(raw: object) -> datetime | None:
+    if not raw:
+        return None
+    try:
+        value = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
+def recent_published_posts(
+    entries: list[dict],
+    hours: int = 168,
+    limit: int = 30,
+    now: datetime | None = None,
+) -> list[dict]:
+    now = now or datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=max(1, int(hours)))
+    result: list[dict] = []
+    for entry in reversed(entries):
+        if entry.get("status") != "published":
+            continue
+        published = _parse_timestamp(entry.get("published_at"))
+        if published is None or published < cutoff:
+            continue
+        payload: dict = {}
+        for key in (
+            "published_at",
+            "title",
+            "source_title",
+            "source",
+            "category",
+            "event_key",
+            "event_summary",
+            "editorial_theme",
+        ):
+            value = entry.get(key)
+            if value:
+                payload[key] = value
+        result.append(payload)
+        if len(result) >= max(1, int(limit)):
+            break
+    return result
 
 
 def recent_sources(entries: list[dict], limit: int = 5) -> list[str]:

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from src import ai as ai_mod
-from src import card, config as config_mod, extract, facebook, image_ai, select, sources, state, web_images
+from src import card, config as config_mod, editorial, extract, facebook, image_ai, select, sources, state, web_images
 from src.outlets import outlet_label
 
 log = logging.getLogger("main")
@@ -100,20 +100,75 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
         len(selections),
         ", ".join(f"{sel.band}:{sel.score:.0f}" for sel in selections),
     )
+    editorial_cfg = cfg.get("editorial") or {}
+    duplicate_hours = int(editorial_cfg.get("duplicate_event_window_hours", 168))
+    duplicate_limit = int(editorial_cfg.get("duplicate_event_history_limit", 30))
+    published_history = state.recent_published_posts(
+        entries, hours=duplicate_hours, limit=duplicate_limit, now=now
+    )
+    log.info(
+        "Anti-doublon événementiel : %d post(s) publié(s) dans les %d dernières heures",
+        len(published_history),
+        duplicate_hours,
+    )
     had_error = False
 
     for attempt, selection in enumerate(selections, start=1):
         item = selection.item
         log.info(
-            "Essai %d/%d : [%.0f/100 · %s] %s — %s (%s)",
+            "Essai %d/%d : [%.0f/100 · %s · %s] %s — %s (%s)",
             attempt,
             len(selections),
             selection.score,
             selection.band,
+            selection.editorial_theme or "autre",
             item.title[:100],
             item.source,
             item.url,
         )
+        event_key = editorial.event_signature(item.title)
+        event_summary = item.title[:160]
+        candidate_payload = {
+            "title": item.title,
+            "source": outlet_label(item.source),
+            "summary": item.summary[:700],
+            "published_at": item.published_at.isoformat() if item.published_at else None,
+            "editorial_theme": selection.editorial_theme,
+            "themes": getattr(item, "_themes", []),
+        }
+        try:
+            duplicate = ai_client.judge_event_duplicate(candidate_payload, published_history)
+            event_key = str(duplicate.get("event_key") or "").strip() or event_key
+            event_summary = str(duplicate.get("event_summary") or "").strip()[:160] or event_summary
+            if duplicate.get("same_event") and not duplicate.get("new_development"):
+                matched = str(duplicate.get("matched_post_title") or "").strip() or "post récent"
+                reason = f"doublon événement (déjà publié : {matched[:100]})"
+                log.info(
+                    "Doublon événement bloqué : %s — %s",
+                    item.title[:90],
+                    duplicate.get("reason", ""),
+                )
+                if not dry_run:
+                    _record_skipped(state_path, entries, selection, reason)
+                continue
+            if duplicate.get("same_event") and duplicate.get("new_development"):
+                log.info(
+                    "Même événement mais nouveau développement confirmé : %s",
+                    duplicate.get("reason", ""),
+                )
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Juge de doublon indisponible (%s) — contrôle lexical de secours", exc)
+            fallback = editorial.fallback_duplicate(
+                f"{item.title} {item.summary[:200]}",
+                published_history,
+            )
+            if fallback is not None:
+                matched = str(fallback.get("title") or fallback.get("source_title") or "")[:100]
+                reason = f"doublon probable (secours lexical) : {matched}"
+                log.info("Doublon événement bloqué (secours) : %s", reason)
+                if not dry_run:
+                    _record_skipped(state_path, entries, selection, reason)
+                continue
         try:
             article_data = extract.fetch_article(item.url)
             log.info(
@@ -258,6 +313,11 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 "band": selection.band,
                 "relevant": selection.relevant,
                 "real_interest": selection.real_interest,
+                "audience_relevant": selection.audience_relevant,
+                "editorial_theme": selection.editorial_theme,
+                "themes": selection.themes,
+                "event_key": event_key,
+                "event_summary": event_summary,
                 "mentions": selection.mentions,
                 "google_matches": selection.google_matches,
                 "reason": selection.reason,

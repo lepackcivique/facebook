@@ -10,6 +10,21 @@ OUTLET_BRANDS = (
     "Le Monde",
     "L'Express",
     "La Dépêche",
+    "Jeune Afrique",
+    "Bladi.net",
+    "Yabiladi",
+    "Hespress FR",
+    "TelQuel",
+    "TSA Algérie",
+    "ObservAlgérie",
+    "Kapitalis",
+    "Webdo",
+    "La Cimade",
+    "GISTI",
+    "Vie-publique",
+    "Service-Public",
+    "SaphirNews",
+    "Oumma",
 )
 
 

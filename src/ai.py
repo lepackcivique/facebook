@@ -150,6 +150,43 @@ Contexte de l'article :
 Réponds STRICTEMENT en JSON :
 {"relevant": true/false, "score": 0-100, "subject": "ce que montre l'image en quelques mots", "reason": "raison courte en français"}"""
 
+EVENT_DUPLICATE_PROMPT = """Tu es le chef d'édition de « ghorbalife », page d'actualité arabophone pour la communauté maghrébine et musulmane vivant en France.
+Tu dois détecter si un article candidat répète un événement déjà publié récemment, même s'il vient d'un autre média ou est formulé différemment.
+
+Règles :
+- same_event = true si le candidat traite du MÊME ÉVÉNEMENT réel qu'un post publié récent, même avec un autre média, un autre angle ou une autre formulation (ex. « Fnac Darty visée par une cyberattaque » et « IKEA et Fnac-Darty victimes d'une cyberattaque » = même événement).
+- same_event = false si c'est seulement le même thème général (immigration, insécurité, présidentielle, Maghreb) mais un fait ou un événement distinct.
+- new_development = true UNIQUEMENT si le candidat apporte un développement nouveau, confirmé et distinct par rapport au post récent (nouvelle décision officielle, vote de loi, décision de justice, nouveau bilan officiel, nouvelle mesure…). Une simple reprise, reformulation, mise à jour mineure ou réaction d'un autre média ne suffit pas : new_development = false.
+- En cas de doute raisonnable sur same_event, compare le lieu, les entités et le fait principal : s'ils correspondent, considère que c'est le même événement.
+- Retourne aussi une signature d'événement courte et un résumé factuel neutre (sans sensationnalisme).
+
+Réponds STRICTEMENT en JSON :
+{"same_event": true/false, "matched_post_index": null, "matched_post_title": "", "new_development": false, "confidence": "high|medium|low", "event_key": "slug-court", "event_summary": "phrase factuelle de 160 caractères maximum", "reason": "raison courte en français"}"""
+
+PROOFREAD_SYSTEM = """Tu es correcteur-rédacteur professionnel en arabe standard moderne (فصحى) pour un média d'information.
+Tu reçois un article arabe (titre pour l'image, corps, hashtags) et son contexte factuel.
+
+Corrige UNIQUEMENT :
+- l'orthographe, la grammaire, les accords, les hamzas, la ta marbuta, le tanwin, les prépositions, la ponctuation et les espaces ;
+- les fautes de langue arabes évidentes dans chaque ligne du titre, le corps et les hashtags.
+
+INTERDIT :
+- changer un fait, un nom propre, un chiffre, une date, un lieu ou le sens ;
+- changer le style, le ton ou la structure des paragraphes ;
+- ajouter ou supprimer une information ;
+- ajouter des emojis, des liens ou des mentions de source.
+
+Contraintes à préserver strictement :
+- titre : 2 à 5 lignes, 46 caractères maximum par ligne, sans emoji, sans latin ;
+- corps : se termine par une question avec le point d'interrogation arabe « ؟ » ;
+- 0 à 4 emojis maximum dans le corps, aucun dans le titre ;
+- hashtags : 3 à 5 hashtags 100 % arabes, sans emoji.
+Ne reformule pas inutilement : si tout est correct, renvoie le texte identique.
+
+Réponds STRICTEMENT en JSON :
+{"title_lines": ["..."], "body": "...", "hashtags": ["#..."], "changes": [{"before": "...", "after": "...", "reason": "..."}], "remaining_errors": ["..."]}
+remaining_errors ne contient que les fautes encore présentes APRÈS ta correction ; renvoie [] si le texte corrigé est correct."""
+
 
 class AIError(RuntimeError):
     pass
@@ -386,10 +423,13 @@ class AIClient:
             api_key=api_key,
             http_options=types.HttpOptions(timeout=60_000),
         )
-        self.text_models = list(cfg.get("ai", {}).get("text_models") or ["gemini-3.5-flash"])
-        self.image_models = list(cfg.get("ai", {}).get("image_models") or [])
-        self.article_min_words = int(cfg.get("ai", {}).get("article_min_words", 150))
-        self.article_max_words = int(cfg.get("ai", {}).get("article_max_words", 250))
+        ai_cfg = cfg.get("ai", {}) or {}
+        self.text_models = list(ai_cfg.get("text_models") or ["gemini-3.5-flash"])
+        self.proofread_models = list(ai_cfg.get("proofread_models") or self.text_models)
+        self.proofread_passes = max(1, int(ai_cfg.get("proofread_passes", 2)))
+        self.image_models = list(ai_cfg.get("image_models") or [])
+        self.article_min_words = int(ai_cfg.get("article_min_words", 150))
+        self.article_max_words = int(ai_cfg.get("article_max_words", 250))
         title_cfg = cfg.get("title", {})
         self.title_min_lines = int(title_cfg.get("min_lines", 2))
         self.title_max_lines = int(title_cfg.get("max_lines", 5))
@@ -401,9 +441,17 @@ class AIClient:
             default_palette = sorted(self.palette_keys)[0]
         self.palette_default = default_palette
 
-    def _generate_text(self, system: str, prompt: str, json_mode: bool = True, temperature: float = 0.7) -> str:
+    def _generate_text(
+        self,
+        system: str,
+        prompt: str,
+        json_mode: bool = True,
+        temperature: float = 0.7,
+        models: list[str] | None = None,
+    ) -> str:
         errors: list[str] = []
-        for model in self.text_models:
+        selected_models = list(models or self.text_models)
+        for model in selected_models:
             for retry in range(3):
                 try:
                     kwargs: dict[str, Any] = {
@@ -598,6 +646,177 @@ class AIClient:
             "hashtags": _clean_hashtags(data.get("hashtags")),
         }
 
+    def judge_event_duplicate(self, candidate: dict, recent_posts: list[dict]) -> dict:
+        recent_payload = []
+        for index, post in enumerate((recent_posts or [])[:30], start=1):
+            entry = {"index": index}
+            for key in (
+                "published_at",
+                "title",
+                "source_title",
+                "source",
+                "category",
+                "event_key",
+                "event_summary",
+            ):
+                value = post.get(key)
+                if value:
+                    entry[key] = value
+            recent_payload.append(entry)
+        prompt = (
+            "ARTICLE CANDIDAT À PUBLIER :\n"
+            + json.dumps(candidate, ensure_ascii=False, indent=2)
+            + "\n\nPOSTS PUBLIÉS RÉCENTS (7 derniers jours) :\n"
+            + json.dumps(recent_payload, ensure_ascii=False, indent=2)
+            + "\n\nRéponds strictement au format JSON demandé."
+        )
+        raw = self._generate_text(EVENT_DUPLICATE_PROMPT, prompt, json_mode=True, temperature=0.0)
+        data = _parse_json(raw)
+        if not isinstance(data, dict):
+            raise AIError("Juge de doublon : réponse non exploitable")
+
+        def _flag(value: Any) -> bool:
+            if isinstance(value, bool):
+                return value
+            if isinstance(value, (int, float)):
+                return bool(value)
+            return str(value or "").strip().lower() in ("true", "vrai", "oui", "yes", "1")
+
+        matched_index = data.get("matched_post_index")
+        try:
+            matched_index = int(matched_index) if matched_index not in (None, "") else None
+        except (TypeError, ValueError):
+            matched_index = None
+        matched_title = " ".join(str(data.get("matched_post_title") or "").split())[:180]
+        if matched_index is not None and not matched_title and 1 <= matched_index <= len(recent_payload):
+            matched_title = str(recent_payload[matched_index - 1].get("title") or "")[:180]
+        confidence = str(data.get("confidence") or "medium").strip().lower()
+        if confidence not in ("high", "medium", "low"):
+            confidence = "medium"
+        event_key = re.sub(r"[^a-z0-9-]+", "-", str(data.get("event_key") or "").lower()).strip("-")[:80]
+        event_summary = " ".join(str(data.get("event_summary") or "").split())[:160]
+        return {
+            "same_event": _flag(data.get("same_event")),
+            "matched_post_index": matched_index,
+            "matched_post_title": matched_title,
+            "new_development": _flag(data.get("new_development")),
+            "confidence": confidence,
+            "event_key": event_key,
+            "event_summary": event_summary or " ".join(str(candidate.get("title") or "").split())[:160],
+            "reason": " ".join(str(data.get("reason") or "").split())[:240],
+        }
+
+    def proofread_arabic(
+        self,
+        article: dict,
+        facts: dict,
+        source_title: str = "",
+        pass_no: int = 1,
+        total_passes: int = 2,
+    ) -> dict:
+        facts_payload = {
+            key: facts.get(key)
+            for key in ("topic", "facts", "key_numbers", "context")
+        }
+        article_payload = {
+            "title_lines": article.get("title_lines", []),
+            "body": article.get("body", ""),
+            "hashtags": article.get("hashtags", []),
+        }
+        prompt = (
+            f"PASSE {pass_no}/{total_passes} — Relis et corrige cet article arabe.\n"
+            + "TITRE SOURCE officiel (français) :\n"
+            + str(source_title or "")
+            + "\n\nFiche factuelle (JSON) :\n"
+            + json.dumps(facts_payload, ensure_ascii=False, indent=2)
+            + "\n\nArticle arabe à relire (JSON) :\n"
+            + json.dumps(article_payload, ensure_ascii=False, indent=2)
+            + "\n\nRéponds strictement au format JSON demandé, sans changer les faits."
+        )
+        raw = self._generate_text(
+            PROOFREAD_SYSTEM,
+            prompt,
+            json_mode=True,
+            temperature=0.0,
+            models=self.proofread_models,
+        )
+        data = _parse_json(raw)
+        if not isinstance(data, dict):
+            raise AIError("Relecture arabe : réponse non exploitable")
+
+        def _strings(value: Any) -> list[str]:
+            items = value if isinstance(value, list) else ([value] if isinstance(value, str) else [])
+            result: list[str] = []
+            for item in items:
+                if isinstance(item, dict):
+                    text = item.get("error") or item.get("after") or item.get("text") or ""
+                else:
+                    text = str(item or "")
+                cleaned = " ".join(text.split())
+                if cleaned:
+                    result.append(cleaned[:300])
+            return result
+
+        raw_lines = data.get("title_lines")
+        if isinstance(raw_lines, str):
+            raw_lines = raw_lines.splitlines()
+        if isinstance(raw_lines, list):
+            lines = [" ".join(str(item).split()) for item in raw_lines if str(item).strip()]
+        else:
+            lines = list(article.get("title_lines") or [])
+        if not lines:
+            lines = list(article.get("title_lines") or [])
+        body = str(data.get("body") or article.get("body") or "").strip()
+        raw_tags = data.get("hashtags")
+        if isinstance(raw_tags, str):
+            raw_tags = [item for item in re.split(r"[\s,]+", raw_tags) if item]
+        if not isinstance(raw_tags, list) or not raw_tags:
+            raw_tags = list(article.get("hashtags") or [])
+        return {
+            "title_lines": lines,
+            "body": body,
+            "hashtags": [str(item).strip() for item in raw_tags if str(item).strip()],
+            "changes": _strings(data.get("changes")),
+            "remaining_errors": _strings(data.get("remaining_errors")),
+        }
+
+    def _proofread_and_validate(self, article: dict, facts: dict, source_title: str = "") -> tuple[dict, list[str]]:
+        valid_article = article
+        issues: list[str] = []
+        passes = max(1, int(getattr(self, "proofread_passes", 2)))
+        total_changes = 0
+        for pass_no in range(1, passes + 1):
+            try:
+                corrected = self.proofread_arabic(valid_article, facts, source_title, pass_no, passes)
+            except Exception as exc:  # noqa: BLE001 - une relecture indisponible ne bloque pas la publication
+                log.warning("Relecture arabe indisponible (passe %d/%d) : %s — texte courant conservé", pass_no, passes, exc)
+                break
+            remaining = corrected.get("remaining_errors") or []
+            candidate = {
+                "title_lines": corrected.get("title_lines"),
+                "body": corrected.get("body"),
+                "hashtags": corrected.get("hashtags"),
+            }
+            try:
+                validated = self._validate_article(candidate, facts, source_title)
+            except (AIError, ValueError) as exc:
+                log.warning("Relecture arabe passe %d/%d invalide (correction ignorée) : %s", pass_no, passes, exc)
+                continue
+            valid_article = validated
+            changes = corrected.get("changes") or []
+            total_changes += len(changes)
+            issues = [str(item) for item in remaining if str(item).strip()][:5]
+            log.info(
+                "Relecture arabe passe %d/%d : %d changement(s), %d erreur(s) restante(s)",
+                pass_no,
+                passes,
+                len(changes),
+                len(issues),
+            )
+        if total_changes:
+            log.info("Relecture arabe : %d correction(s) appliquée(s)", total_changes)
+        return valid_article, issues
+
     def back_translate_title(self, title_lines: list[str]) -> str:
         arabic = " ".join(str(line).strip() for line in title_lines if str(line).strip())
         raw = self._generate_text(TITLE_BACK_SYSTEM, arabic, json_mode=False, temperature=0.0)
@@ -682,6 +901,13 @@ class AIClient:
                 feedback = str(exc)
                 errors.append(feedback)
                 log.warning("Article arabe invalide (essai %d/5) : %s", attempt, exc)
+                continue
+
+            article, proof_issues = self._proofread_and_validate(article, facts, source_title)
+            if proof_issues:
+                feedback = "relecture arabe — erreurs restantes : " + " ; ".join(proof_issues)
+                errors.append(feedback)
+                log.warning("Relecture arabe non satisfaisante (essai %d/5) : %s", attempt, feedback)
                 continue
 
             try:

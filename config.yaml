@@ -1,22 +1,15 @@
 sources:
   fetch_timeout_seconds: 25
+  # Sources générales France conservées pour lois, politique et faits divers (filtrées par la ligne éditoriale).
   feeds:
     - name: "Franceinfo France"
       url: "https://www.franceinfo.fr/france.rss"
     - name: "Franceinfo Société"
       url: "https://www.franceinfo.fr/societe.rss"
-    - name: "Franceinfo Économie"
-      url: "https://www.franceinfo.fr/economie.rss"
     - name: "Franceinfo Politique"
       url: "https://www.franceinfo.fr/politique.rss"
     - name: "Franceinfo Faits divers"
       url: "https://www.franceinfo.fr/faits-divers.rss"
-    - name: "Franceinfo Monde"
-      url: "https://www.franceinfo.fr/monde.rss"
-    - name: "France 24"
-      url: "https://www.france24.com/fr/rss"
-    - name: "RFI"
-      url: "https://www.rfi.fr/fr/rss"
     - name: "20 Minutes"
       url: "https://www.20minutes.fr/feeds/rss-une.xml"
     - name: "BFMTV"
@@ -29,19 +22,91 @@ sources:
       url: "https://www.europe1.fr/rss.xml"
     - name: "L'Express"
       url: "https://www.lexpress.fr/rss/lexpress.xml"
-    - name: "La Dépêche"
-      url: "https://www.ladepeche.fr/rss.xml"
     - name: "Le Monde"
       url: "https://www.lemonde.fr/rss/une.xml"
+    - name: "La Dépêche"
+      url: "https://www.ladepeche.fr/rss.xml"
+    # Sources spécialisées : immigration, droits, lois, Maghreb, diaspora, communauté musulmane.
+    - name: "RFI Immigration"
+      url: "https://www.rfi.fr/fr/tag/immigration/rss"
+    - name: "RFI Maghreb"
+      url: "https://www.rfi.fr/fr/tag/maghreb/rss"
+    - name: "RFI Afrique"
+      url: "https://www.rfi.fr/fr/afrique/rss"
+    - name: "RFI Maroc"
+      url: "https://www.rfi.fr/fr/tag/maroc/rss"
+    - name: "RFI Tunisie"
+      url: "https://www.rfi.fr/fr/tag/tunisie/rss"
+    - name: "France 24 Immigration"
+      url: "https://www.france24.com/fr/tag/immigration/rss"
+    - name: "France 24 Maghreb"
+      url: "https://www.france24.com/fr/tag/maghreb/rss"
+    - name: "France 24 Algérie"
+      url: "https://www.france24.com/fr/tag/alg%C3%A9rie/rss"
+    - name: "France 24 Maroc"
+      url: "https://www.france24.com/fr/tag/maroc/rss"
+    - name: "France 24 Tunisie"
+      url: "https://www.france24.com/fr/tag/tunisie/rss"
+    - name: "France 24 Afrique"
+      url: "https://www.france24.com/fr/afrique/rss"
+    - name: "Le Monde Immigration"
+      url: "https://www.lemonde.fr/immigration-et-diversite/rss_full.xml"
+    - name: "Le Monde Afrique"
+      url: "https://www.lemonde.fr/afrique/rss_full.xml"
+    - name: "Jeune Afrique"
+      url: "https://www.jeuneafrique.com/feed/"
+    - name: "Bladi.net"
+      url: "https://www.bladi.net/spip.php?page=backend"
+    - name: "Yabiladi"
+      url: "https://www.yabiladi.com/rss/actualite.xml"
+    - name: "Hespress FR"
+      url: "https://fr.hespress.com/feed"
+    - name: "TelQuel"
+      url: "https://telquel.ma/feed"
+    - name: "TSA Algérie"
+      url: "https://www.tsa-algerie.com/feed/"
+    - name: "ObservAlgérie"
+      url: "https://www.observalgerie.com/feed/"
+    - name: "Kapitalis"
+      url: "https://kapitalis.com/tunisie/feed/"
+    - name: "Webdo"
+      url: "https://www.webdo.tn/fr/feed/"
+    - name: "La Cimade"
+      url: "https://www.lacimade.org/feed/"
+    - name: "GISTI"
+      url: "https://www.gisti.org/spip.php?page=backend"
+    - name: "Vie-publique Actualités"
+      url: "https://www.vie-publique.fr/actualites-feeds.xml"
+    - name: "Vie-publique Lois"
+      url: "https://www.vie-publique.fr/lois-feeds.xml"
+    - name: "Service-Public Particuliers"
+      url: "https://www.service-public.gouv.fr/abonnements/rss/actu-actualites-particuliers.rss"
+    - name: "SaphirNews"
+      url: "https://saphirnews.com/xml/syndication.rss"
+    - name: "Oumma"
+      url: "https://oumma.com/feed/"
+  # Requêtes Google News RSS ciblées (signal de chaleur + veille thématique).
   google_feeds:
-    - name: "Google News France"
-      url: "https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr"
-    - name: "Google News France (Nation)"
-      url: "https://news.google.com/rss/headlines/section/topic/NATION?hl=fr&gl=FR&ceid=FR:fr"
-    - name: "Google News Économie"
-      url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=fr&gl=FR&ceid=FR:fr"
-    - name: "Google News Monde"
-      url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Immigration"
+      url: "https://news.google.com/rss/search?q=immigration+France+when%3A2d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Visas Maghreb"
+      url: "https://news.google.com/rss/search?q=visa+%28Alg%C3%A9rie+OR+Maroc+OR+Tunisie%29+France+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Titres de séjour"
+      url: "https://news.google.com/rss/search?q=%28titre+de+s%C3%A9jour+OR+OQTF+OR+naturalisation+OR+asile%29+France+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Présidentielle"
+      url: "https://news.google.com/rss/search?q=%28M%C3%A9lenchon+OR+%22Marine+Le+Pen%22+OR+%22pr%C3%A9sidentielle+2027%22%29+when%3A2d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Loi immigration"
+      url: "https://news.google.com/rss/search?q=loi+immigration+France+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Musulmans France"
+      url: "https://news.google.com/rss/search?q=%28musulmans+OR+mosqu%C3%A9e+OR+la%C3%AFcit%C3%A9+OR+islam%29+France+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Communauté maghrébine"
+      url: "https://news.google.com/rss/search?q=%28%22communaut%C3%A9+maghr%C3%A9bine%22+OR+%22ressortissants+maghr%C3%A9bins%22+OR+%22diaspora+maghr%C3%A9bine%22%29+France+when%3A7d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Franco-Maghrébins"
+      url: "https://news.google.com/rss/search?q=%28%22franco-alg%C3%A9riens%22+OR+%22franco-marocains%22+OR+%22franco-tunisiens%22%29+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Faits divers communauté"
+      url: "https://news.google.com/rss/search?q=%28%22maghr%C3%A9bin%22+OR+%22alg%C3%A9rien%22+OR+%22marocain%22+OR+%22tunisien%22%29+%28agression+OR+meurtre+OR+proc%C3%A8s+OR+condamnation%29+France+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Consulats visas"
+      url: "https://news.google.com/rss/search?q=%28consulat+OR+visa+OR+rendez-vous%29+%28Alg%C3%A9rie+OR+Maroc+OR+Tunisie%29+France+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
 
 selection:
   fresh_hours: 8
@@ -60,6 +125,13 @@ selection:
   diversity_fresh_bonus: 8    # bonus si le média n'apparaît pas dans la fenêtre
   diversity_recent_bonus: 4   # bonus si le média apparaît une fois (hors dernier post)
 
+editorial:
+  strict_audience: true
+  thematic_pool_quota: 20     # places du pool IA réservées aux sujets Maghreb/immigration/visas/lois/communauté
+  min_thematic_candidates: 8  # en dessous, on complète avec des candidats à vérifier sémantiquement par l'IA
+  duplicate_event_window_hours: 168  # même événement bloqué 7 jours (sauf nouveau développement confirmé)
+  duplicate_event_history_limit: 30
+
 publish:
   min_gap_minutes: 36         # garde-fou anti-doublon (ticks Worker toutes les 5 min -> ~40 min)
   retry_after_failed_minutes: 10  # délai minimal avant de retenter après un run sans publication
@@ -74,6 +146,9 @@ ai:
   text_models:
     - "gemini-3.5-flash-lite"
     - "gemini-3.1-flash-lite"
+  proofread_models:
+    - "gemini-3.5-flash-lite"
+  proofread_passes: 2
   # Palier gratuit Gemini : aucun quota image. Les visuels passent par Cloudflare FLUX.
   image_models: []
   article_min_words: 125

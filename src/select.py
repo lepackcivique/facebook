@@ -4,9 +4,10 @@ import json
 import logging
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
+from . import editorial
 from .outlets import outlet_label
 from .sources import SourceItem
 from .state import recent_categories, recent_sources, recent_titles
@@ -27,38 +28,52 @@ STOPWORDS = {
     "quelles", "voici", "voila", "selon", "face", "tout", "rien",
 }
 
-SELECTION_SYSTEM = """Tu es rédacteur en chef de « ghorbalife », page Facebook d'information pour un public arabophone en France et en Europe.
+SELECTION_SYSTEM = """Tu es rédacteur en chef de « ghorbalife », page Facebook d'information pour la communauté maghrébine et musulmane arabophone vivant en France.
 Tu dois classer les sujets candidats pour choisir celui à publier maintenant, à partir des articles fournis.
 
-LIGNE ÉDITORIALE (à privilégier fortement) :
-immigration, aides sociales, démarches administratives, lois, gouvernement, faits divers marquants, sécurité/terrorisme en France, pouvoir d'achat, santé, logement, éducation, transport, énergie, emploi — tout sujet chaud qui touche la vie quotidienne en France.
-PRIORITÉ ABSOLUE : l'actualité intérieure française. Les sujets internationaux (diplomatie, déplacements de ministres à l'étranger, conflits étrangers) sont secondaires : ne les choisis que si aucun sujet intérieur fort n'est disponible dans la liste.
+PÉRIMÈTRE STRICT : Algérie, Maroc, Tunisie, diaspora maghrébine en France et communauté musulmane de France.
+- Ne retiens JAMAIS le Machrek, l'Irak ni une actualité étrangère sans lien direct avec la France ou le Maghreb.
+- Ne retiens pas la vie quotidienne française générale si elle ne touche pas directement cette communauté.
+
+THÈMES CŒUR (à privilégier fortement) :
+1. Immigration et droits : lois immigration, titres de séjour, cartes de résident, OQTF, naturalisation, asile, régularisation, sans-papiers, regroupement familial, ANEF, préfectures, expulsion, rétention.
+2. Visas et voyages France ↔ Algérie/Maroc/Tunisie : visas, rendez-vous consulaires, consulats, ambassades, passeports, frontières, liaisons aériennes, MRE, diaspora.
+3. Politique française : présidentielle 2027, Jean-Luc Mélenchon, Marine Le Pen, RN, LFI, gouvernement, Assemblée nationale, Sénat, Conseil constitutionnel.
+4. Lois et justice impactant directement les étrangers, immigrés, binationaux, Maghrébins ou musulmans de France.
+5. Faits divers, sécurité et justice concernant directement la communauté maghrébine, arabe ou musulmane en France.
+6. Communauté musulmane de France : mosquées, laïcité, islam de France, voile, halal, discriminations, islamophobie.
 
 GRILLE DE NOTATION /100 :
-- Utilité et impact concret sur la vie quotidienne en France : 30 points
-- Chaleur du sujet : fraîcheur, nombre de médias qui le couvrent (champ "mentions"), présence dans Google News : 20 points
-- Personnalité publique / enjeu national / institution : 20 points
-- Chiffres, dates, conséquences concrètes exploitables : 15 points
-- Originalité par rapport aux derniers posts et équilibre des rubriques : 15 points
+- Impact direct sur la communauté maghrébine/musulmane en France : 35 points
+- Chaleur du sujet : fraîcheur, nombre de médias qui le couvrent (champ "mentions"), présence Google News : 20 points
+- Enjeu politique, légal ou institutionnel pour la communauté : 20 points
+- Chiffres, dates, conséquences concrètes exploitables : 10 points
+- Originalité par rapport aux derniers posts et équilibre des thèmes : 15 points
 
 CALIBRAGE DU SCORE (important) :
-- 65 à 100 : sujet chaud majeur, priorité absolue.
-- 60 à 64 : sujet pertinent pour la ligne éditoriale (France / vie quotidienne) mais moins chaud.
-- 55 à 59 : sujet d'intérêt réel et vérifiable (fait précis, source sérieuse, enjeu concret).
+- 65 à 100 : sujet chaud majeur pour la communauté, priorité absolue.
+- 60 à 64 : sujet pertinent pour la ligne éditoriale (immigration, visas, lois, politique, communauté) mais moins chaud.
+- 55 à 59 : sujet d'intérêt réel et vérifiable touchant directement la communauté.
 - Moins de 55 : sujet à écarter.
 
-DEUX INDICATEURS À RETOURNER POUR CHAQUE SUJET :
-- relevant : true si le sujet appartient à la ligne éditoriale ci-dessus (France, vie quotidienne), sinon false.
-- real_interest : true si l'information présente un intérêt réel et vérifiable (enjeu concret, faits précis, source sérieuse) ; false pour rumeur, buzz, people, pub, contenu anodin.
+INDICATEURS OBLIGATOIRES À RETOURNER POUR CHAQUE SUJET :
+- audience_relevant : true seulement si le sujet intéresse directement la communauté maghrébine/musulmane arabophone vivant en France.
+- relevant : true seulement si le sujet appartient au périmètre strict et aux thèmes cœur ci-dessus ; sinon false.
+- real_interest : true si l'information présente un intérêt réel et vérifiable (fait précis, source sérieuse, enjeu concret) ; false pour rumeur, buzz, people, pub, contenu anodin.
+- editorial_theme : une valeur exacte parmi ["immigration", "visas_voyages", "maghreb", "politique", "lois_justice", "communaute_musulmane", "faits_divers_communaute", "autre"].
+IMPORTANT : si relevant=false OU audience_relevant=false, le sujet est REJETÉ quel que soit son score.
 
 À REFUSER OU NOTER TRÈS BAS :
-- rumeurs non confirmées, buzz sans enjeu, people, publicité, contenus anodins ;
-- faits divers glauques sans portée utile/générale ;
-- sujets déjà traités récemment (liste fournie, y compris le même événement reformulé) ;
-- sujets sportifs ordinaires, météo banale, horoscopes, résumés fourre-tout (« toute l'info en 2 minutes »).
+- toute actualité hors cible : soldes, commerce/consommation générale, BCE/économie générale, cyberattaque générique sans impact sur la communauté, people, sport, météo banale, insolite, horoscopes, publicité ;
+- actualités étrangères sans lien direct avec la France ou le Maghreb (Jordanie, Serbie, Islande, Machrek, Irak, etc.) ;
+- actualité française générale sans impact direct identifié sur les immigrés, binationaux, Maghrébins ou musulmans de France ;
+- rumeurs non confirmées, buzz sans enjeu, contenus anodins ;
+- faits divers glauques sans portée utile ou sans lien avec la communauté ;
+- sujets déjà traités récemment (liste fournie, y compris le même événement reformulé par un autre média) ;
+- résumés fourre-tout (« toute l'info en 2 minutes »).
 
 Réponds STRICTEMENT en JSON :
-{"top": [{"id": "c1", "score": 0, "category": "une catégorie courte en français", "relevant": true, "real_interest": true, "reason": "justification courte"}]}
+{"top": [{"id": "c1", "score": 0, "category": "une catégorie courte en français", "audience_relevant": true, "relevant": true, "real_interest": true, "editorial_theme": "immigration", "reason": "justification courte"}]}
 Classe uniquement les 6 meilleurs candidats, du meilleur au moins bon. N'invente aucun id."""
 
 
@@ -75,6 +90,9 @@ class Selection:
     band: str = "priorite"
     diversity_bonus: float = 0.0
     rank_score: float = 0.0
+    audience_relevant: bool = False
+    editorial_theme: str = ""
+    themes: list[str] = field(default_factory=list)
 
 
 def _strip_accents(text: str) -> str:
@@ -132,7 +150,15 @@ def _is_candidate(item: SourceItem, now: datetime, fresh_hours: int, posted: set
     return True
 
 
-def _eligible_band(score: float, relevant: bool, real_interest: bool, cfg: dict) -> str | None:
+def _eligible_band(
+    score: float,
+    relevant: bool,
+    real_interest: bool,
+    cfg: dict,
+    audience_relevant: bool = True,
+) -> str | None:
+    if not relevant or not audience_relevant:
+        return None
     high = float(cfg.get("score_high", 65))
     relevant_min = float(cfg.get("score_relevant_min", 60))
     real_min = float(cfg.get("score_real_interest_min", 55))
@@ -140,9 +166,9 @@ def _eligible_band(score: float, relevant: bool, real_interest: bool, cfg: dict)
     if score >= high:
         return "priorite"
     if score >= relevant_min:
-        return "pertinent" if relevant else None
-    if score >= real_min and score >= reject_below:
-        return "interet_reel" if real_interest else None
+        return "pertinent"
+    if score >= real_min and score >= reject_below and real_interest:
+        return "interet_reel"
     return None
 
 
@@ -167,6 +193,10 @@ def choose_topics(
     diversity_window = int(selection_cfg.get("diversity_window", 5))
     fresh_bonus = float(selection_cfg.get("diversity_fresh_bonus", 8))
     recent_bonus = float(selection_cfg.get("diversity_recent_bonus", 4))
+    editorial_cfg = cfg.get("editorial") or {}
+    strict_audience = bool(editorial_cfg.get("strict_audience", True))
+    thematic_quota = max(1, int(editorial_cfg.get("thematic_pool_quota", 20)))
+    min_thematic = max(1, int(editorial_cfg.get("min_thematic_candidates", 8)))
 
     posted = {str(entry.get("article_url")) for entry in entries if entry.get("article_url")}
     candidates = [item for item in items if _is_candidate(item, now, fresh_hours, posted)]
@@ -191,14 +221,40 @@ def choose_topics(
         item._mentions = float(round(1 + (direct_mentions - 1) + google_matches * 0.6, 1))  # type: ignore[attr-defined]
         item._google = int(google_matches)  # type: ignore[attr-defined]
 
+    for item in candidates:
+        item._themes = editorial.match_themes(item.title, item.summary)  # type: ignore[attr-defined]
+
     candidates.sort(
         key=lambda item: (getattr(item, "_mentions", 1.0), item.published_at or datetime.min.replace(tzinfo=timezone.utc)),
         reverse=True,
     )
+    thematic = [item for item in candidates if editorial.is_core_themes(getattr(item, "_themes", []))]
+    non_thematic = [item for item in candidates if not editorial.is_core_themes(getattr(item, "_themes", []))]
+    thematic_sorted = sorted(
+        thematic,
+        key=lambda item: (
+            editorial.theme_priority(getattr(item, "_themes", [])),
+            getattr(item, "_mentions", 1.0),
+            item.published_at or datetime.min.replace(tzinfo=timezone.utc),
+        ),
+        reverse=True,
+    )
+    log.info(
+        "Sélection : %d candidat(s) cœur de cible Maghreb/immigration/visas/communauté sur %d dans la fenêtre",
+        len(thematic),
+        len(candidates),
+    )
+    if strict_audience and len(thematic) >= min_thematic:
+        ordered_source = thematic_sorted
+    elif strict_audience:
+        ordered_source = thematic_sorted + non_thematic
+    else:
+        ordered_source = thematic_sorted[:thematic_quota] + non_thematic + thematic_sorted[thematic_quota:]
+
     if max_per_source > 0:
         capped: list[SourceItem] = []
         per_source: dict[str, int] = {}
-        for item in candidates:
+        for item in ordered_source:
             label = outlet_label(item.source)
             if per_source.get(label, 0) >= max_per_source:
                 continue
@@ -208,11 +264,12 @@ def choose_topics(
                 break
         candidates = capped
     else:
-        candidates = candidates[:limit]
+        candidates = ordered_source[:limit]
     log.info(
-        "Sélection : %d candidat(s) retenus pour l'IA (max %d par média)",
+        "Sélection : %d candidat(s) retenus pour l'IA (max %d par média, %d cœur de cible)",
         len(candidates),
         max_per_source,
+        sum(1 for item in candidates if editorial.is_core_themes(getattr(item, "_themes", []))),
     )
 
     payload = []
@@ -227,6 +284,7 @@ def choose_topics(
                 "google": getattr(item, "_google", 0),
                 "titre": item.title,
                 "extrait": item.summary[:260],
+                "themes": sorted(getattr(item, "_themes", [])),
             }
         )
 
@@ -252,8 +310,9 @@ def choose_topics(
         + "\n".join(f"- {title}" for title in unique_google)
         + "\n\nArticles candidats :\n"
         + json.dumps(payload, ensure_ascii=False, indent=1)
-        + "\n\nClasse les candidats selon la grille et le calibrage, avec relevant et real_interest. "
-        "Rappel : impact France/vie quotidienne d'abord, pas de répétition des derniers sujets."
+        + "\n\nClasse les candidats selon la grille et le calibrage, avec audience_relevant, relevant, real_interest et editorial_theme. "
+        "Rappel : cible stricte Maghreb/immigration/visas/lois/politique ciblée/communauté maghrébine et musulmane en France ; "
+        "tout sujet hors cible doit avoir relevant=false et audience_relevant=false ; pas de répétition des derniers sujets."
     )
 
     data = ai_client.complete_json(SELECTION_SYSTEM, prompt, temperature=0.2)
@@ -279,16 +338,19 @@ def choose_topics(
     # Filtre : éligibilité hybride + doublon déterministe + doublon sémantique signalé par l'IA
     eligible_entries: list[tuple[float, SourceItem, dict]] = []
     for score, candidate, entry in scored:
+        audience_relevant = _as_bool(entry.get("audience_relevant"))
         relevant = _as_bool(entry.get("relevant"))
         real_interest = _as_bool(entry.get("real_interest"))
-        band = _eligible_band(score, relevant, real_interest, selection_cfg)
+        band = _eligible_band(score, relevant, real_interest, selection_cfg, audience_relevant)
         if band is None:
             log.info(
-                "Sélection : [%.0f/100] écarté (seuil hybride) — %s | relevant=%s real_interest=%s",
+                "Sélection : [%.0f/100] écarté (seuil hybride/audience) — %s | relevant=%s audience=%s real_interest=%s themes=%s",
                 score,
                 candidate.title[:80],
                 relevant,
+                audience_relevant,
                 real_interest,
+                ",".join(getattr(candidate, "_themes", [])),
             )
             continue
         duplicate = False
@@ -342,12 +404,37 @@ def choose_topics(
     )
     ordered = ranked[:max_eligible]
 
+    allowed_themes = {
+        "immigration",
+        "visas_voyages",
+        "maghreb",
+        "politique",
+        "lois_justice",
+        "communaute_musulmane",
+        "faits_divers_communaute",
+        "autre",
+    }
+
+    def _normalize_theme(raw_theme: object, local_themes: list[str]) -> str:
+        raw = str(raw_theme or "").strip().lower()
+        if raw in allowed_themes:
+            return raw
+        for item in local_themes:
+            if item in allowed_themes:
+                return item
+            if item == "faits_divers":
+                return "faits_divers_communaute"
+        return "autre"
+
     results: list[Selection] = []
     for rank_score, bonus, score, candidate, entry in ordered:
+        audience_relevant = _as_bool(entry.get("audience_relevant"))
         relevant = _as_bool(entry.get("relevant"))
         real_interest = _as_bool(entry.get("real_interest"))
-        band = _eligible_band(score, relevant, real_interest, selection_cfg) or "priorite"
+        band = _eligible_band(score, relevant, real_interest, selection_cfg, audience_relevant) or "priorite"
         category = str(entry.get("category") or "autre").strip().lower()[:40] or "autre"
+        local_themes = list(getattr(candidate, "_themes", []))
+        theme = _normalize_theme(entry.get("editorial_theme"), local_themes)
         reason = " ".join(str(entry.get("reason") or "").split())[:240]
         selection = Selection(
             item=candidate,
@@ -361,12 +448,16 @@ def choose_topics(
             band=band,
             diversity_bonus=bonus,
             rank_score=rank_score,
+            audience_relevant=audience_relevant,
+            editorial_theme=theme,
+            themes=local_themes,
         )
         results.append(selection)
         log.info(
-            "Sélection : candidat éligible [%.0f/100 · %s] %s — %s (%s, rang=%.1f, bonus=+%.0f, mentions=%.1f, Google=%d)",
+            "Sélection : candidat éligible [%.0f/100 · %s · %s] %s — %s (%s, rang=%.1f, bonus=+%.0f, mentions=%.1f, Google=%d, thèmes=%s)",
             score,
             band,
+            theme,
             candidate.title[:90],
             outlet_label(candidate.source),
             candidate.url,
@@ -374,5 +465,6 @@ def choose_topics(
             bonus,
             selection.mentions,
             selection.google_matches,
+            ",".join(local_themes),
         )
     return results
