@@ -788,5 +788,49 @@
     "photo_bottom": "outputs/webphoto_20261222_074715_4_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_074715.png"
+  },
+  {
+    "id": "https://www.bfmtv.com/economie/video-nous-avons-porte-plainte-assure-michel-edouard-leclerc-apres-la-cyberattaque-contre-leclerc_VN-202612220171.html",
+    "article_url": "https://www.bfmtv.com/economie/video-nous-avons-porte-plainte-assure-michel-edouard-leclerc-apres-la-cyberattaque-contre-leclerc_VN-202612220171.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-22T08:26:42+00:00",
+    "title": "\"Nous avons porté plainte\", assure Michel-Édouard Leclerc après la cyberattaque contre Leclerc",
+    "source_title": "\"Nous avons porté plainte\", assure Michel-Édouard Leclerc après la cyberattaque contre Leclerc",
+    "category": "consommation / sécurité",
+    "score": 78.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.franceinfo.fr/replay-radio/le-brief-eco/automobile-les-pays-de-l-ue-echouent-a-se-mettre-d-accord-sur-une-definition-du-made-in-europe_8314554.html#xtor=RSS-3-%5Beconomie%5D",
+    "article_url": "https://www.franceinfo.fr/replay-radio/le-brief-eco/automobile-les-pays-de-l-ue-echouent-a-se-mettre-d-accord-sur-une-definition-du-made-in-europe_8314554.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Économie",
+    "status": "published",
+    "published_at": "2026-12-22T08:27:14+00:00",
+    "fb_post_id": "111342185251791_1144687038594270",
+    "title": "فشل دول الاتحاد الأوروبي في الاتفاق على تعريف ملصق صنع في أوروبا وسط ضغوط المنافسة الصينية",
+    "title_lines": [
+      "فشل دول الاتحاد الأوروبي في الاتفاق",
+      "على تعريف ملصق صنع في أوروبا",
+      "وسط ضغوط المنافسة الصينية"
+    ],
+    "source_title": "Automobile : les pays de l’UE échouent à se mettre d’accord sur une définition du \"made in Europe",
+    "category": "automobile / économie",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 2.6,
+    "google_matches": 1,
+    "reason": "Échec des négociations européennes sur le 'made in Europe' pour l'automobile, impact sur l'industrie et l'emploi en France face à la concurrence.",
+    "photo_top": "outputs/webphoto_20261222_082654_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_082654_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_082654.png"
   }
 ]
