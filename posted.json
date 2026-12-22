@@ -1248,5 +1248,40 @@
     "photo_bottom": "outputs/webphoto_20261222_161408_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_161408.png"
+  },
+  {
+    "id": "1262810 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/politique/presidentielle-2027-amine-kessaci-quitte-les-ecologistes-et-annonce-son-soutien-a-raphael-glucksmann-1262810",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-22T16:53:13+00:00",
+    "fb_post_id": "111342185251791_1145113758551598",
+    "title": "أمين كيساسي يغادر حزب البيئيين ويعلن دعمه لرفائيل غلوكسمان في الانتخابات الرئاسية لعام 2027",
+    "title_lines": [
+      "أمين كيساسي يغادر حزب البيئيين",
+      "ويعلن دعمه لرفائيل غلوكسمان",
+      "في الانتخابات الرئاسية لعام 2027"
+    ],
+    "source_title": "Présidentielle 2027 : Amine Kessaci quitte Les Écologistes et annonce son soutien à Raphaël Glucksmann",
+    "category": "politique",
+    "score": 85.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "politique",
+    "themes": [
+      "politique"
+    ],
+    "event_key": "amine-kessaci-quitte-les-ecologistes-glucksmann",
+    "event_summary": "Amine Kessaci quitte Les Écologistes pour désaccord sur l'alliance avec LFI et annonce son soutien à Raphaël Glucksmann pour 2027.",
+    "mentions": 23.6,
+    "google_matches": 26,
+    "reason": "Amine Kessaci est une figure médiatique importante pour la jeunesse des quartiers populaires et la communauté maghrébine ; son départ des Écologistes et son soutien à Glucksmann est un sujet politique majeur.",
+    "photo_top": "outputs/webphoto_20261222_165252_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_165252_3_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_165252.png"
   }
 ]
