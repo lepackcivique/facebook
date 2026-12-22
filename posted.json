@@ -1210,5 +1210,43 @@
     "photo_bottom": "outputs/webphoto_20261222_153121_1_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_153121.png"
+  },
+  {
+    "id": "f8447e800382eb6a",
+    "article_url": "https://www.yabiladi.com/articles/details/211293/ceuta-marocain-expulse-pour-cinq.html",
+    "source": "Yabiladi",
+    "source_feed": "Yabiladi",
+    "status": "published",
+    "published_at": "2026-12-22T16:14:38+00:00",
+    "fb_post_id": "111342185251791_1145078991888408",
+    "title": "طرد مغربي من سبتة لخمس سنوات إثر إدانته باعتداء جنسي خطير أمام طفل صغير في السادس عشر من أكتوبر",
+    "title_lines": [
+      "طرد مغربي من سبتة لخمس سنوات",
+      "إثر إدانته باعتداء جنسي خطير",
+      "أمام طفل صغير في السادس عشر من أكتوبر"
+    ],
+    "source_title": "Ceuta : un Marocain expulsé pour cinq ans après une agression sexuelle devant un enfant",
+    "category": "faits divers & immigration",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "faits_divers_communaute",
+    "themes": [
+      "faits_divers",
+      "immigration",
+      "lois_justice",
+      "maghreb"
+    ],
+    "event_key": "expulsion-marocain-ceuta-agression",
+    "event_summary": "Expulsion pour cinq ans d'un Marocain condamné pour agression sexuelle à Ceuta.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Expulsion d'un ressortissant marocain après une condamnation en Espagne, en lien avec les thématiques d'actualité migratoire et judiciaire.",
+    "photo_top": "outputs/webphoto_20261222_161408_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_161408_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_161408.png"
   }
 ]
