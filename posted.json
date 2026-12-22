@@ -1658,5 +1658,42 @@
     "photo_bottom": null,
     "ai_visual": false,
     "image": "outputs/post_20261222_231221.png"
+  },
+  {
+    "id": "https://www.tsa-algerie.com/?p=308230",
+    "article_url": "https://www.tsa-algerie.com/air-algerie-92-millions-de-passagers-et-une-flotte-de-83-avions-en-2026/",
+    "source": "TSA Algérie",
+    "source_feed": "TSA Algérie",
+    "status": "published",
+    "published_at": "2026-12-22T23:52:53+00:00",
+    "fb_post_id": "111342185251791_1145408988522075",
+    "title": "طيران الجزائر يستهدف نقل 9,2 ملايين مسافر مع أسطول يضم 83 طائرة وتوسيع شبكة الخطوط نحو إفريقيا وأوروبا وآسيا بحلول عام 2026",
+    "title_lines": [
+      "طيران الجزائر يستهدف نقل 9,2 ملايين مسافر",
+      "مع أسطول يضم 83 طائرة وتوسيع شبكة الخطوط",
+      "نحو إفريقيا وأوروبا وآسيا بحلول عام 2026"
+    ],
+    "source_title": "Air Algérie : 9,2 millions de passagers et une flotte de 83 avions en 2026",
+    "category": "visas & voyages",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "faits_divers",
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "air-algerie-previsions-2026-passagers",
+    "event_summary": "Air Algérie prévoit de transporter 9,2 millions de passagers en 2026 et d'atteindre une flotte de 83 appareils.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Bilan chiffré d'Air Algérie (9,2 millions de passagers et flotte de 83 avions en 2026), sujet d'un intérêt direct et concret pour la diaspora maghrébine voyageant entre la France et l'Algérie.",
+    "photo_top": "outputs/webphoto_20261222_235237_1_article.jpg",
+    "photo_bottom": null,
+    "ai_visual": false,
+    "image": "outputs/post_20261222_235237.png"
   }
 ]
