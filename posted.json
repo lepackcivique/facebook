@@ -1553,5 +1553,73 @@
     "photo_bottom": "outputs/webphoto_20261222_215314_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_215314.png"
+  },
+  {
+    "id": "1977258 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/france/2026-12-22/limoges-un-jeune-homme-de-19-ans-meurt-apres-une-chute-de-dix-etages-lors-dune",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : Un jeune Algérien chute mortellement dans une cage d'escalier lors d'une d'interpellation à Limoges)",
+    "processed_at": "2026-12-22T22:32:12+00:00",
+    "title": "Limoges : un jeune homme de 19 ans meurt après une chute de dix étages lors d'une interpellation",
+    "source_title": "Limoges : un jeune homme de 19 ans meurt après une chute de dix étages lors d'une interpellation",
+    "category": "faits divers & diaspora",
+    "score": 92.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/22/faits-divers/france-un-jeune-algerien-de-22-ans-meurt-lors-d-une-interpellation-policiere-a-limoges-67/",
+    "article_url": "https://observalgerie.com/2026/12/22/faits-divers/france-un-jeune-algerien-de-22-ans-meurt-lors-d-une-interpellation-policiere-a-limoges-67/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : وفاة شاب جزائري يبلغ من العمر تسعة عشر عاماً إثر سقوطه من ارتفاع عشرة طوابق خلال عملية توقيف أمنية ف)",
+    "processed_at": "2026-12-22T22:32:13+00:00",
+    "title": "France : Un jeune Algérien de 22 ans meurt lors d'une interpellation policière à Limoges",
+    "source_title": "France : Un jeune Algérien de 22 ans meurt lors d'une interpellation policière à Limoges",
+    "category": "faits divers & diaspora",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.20minutes.fr/politique/4271754-20261222-presidentielle-2027-melenchon-declare-guerre-medias-selon-directeur-rsf?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/politique/4271754-20261222-presidentielle-2027-melenchon-declare-guerre-medias-selon-directeur-rsf",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-22T22:33:13+00:00",
+    "fb_post_id": "111342185251791_1145365251859782",
+    "title": "جان لوك ميلينشون أعلن الحرب على الصحافة وفق تقرير لمنظمة مراسلون بلا حدود يرصد أربعين رسالة هجومية خلال شهرين",
+    "title_lines": [
+      "جان لوك ميلينشون أعلن الحرب على الصحافة",
+      "وفق تقرير لمنظمة مراسلون بلا حدود",
+      "يرصد أربعين رسالة هجومية خلال شهرين"
+    ],
+    "source_title": "Mélenchon a « déclaré la guerre aux médias », selon le patron de RSF",
+    "category": "politique française",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "politique",
+    "themes": [
+      "politique",
+      "visas_voyages"
+    ],
+    "event_key": "melenchon-attaque-medias-rsf",
+    "event_summary": "Le directeur de RSF estime que Jean-Luc Mélenchon a déclaré la guerre aux médias après une série de critiques.",
+    "mentions": 5.0,
+    "google_matches": 5,
+    "reason": "Tensions politiques autour de Jean-Luc Mélenchon et les médias, sujet suivi par la communauté.",
+    "photo_top": "outputs/webphoto_20261222_223250_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_223250_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_223250.png"
   }
 ]
