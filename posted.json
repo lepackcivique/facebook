@@ -633,5 +633,33 @@
     "photo_bottom": "outputs/webphoto_20261222_035654_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_035654.png"
+  },
+  {
+    "id": "f8f90d4a-fdb5-11f1-885d-2f24b0bad46d",
+    "article_url": "https://www.france24.com/fr/moyen-orient/20261222-en-direct-moyen-orient-liban-emmanuel-macron-beyrouth-joseph-aoun-israel-eisenkot-trump",
+    "source": "France 24",
+    "source_feed": "France 24",
+    "status": "published",
+    "published_at": "2026-12-22T05:07:10+00:00",
+    "fb_post_id": "111342185251791_1144559188607055",
+    "title": "إيمانويل ماكرون في زيارة مرتقبة إلى بيروت لدعم الرئيس اللبناني جوزيف عون والتحضير لمرحلة ما بعد القوة المؤقتة للامم المتحدة",
+    "title_lines": [
+      "إيمانويل ماكرون في زيارة مرتقبة إلى بيروت",
+      "لدعم الرئيس اللبناني جوزيف عون والتحضير",
+      "لمرحلة ما بعد القوة المؤقتة للامم المتحدة"
+    ],
+    "source_title": "En direct : Emmanuel Macron attendu à Beyrouth pour soutenir le président libanais",
+    "category": "international / politique",
+    "score": 58.0,
+    "band": "interet_reel",
+    "relevant": false,
+    "real_interest": true,
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Déplacement d'Emmanuel Macron au Liban, sujet principalement diplomatique et international, secondaire par rapport à l'actualité intérieure.",
+    "photo_top": "outputs/webphoto_20261222_050654_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_050654_2_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_050654.png"
   }
 ]
