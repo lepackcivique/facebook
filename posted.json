@@ -716,5 +716,49 @@
     "photo_bottom": "outputs/webphoto_20261222_062721_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_062721.png"
+  },
+  {
+    "id": "https://www.lemonde.fr/international/article/2026/12/22/le-cheque-education-vante-par-david-lisnard-en-partie-responsable-de-la-segregation-scolaire-en-suede_6824239_3210.html",
+    "article_url": "https://www.lemonde.fr/international/article/2026/12/22/le-cheque-education-vante-par-david-lisnard-en-partie-responsable-de-la-segregation-scolaire-en-suede_6824239_3210.html",
+    "source": "Le Monde",
+    "source_feed": "Le Monde",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-22T07:06:56+00:00",
+    "title": "Le « chèque éducation », vanté par David Lisnard, en partie responsable de la ségrégation scolaire en Suède",
+    "source_title": "Le « chèque éducation », vanté par David Lisnard, en partie responsable de la ségrégation scolaire en Suède",
+    "category": "éducation",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/je-mettrai-de-l-argent-sous-le-matelas-avec-la-multiplication-des-cyberattaques-dans-les-banques-faut-il-stocker-de-l-argent-liquide_8339036.html#xtor=RSS-3-%5Beconomie%5D",
+    "article_url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/je-mettrai-de-l-argent-sous-le-matelas-avec-la-multiplication-des-cyberattaques-dans-les-banques-faut-il-stocker-de-l-argent-liquide_8339036.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Économie",
+    "status": "published",
+    "published_at": "2026-12-22T07:07:47+00:00",
+    "fb_post_id": "111342185251791_1144635921932715",
+    "title": "هل يجب تخزين الأموال النقدية في المنازل وسط تصاعد الهجمات السيبرانية على البنوك وتوجيهات رسمية جديدة للاحتياط بمبلغ كاش",
+    "title_lines": [
+      "هل يجب تخزين الأموال النقدية في المنازل",
+      "وسط تصاعد الهجمات السيبرانية على البنوك",
+      "وتوجيهات رسمية جديدة للاحتياط بمبلغ كاش"
+    ],
+    "source_title": "Je mettrai de l'argent sous le matelas\" : avec la multiplication des cyberattaques dans les banques, faut-il stocker de l'argent liquide ?",
+    "category": "consommation / banques",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Conseil de la BCE sur le stockage d'argent liquide face aux cyberattaques bancaires, impact direct sur le quotidien des Français.",
+    "photo_top": "outputs/webphoto_20261222_070734_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_070734_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_070734.png"
   }
 ]
