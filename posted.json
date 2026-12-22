@@ -1517,5 +1517,41 @@
     "photo_bottom": "outputs/ai_20261222_211240.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261222_211240.png"
+  },
+  {
+    "id": "https://www.bfmtv.com/politique/video-parrainages-du-rn-david-lisnard-charles-alloncle-porte-parole-de-la-campagne-du-rn-s-exprime_VN-202612220654.html",
+    "article_url": "https://www.bfmtv.com/politique/video-parrainages-du-rn-david-lisnard-charles-alloncle-porte-parole-de-la-campagne-du-rn-s-exprime_VN-202612220654.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "published",
+    "published_at": "2026-12-22T21:53:29+00:00",
+    "fb_post_id": "111342185251791_1145342551862052",
+    "title": "تصريحات هامة للمتحدث باسم حملة التجمع الوطني شارل ألونكل يناقش تحديات انتخابات 2027 وملف التهديدات الإرهابية عبر وسائل الإعلام",
+    "title_lines": [
+      "تصريحات هامة للمتحدث باسم حملة التجمع الوطني",
+      "شارل ألونكل يناقش تحديات انتخابات 2027",
+      "وملف التهديدات الإرهابية عبر وسائل الإعلام"
+    ],
+    "source_title": "Parrainages du RN, David Lisnard...Charles Alloncle, porte-parole de la campagne du RN, s'exprime",
+    "category": "politique france",
+    "score": 57.0,
+    "band": "interet_reel",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "politique",
+    "themes": [
+      "faits_divers",
+      "politique"
+    ],
+    "event_key": "charles-alloncle-bfmtv-decembre-2026",
+    "event_summary": "Intervention de Charles Alloncle, porte-parole de la campagne du RN, sur BFMTV concernant la présidentielle et l'actualité politique.",
+    "mentions": 4.2,
+    "google_matches": 2,
+    "reason": "Actualité de la campagne présidentielle 2027 avec les prises de position du Rassembleur national, impactant le débat sur l'immigration et la sécurité.",
+    "photo_top": "outputs/webphoto_20261222_215314_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_215314_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_215314.png"
   }
 ]
