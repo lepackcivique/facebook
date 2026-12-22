@@ -1016,5 +1016,40 @@
     "photo_bottom": "outputs/webphoto_20261222_122707_3_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_122707.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/22/voyage/passeport-algerien-expire-les-algeriens-de-l-etranger-pourront-voyager-jusqu-a-fin-2027-59/",
+    "article_url": "https://observalgerie.com/2026/12/22/voyage/passeport-algerien-expire-les-algeriens-de-l-etranger-pourront-voyager-jusqu-a-fin-2027-59/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-22T13:14:16+00:00",
+    "fb_post_id": "111342185251791_1144914398571534",
+    "title": "تمديد صلاحية جواز السفر الجزائري المنتهي حتى 2027",
+    "title_lines": [
+      "تمديد صلاحية جواز السفر",
+      "الجزائري المنتهي حتى 2027"
+    ],
+    "source_title": "Passeport algÃ©rien expirÃ© : les AlgÃ©riens de l'Ã©tranger pourront voyager jusqu'Ã fin 2027",
+    "category": "voyages / diaspora",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "prolongation-passeport-algerien-2027",
+    "event_summary": "Prolongation jusqu'au 31 décembre 2027 de la mesure permettant aux Algériens de l'étranger de voyager avec des documents expirés.",
+    "mentions": 6.4,
+    "google_matches": 9,
+    "reason": "Concerne directement la diaspora algérienne en France avec la prolongation de la mesure permettant de voyager avec un passeport ou une carte d'identité expirés jusqu'en 2027.",
+    "photo_top": "outputs/webphoto_20261222_131347_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_131347_3_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_131347.png"
   }
 ]
