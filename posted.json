@@ -875,5 +875,34 @@
     "photo_bottom": "outputs/webphoto_20261222_090707_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_090707.png"
+  },
+  {
+    "id": "https://www.bfmtv.com/politique/elections/presidentielle/video-amine-kessaci-annonce-quitter-les-ecologistes-apres-l-accord-avec-la-france-insoumise_VN-202612220264.html",
+    "article_url": "https://www.bfmtv.com/politique/elections/presidentielle/video-amine-kessaci-annonce-quitter-les-ecologistes-apres-l-accord-avec-la-france-insoumise_VN-202612220264.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "published",
+    "published_at": "2026-12-22T09:47:32+00:00",
+    "fb_post_id": "111342185251791_1144753861920921",
+    "title": "أمين كساسي يعلن رسميا مغادرة حزب البيئة بعد التحالف مع فرنسا الأبيّة الناطق باسم حزب الخضر يتخذ خطوة حاسمة عبر شاشة قناة بي إف إم تي في",
+    "title_lines": [
+      "أمين كساسي يعلن رسميا مغادرة حزب",
+      "البيئة بعد التحالف مع فرنسا الأبيّة",
+      "الناطق باسم حزب الخضر يتخذ خطوة",
+      "حاسمة عبر شاشة قناة بي إف إم تي في"
+    ],
+    "source_title": "Amine Kessaci annonce \"quitter les Écologistes\" après l'accord avec La France insoumise",
+    "category": "politique française",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 6.6,
+    "google_matches": 1,
+    "reason": "Amine Kessaci quitte Les Écologistes suite à l'alliance avec LFI : sujet politique intérieur très chaud avec une forte couverture médiatique.",
+    "photo_top": "outputs/webphoto_20261222_094711_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_094711_3_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_094711.png"
   }
 ]
