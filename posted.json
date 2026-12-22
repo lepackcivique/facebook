@@ -577,5 +577,33 @@
     "photo_bottom": "outputs/webphoto_20261222_022216_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_022216.png"
+  },
+  {
+    "id": "1976725 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/france/2026-12-21/budget-2027-la-gauche-et-la-droite-saisissent-le-conseil-constitutionnel-et",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "published",
+    "published_at": "2026-12-22T03:17:32+00:00",
+    "fb_post_id": "111342185251791_1144488921947415",
+    "title": "ميزانية 2027: اليسار واليمين يطعنان رسمياً أمام المجلس الدستوري ضد إجراءات ضريبية واجتماعية مثيرة للجدل بعد اعتمادها النهائي",
+    "title_lines": [
+      "ميزانية 2027: اليسار واليمين يطعنان رسمياً",
+      "أمام المجلس الدستوري ضد إجراءات ضريبية",
+      "واجتماعية مثيرة للجدل بعد اعتمادها النهائي"
+    ],
+    "source_title": "Budget 2027 : la gauche et la droite saisissent le Conseil constitutionnel et s’opposent à plusieurs mesures clés",
+    "category": "économie / politique",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet politique et budgétaire national majeur en France touchant les institutions et le pouvoir d'achat, impact direct et concret.",
+    "photo_top": "outputs/webphoto_20261222_031712_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261222_031712.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261222_031712.png"
   }
 ]
