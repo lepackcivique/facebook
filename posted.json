@@ -661,5 +661,32 @@
     "photo_bottom": "outputs/webphoto_20261222_050654_2_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_050654.png"
+  },
+  {
+    "id": "1262534 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/police-justice/nihilisme-violent-cette-mouvance-qui-inquiete-les-services-de-renseignement-francais-1262534",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-22T05:47:51+00:00",
+    "fb_post_id": "111342185251791_1144584285271212",
+    "title": "النيلزم العنيف يثير قلق المخابرات إحباط هجوم ضد سياسيين واعتقال شابين",
+    "title_lines": [
+      "النيلزم العنيف يثير قلق المخابرات",
+      "إحباط هجوم ضد سياسيين واعتقال شابين"
+    ],
+    "source_title": "«Nihilisme violent» : cette mouvance qui inquiète les services de renseignement français",
+    "category": "sécurité / faits divers",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet fort sur la menace du 'nihilisme violent' et les services de renseignement en France, en lien direct avec l'actualité sécuritaire intérieure.",
+    "photo_top": "outputs/webphoto_20261222_054702_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_054702_4_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_054702.png"
   }
 ]
