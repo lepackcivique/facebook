@@ -932,5 +932,33 @@
     "photo_bottom": "outputs/webphoto_20261222_102647_3_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_102647.png"
+  },
+  {
+    "id": "https://www.lefigaro.fr/international/la-crise-reflete-l-epoque-dans-laquelle-nous-vivons-le-conseil-de-securite-de-l-onu-se-divise-sur-la-succession-d-antonio-guterres-20261221",
+    "article_url": "https://www.lefigaro.fr/international/la-crise-reflete-l-epoque-dans-laquelle-nous-vivons-le-conseil-de-securite-de-l-onu-se-divise-sur-la-succession-d-antonio-guterres-20261221",
+    "source": "Le Figaro",
+    "source_feed": "Le Figaro",
+    "status": "published",
+    "published_at": "2026-12-22T11:07:18+00:00",
+    "fb_post_id": "111342185251791_1144811645248476",
+    "title": "مجلس الأمن يوصي بتعيين كاثرين بولارد أمينة عامة للأمم المتحدة بالوكالة لمدة شهرين خلفا لأنطونيو غوتيريش في الأول من يناير المقبل",
+    "title_lines": [
+      "مجلس الأمن يوصي بتعيين كاثرين بولارد",
+      "أمينة عامة للأمم المتحدة بالوكالة لمدة شهرين",
+      "خلفا لأنطونيو غوتيريش في الأول من يناير المقبل"
+    ],
+    "source_title": "Divisé sur la succession d’Antonio Guterres, le Conseil de sécurité de l’ONU recommande de nommer Catherine Pollard secrétaire générale par intérim",
+    "category": "international / institutions",
+    "score": 56.0,
+    "band": "interet_reel",
+    "relevant": false,
+    "real_interest": true,
+    "mentions": 2.6,
+    "google_matches": 1,
+    "reason": "Nomination importante à l'ONU, sujet sérieux d'actualité internationale.",
+    "photo_top": "outputs/webphoto_20261222_110704_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_110704_3_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_110704.png"
   }
 ]
