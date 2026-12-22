@@ -1391,5 +1391,41 @@
     "photo_bottom": "outputs/webphoto_20261222_191250_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_191250.png"
+  },
+  {
+    "id": "https://www.tsa-algerie.com/?p=308219",
+    "article_url": "https://www.tsa-algerie.com/air-algerie-ajoute-64-vols-hebdomadaires-des-le-15-janvier-2027/",
+    "source": "TSA Algérie",
+    "source_feed": "TSA Algérie",
+    "status": "published",
+    "published_at": "2026-12-22T19:53:10+00:00",
+    "fb_post_id": "111342185251791_1145267951869512",
+    "title": "طيران الجزائر يضيف 64 رحلة أسبوعية ابتداء من 15 يناير 2027 القادم لتعزيز شبكة النقل الداخلي للبلاد",
+    "title_lines": [
+      "طيران الجزائر يضيف 64 رحلة أسبوعية",
+      "ابتداء من 15 يناير 2027 القادم",
+      "لتعزيز شبكة النقل الداخلي للبلاد"
+    ],
+    "source_title": "Air Algérie ajoute 64 vols hebdomadaires dès le 15 janvier 2027",
+    "category": "voyages & diaspora",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "air-algerie-64-vols-supplementaires-2027",
+    "event_summary": "Air Algérie annonce l'ajout de 64 vols hebdomadaires supplémentaires à partir du 15 janvier 2027.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Annonce de nouveaux vols et renforcement du réseau Air Algérie, intéressant directement la diaspora.",
+    "photo_top": "outputs/webphoto_20261222_195242_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_195242_4_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_195242.png"
   }
 ]
