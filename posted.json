@@ -760,5 +760,33 @@
     "photo_bottom": "outputs/webphoto_20261222_070734_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_070734.png"
+  },
+  {
+    "id": "1262621 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/politique/presidentielle-2027-vers-un-rapprochement-entre-bruno-retailleau-et-david-lisnard-1262621",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-22T07:48:46+00:00",
+    "fb_post_id": "111342185251791_1144660345263606",
+    "title": "انتخابات 2027 الرئاسية في فرنسا نحو تقارب محتمل بين برونو ريتايو ودايفيد ليسنار رئيس بلدية كان",
+    "title_lines": [
+      "انتخابات 2027 الرئاسية في فرنسا",
+      "نحو تقارب محتمل بين برونو ريتايو",
+      "ودايفيد ليسنار رئيس بلدية كان"
+    ],
+    "source_title": "Présidentielle 2027 : vers un rapprochement entre Bruno Retailleau et David Lisnard ?",
+    "category": "politique française",
+    "score": 72.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 3.6,
+    "google_matches": 1,
+    "reason": "Rapprochement politique potentiel entre Bruno Retailleau et David Lisnard en vue de la présidentielle 2027, sujet national important.",
+    "photo_top": "outputs/webphoto_20261222_074715_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_074715_4_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_074715.png"
   }
 ]
