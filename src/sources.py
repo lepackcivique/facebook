@@ -5,6 +5,7 @@ import concurrent.futures
 import hashlib
 import logging
 import re
+import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -150,15 +151,32 @@ def _parse_direct_feed(source_name: str, url: str, timeout: int = 25) -> list[So
 
 
 def _parse_google_feed(url: str, timeout: int = 25) -> list[str]:
-    response = requests.get(url, timeout=timeout, headers={"User-Agent": USER_AGENT})
-    response.raise_for_status()
-    feed = feedparser.parse(response.content)
-    titles: list[str] = []
-    for entry in feed.entries:
-        title = _squash(entry.get("title", ""))
-        if title:
-            titles.append(title[:220])
-    return titles
+    last_error: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            response = requests.get(url, timeout=timeout, headers={"User-Agent": USER_AGENT})
+            response.raise_for_status()
+            feed = feedparser.parse(response.content)
+            titles: list[str] = []
+            for entry in feed.entries:
+                title = _squash(entry.get("title", ""))
+                if title:
+                    titles.append(title[:220])
+            return titles
+        except requests.HTTPError as exc:
+            status = exc.response.status_code if exc.response is not None else 0
+            last_error = exc
+            if status in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(1.5 * attempt)
+                continue
+            raise
+        except requests.RequestException as exc:
+            last_error = exc
+            if attempt < 3:
+                time.sleep(1.5 * attempt)
+                continue
+            raise
+    raise last_error or RuntimeError("Google News RSS indisponible")
 
 
 def fetch_sources(cfg: dict) -> tuple[list[SourceItem], list[str], list[str]]:
@@ -183,18 +201,8 @@ def fetch_sources(cfg: dict) -> tuple[list[SourceItem], list[str], list[str]]:
         except Exception as exc:  # noqa: BLE001
             return name, [], f"{name} : {exc}"
 
-    def run_google(feed: dict) -> tuple[str, list[str], str | None]:
-        name = str(feed.get("name") or "Google News")
-        url = str(feed.get("url") or "")
-        try:
-            return name, _parse_google_feed(url, timeout=timeout), None
-        except Exception as exc:  # noqa: BLE001
-            return name, [], f"{name} : {exc}"
-
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
         direct_futures = [executor.submit(run_direct, feed) for feed in feeds]
-        google_futures = [executor.submit(run_google, feed) for feed in google_feeds]
-
         for future in direct_futures:
             name, items, error = future.result()
             if error:
@@ -204,14 +212,20 @@ def fetch_sources(cfg: dict) -> tuple[list[SourceItem], list[str], list[str]]:
                 log.info("Flux %-24s : %d entrées", name, len(items))
                 direct_items.extend(items)
 
-        for future in google_futures:
-            name, titles, error = future.result()
-            if error:
-                errors.append(error)
-                log.warning("Flux %s en échec : %s", name, error)
-            else:
-                log.info("Flux %-24s : %d titres (signal chaleur)", name, len(titles))
-                google_titles.extend(titles)
+    # Google News RSS est limité en débit : appels séquentiels espacés + reprises sur 429/503.
+    for feed in google_feeds:
+        name = str(feed.get("name") or "Google News")
+        url = str(feed.get("url") or "")
+        try:
+            titles = _parse_google_feed(url, timeout=timeout)
+        except Exception as exc:  # noqa: BLE001
+            error = f"{name} : {exc}"
+            errors.append(error)
+            log.warning("Flux %s en échec : %s", name, error)
+        else:
+            log.info("Flux %-24s : %d titres (signal chaleur)", name, len(titles))
+            google_titles.extend(titles)
+        time.sleep(0.8)
 
     # Dédoublonnage par URL normalisée (les sections Franceinfo peuvent se recouper)
     seen: set[str] = set()
