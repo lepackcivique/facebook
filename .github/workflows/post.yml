@@ -28,6 +28,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Actualiser l'état sur origin/main
+        run: |
+          git fetch --no-tags origin main
+          git checkout -B main origin/main
 
       - name: Garde-fou horaire
         id: gate
@@ -59,6 +68,17 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: playwright install --with-deps chromium
 
+      - name: Vérifier l'état distant avant publication
+        id: preflight
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git fetch --no-tags origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "origin/main a avancé pendant la préparation : exécution annulée pour éviter un doublon."
+            exit 1
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
       - name: Publier
         if: steps.gate.outputs.run == 'true'
         env:
@@ -88,7 +108,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Enregistrer la tentative et sauvegarder l'état
-        if: ${{ always() && steps.gate.outputs.run == 'true' && !inputs.dry_run }}
+        if: ${{ always() && steps.gate.outputs.run == 'true' && steps.preflight.outputs.ok == 'true' && !inputs.dry_run }}
         env:
           DRY_RUN_INPUT: ${{ inputs.dry_run }}
         run: |
@@ -100,5 +120,21 @@ jobs:
             echo "Aucun changement d'état"
           else
             git commit -m "chore: mise à jour posted.json"
-            git push || (git pull --rebase && git push)
+            git fetch --no-tags origin main
+            if [ "$(git rev-parse HEAD~1)" = "$(git rev-parse origin/main)" ]; then
+              git push origin HEAD:main
+            else
+              echo "origin/main a avancé pendant le run : fusion de l'état local dans origin/main"
+              cp posted.json /tmp/posted.local.json
+              cp attempt.json /tmp/attempt.local.json
+              git checkout -B main origin/main
+              python3 scripts/merge_state.py /tmp/posted.local.json /tmp/attempt.local.json
+              git add posted.json attempt.json
+              if git diff --cached --quiet; then
+                echo "État déjà présent dans origin/main"
+              else
+                git commit -m "chore: mise à jour posted.json"
+                git push origin HEAD:main
+              fi
+            fi
           fi
