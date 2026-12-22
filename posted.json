@@ -960,5 +960,33 @@
     "photo_bottom": "outputs/webphoto_20261222_110704_3_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_110704.png"
+  },
+  {
+    "id": "https://www.lexpress.fr/politique/jean-luc-melenchon-fondateur-du-parti-de-gauche_1804694.html",
+    "article_url": "https://www.lexpress.fr/politique/jean-luc-melenchon-fondateur-du-parti-de-gauche_1804694.html",
+    "source": "L'Express",
+    "source_feed": "L'Express",
+    "status": "published",
+    "published_at": "2026-12-22T11:47:50+00:00",
+    "fb_post_id": "111342185251791_1144842728578701",
+    "title": "جان لوك ميلنشون البالغ من العمر 75 عاماً مسيرته السياسية وبرنامجه الرئاسي لعام 2027 واستعراض استطلاعات الرأي وأحدث مستجداته",
+    "title_lines": [
+      "جان لوك ميلنشون البالغ من العمر 75 عاماً",
+      "مسيرته السياسية وبرنامجه الرئاسي لعام 2027",
+      "واستعراض استطلاعات الرأي وأحدث مستجداته"
+    ],
+    "source_title": "Jean-Luc Mélenchon : son parcours, son programme pour la présidentielle 2027 et les sondages",
+    "category": "politique française",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "mentions": 11.2,
+    "google_matches": 2,
+    "reason": "Actualité électorale française majeure touchant directement le débat public national et la présidentielle 2027.",
+    "photo_top": "outputs/webphoto_20261222_114719_1_article.jpg",
+    "photo_bottom": null,
+    "ai_visual": false,
+    "image": "outputs/post_20261222_114719.png"
   }
 ]
