@@ -1621,5 +1621,42 @@
     "photo_bottom": "outputs/webphoto_20261222_223250_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_223250.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/22/faits-divers/pres-de-1-2-million-d-euros-de-biens-voles-envoyes-en-algerie-deux-hommes-condamnes-a-londres-68/",
+    "article_url": "https://observalgerie.com/2026/12/22/faits-divers/pres-de-1-2-million-d-euros-de-biens-voles-envoyes-en-algerie-deux-hommes-condamnes-a-londres-68/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-22T23:12:41+00:00",
+    "fb_post_id": "111342185251791_1145387171857590",
+    "title": "إدانة رجلين بلندن بسجن طويل الأمد إثر تهريب بضائع مسروقة للجزائر بقيمة تقارب 1,2 مليون يورو",
+    "title_lines": [
+      "إدانة رجلين بلندن بسجن طويل الأمد",
+      "إثر تهريب بضائع مسروقة للجزائر",
+      "بقيمة تقارب 1,2 مليون يورو"
+    ],
+    "source_title": "PrÃ¨s de 1,2 million dâeuros de biens volÃ©s envoyÃ©s en AlgÃ©rie : deux hommes condamnÃ©s Ã Londres",
+    "category": "faits divers et diaspora",
+    "score": 70.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "faits_divers_communaute",
+    "themes": [
+      "faits_divers",
+      "lois_justice",
+      "maghreb"
+    ],
+    "event_key": "condamnation-reseau-vol-algerie-londres",
+    "event_summary": "Deux hommes ont été condamnés à Londres pour leur participation à un réseau d'exportation de marchandises volées vers l'Algérie.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Condamnation au Royaume-Uni d'un réseau acheminant des biens volés vers l'Algérie, en lien direct avec la diaspora et les faits divers maghrébins.",
+    "photo_top": "outputs/webphoto_20261222_231221_1_article.jpg",
+    "photo_bottom": null,
+    "ai_visual": false,
+    "image": "outputs/post_20261222_231221.png"
   }
 ]
