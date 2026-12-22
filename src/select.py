@@ -75,7 +75,7 @@ IMPORTANT : si relevant=false OU audience_relevant=false, le sujet est REJETÉ q
 
 Réponds STRICTEMENT en JSON :
 {"top": [{"id": "c1", "score": 0, "category": "une catégorie courte en français", "audience_relevant": true, "relevant": true, "real_interest": true, "editorial_theme": "immigration", "reason": "justification courte"}]}
-Classe uniquement les 6 meilleurs candidats, du meilleur au moins bon. N'invente aucun id."""
+Classe uniquement les 8 meilleurs candidats, du meilleur au moins bon. N'invente aucun id."""
 
 
 @dataclass
@@ -189,9 +189,10 @@ def choose_topics(
     duplicate_similarity = float(selection_cfg.get("duplicate_similarity", 0.35))
     prompt_recent = int(selection_cfg.get("recent_titles_in_prompt", 40))
     prompt_google = int(selection_cfg.get("google_titles_in_prompt", 16))
-    max_eligible = int(selection_cfg.get("max_eligible_candidates", 5))
-    max_per_source = int(selection_cfg.get("max_per_source_candidates", 3))
+    max_eligible = int(selection_cfg.get("max_eligible_candidates", 8))
+    max_per_source = int(selection_cfg.get("max_per_source_candidates", 2))
     diversity_window = int(selection_cfg.get("diversity_window", 5))
+    source_cooldown_posts = int(selection_cfg.get("source_cooldown_posts", 5))
     fresh_bonus = float(selection_cfg.get("diversity_fresh_bonus", 8))
     recent_bonus = float(selection_cfg.get("diversity_recent_bonus", 4))
     editorial_cfg = cfg.get("editorial") or {}
@@ -253,22 +254,36 @@ def choose_topics(
         ordered_source = thematic_sorted[:thematic_quota] + non_thematic + thematic_sorted[thematic_quota:]
 
     if max_per_source > 0:
-        capped: list[SourceItem] = []
-        per_source: dict[str, int] = {}
+        groups: dict[str, list[SourceItem]] = {}
+        group_order: list[str] = []
         for item in ordered_source:
             label = outlet_label(item.source)
-            if per_source.get(label, 0) >= max_per_source:
-                continue
-            per_source[label] = per_source.get(label, 0) + 1
-            capped.append(item)
-            if len(capped) >= limit:
+            if label not in groups:
+                groups[label] = []
+                group_order.append(label)
+            if len(groups[label]) < max_per_source:
+                groups[label].append(item)
+        capped: list[SourceItem] = []
+        round_index = 0
+        while len(capped) < limit:
+            added = False
+            for label in group_order:
+                group = groups[label]
+                if round_index < len(group):
+                    capped.append(group[round_index])
+                    added = True
+                    if len(capped) >= limit:
+                        break
+            if not added:
                 break
+            round_index += 1
         candidates = capped
     else:
         candidates = ordered_source[:limit]
     log.info(
-        "Sélection : %d candidat(s) retenus pour l'IA (max %d par média, %d cœur de cible)",
+        "Sélection : %d candidat(s) retenus pour l'IA (%d média(x) distinct(s), max %d par média, %d cœur de cible)",
         len(candidates),
+        len({outlet_label(item.source) for item in candidates}),
         max_per_source,
         sum(1 for item in candidates if editorial.is_core_themes(getattr(item, "_themes", []))),
     )
@@ -373,8 +388,13 @@ def choose_topics(
         log.info("Sélection : aucun candidat éligible (seuils hybrides / doublons).")
         return []
 
-    # Diversité des médias : bonus si la source n'a pas été publiée dans les derniers posts
+    # Diversité des médias : cooldown strict (derniers posts) + bonus de fraîcheur
     recent_media = [outlet_label(source) for source in recent_sources(entries, diversity_window)]
+    cooldown_media = (
+        {outlet_label(source) for source in recent_sources(entries, source_cooldown_posts)}
+        if source_cooldown_posts > 0
+        else set()
+    )
 
     def _source_bonus(source: str) -> float:
         label = outlet_label(source)
@@ -389,21 +409,47 @@ def choose_topics(
             return recent_bonus
         return 0.0
 
-    # Tri : score ajusté (score + bonus diversité), puis bonus, puis score brut, puis récence
-    ranked: list[tuple[float, float, float, SourceItem, dict]] = []
+    # Tri : médias hors cooldown d'abord, puis score ajusté, bonus, score brut, récence
+    ranked: list[tuple[int, float, float, float, SourceItem, dict]] = []
     for score, candidate, entry in eligible_entries:
+        label = outlet_label(candidate.source)
         bonus = _source_bonus(candidate.source)
-        ranked.append((score + bonus, bonus, score, candidate, entry))
+        cooldown_tier = 1 if label in cooldown_media else 0
+        ranked.append((cooldown_tier, score + bonus, bonus, score, candidate, entry))
     ranked.sort(
         key=lambda row: (
-            row[0],
+            -row[0],
             row[1],
             row[2],
-            row[3].published_at or datetime.min.replace(tzinfo=timezone.utc),
+            row[3],
+            row[4].published_at or datetime.min.replace(tzinfo=timezone.utc),
         ),
         reverse=True,
     )
-    ordered = ranked[:max_eligible]
+    ordered: list[tuple[int, float, float, float, SourceItem, dict]] = []
+    seen_media: set[str] = set()
+    for row in ranked:
+        label = outlet_label(row[4].source)
+        if label in seen_media:
+            continue
+        ordered.append(row)
+        seen_media.add(label)
+        if len(ordered) >= max_eligible:
+            break
+    # Si moins de médias distincts éligibles que max_eligible, on complète par les meilleurs restants.
+    if len(ordered) < max_eligible:
+        for row in ranked:
+            if row in ordered:
+                continue
+            ordered.append(row)
+            if len(ordered) >= max_eligible:
+                break
+    log.info(
+        "Sélection : ordre des essais médias = %s (cooldown %d posts = %s)",
+        " > ".join(outlet_label(row[4].source) for row in ordered),
+        source_cooldown_posts,
+        ",".join(sorted(cooldown_media)) or "aucun",
+    )
 
     allowed_themes = {
         "immigration",
@@ -428,7 +474,7 @@ def choose_topics(
         return "autre"
 
     results: list[Selection] = []
-    for rank_score, bonus, score, candidate, entry in ordered:
+    for cooldown_tier, rank_score, bonus, score, candidate, entry in ordered:
         audience_relevant = _as_bool(entry.get("audience_relevant"))
         relevant = _as_bool(entry.get("relevant"))
         real_interest = _as_bool(entry.get("real_interest"))
@@ -455,7 +501,7 @@ def choose_topics(
         )
         results.append(selection)
         log.info(
-            "Sélection : candidat éligible [%.0f/100 · %s · %s] %s — %s (%s, rang=%.1f, bonus=+%.0f, mentions=%.1f, Google=%d, thèmes=%s)",
+            "Sélection : candidat éligible [%.0f/100 · %s · %s] %s — %s (%s, rang=%.1f, bonus=+%.0f, cooldown=%s, mentions=%.1f, Google=%d, thèmes=%s)",
             score,
             band,
             theme,
@@ -464,6 +510,7 @@ def choose_topics(
             candidate.url,
             rank_score,
             bonus,
+            "oui" if cooldown_tier else "non",
             selection.mentions,
             selection.google_matches,
             ",".join(local_themes),
