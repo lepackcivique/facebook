@@ -66,6 +66,7 @@ IMPORTANT : si relevant=false OU audience_relevant=false, le sujet est REJETÉ q
 À REFUSER OU NOTER TRÈS BAS :
 - toute actualité hors cible : soldes, commerce/consommation générale, BCE/économie générale, cyberattaque générique sans impact sur la communauté, people, sport, météo banale, insolite, horoscopes, publicité ;
 - actualités étrangères sans lien direct avec la France ou le Maghreb (Jordanie, Serbie, Islande, Machrek, Irak, etc.) ;
+- actualités locales du Maghreb sans lien avec la France, les visas France↔Maghreb, la diaspora en France ou les binationaux (tourisme Maroc-Thaïlande, politique interne algérienne/marocaine/tunisienne sans impact diaspora, sport local) ;
 - actualité française générale sans impact direct identifié sur les immigrés, binationaux, Maghrébins ou musulmans de France ;
 - rumeurs non confirmées, buzz sans enjeu, contenus anodins ;
 - faits divers glauques sans portée utile ou sans lien avec la communauté ;
