@@ -1356,5 +1356,40 @@
     "photo_bottom": "outputs/webphoto_20261222_183259_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_183259.png"
+  },
+  {
+    "id": "https://www.lexpress.fr/monde/europe/immigration-lintrigant-questionnaire-de-ladministration-trump-aux-europeens-FLO6LIADF5FEFNG6JAGKL2HHFM/",
+    "article_url": "https://www.lexpress.fr/monde/europe/immigration-lintrigant-questionnaire-de-ladministration-trump-aux-europeens-FLO6LIADF5FEFNG6JAGKL2HHFM/",
+    "source": "L'Express",
+    "source_feed": "L'Express",
+    "status": "published",
+    "published_at": "2026-12-22T19:13:21+00:00",
+    "fb_post_id": "111342185251791_1145233268539647",
+    "title": "واشنطن توجه استبيانا مثيرا للجدل حول سياسات الهجرة للاتحاد الأوروبي",
+    "title_lines": [
+      "واشنطن توجه استبيانا مثيرا للجدل",
+      "حول سياسات الهجرة للاتحاد الأوروبي"
+    ],
+    "source_title": "Immigration : l'intrigant questionnaire de l'administration Trump aux Européens",
+    "category": "politique migratoire",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "immigration",
+    "themes": [
+      "immigration",
+      "visas_voyages"
+    ],
+    "event_key": "questionnaire-trump-politique-migratoire-ue",
+    "event_summary": "L'administration Trump a adressé un questionnaire aux pays de l'Union européenne concernant leurs politiques migratoires et les obstacles aux expulsions.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Le questionnaire de l'administration américaine sur la politique migratoire européenne impacte indirectement les débats sur l'immigration.",
+    "photo_top": "outputs/webphoto_20261222_191250_3_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_191250_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_191250.png"
   }
 ]
