@@ -1321,5 +1321,40 @@
     "photo_bottom": "outputs/webphoto_20261222_173340_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_173340.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/22/autres/corsica-linea-le-jean-nicoli-fait-peau-neuve-voici-ce-qui-attend-les-voyageurs-vers-l-algerie-62/",
+    "article_url": "https://observalgerie.com/2026/12/22/autres/corsica-linea-le-jean-nicoli-fait-peau-neuve-voici-ce-qui-attend-les-voyageurs-vers-l-algerie-62/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-22T18:34:12+00:00",
+    "fb_post_id": "111342185251791_1145191128543861",
+    "title": "كورسيكا لينيا تجدد سفيرتها جان نيكولي لخدمة المسافرين نحو الجزائر بداية من يناير",
+    "title_lines": [
+      "كورسيكا لينيا تجدد سفيرتها جان نيكولي",
+      "لخدمة المسافرين نحو الجزائر بداية من يناير"
+    ],
+    "source_title": "Corsica Linea : le Jean Nicoli fait peau neuve, voici ce qui attend les voyageurs vers lâAlgÃ©rie",
+    "category": "voyages & diaspora",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "renovation-jean-nicoli-corsica-linea",
+    "event_summary": "La compagnie Corsica Linea annonce la rénovation des cabines et sanitaires du ferry Jean Nicoli en vue de son retour sur les lignes vers l'Algérie.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Intéresse directement la diaspora algérienne en France voyageant par la mer, informations concrètes sur les liaisons maritimes.",
+    "photo_top": "outputs/webphoto_20261222_183259_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_183259_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_183259.png"
   }
 ]
