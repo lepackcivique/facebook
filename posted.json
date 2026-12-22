@@ -1051,5 +1051,43 @@
     "photo_bottom": "outputs/webphoto_20261222_131347_3_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_131347.png"
+  },
+  {
+    "id": "https://www.bfmtv.com/police-justice/faits-divers/un-jeune-algerien-chute-mortellement-dans-une-cage-d-escalier-lors-d-une-d-interpellation-a-limoges_AD-202612220379.html",
+    "article_url": "https://www.bfmtv.com/police-justice/faits-divers/un-jeune-algerien-chute-mortellement-dans-une-cage-d-escalier-lors-d-une-d-interpellation-a-limoges_AD-202612220379.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "published",
+    "published_at": "2026-12-22T13:53:06+00:00",
+    "fb_post_id": "111342185251791_1144951938567780",
+    "title": "وفاة شاب جزائري يبلغ من العمر تسعة عشر عاماً إثر سقوطه من ارتفاع عشرة طوابق خلال عملية توقيف أمنية في مدينة ليموج مساء السبت",
+    "title_lines": [
+      "وفاة شاب جزائري يبلغ من العمر تسعة عشر عاماً",
+      "إثر سقوطه من ارتفاع عشرة طوابق خلال عملية",
+      "توقيف أمنية في مدينة ليموج مساء السبت"
+    ],
+    "source_title": "Un jeune Algérien chute mortellement dans une cage d'escalier lors d'une d'interpellation à Limoges",
+    "category": "faits divers",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "faits_divers_communaute",
+    "themes": [
+      "faits_divers",
+      "lois_justice",
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "chute-mortelle-limoges",
+    "event_summary": "Décès d'un jeune Algérien de 19 ans suite à une chute dans une cage d'escalier lors d'une intervention policière à Limoges.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Drame impliquant un jeune Algérien lors d'une intervention policière en France, fort impact direct sur la communauté.",
+    "photo_top": "outputs/webphoto_20261222_135235_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_135235_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_135235.png"
   }
 ]
