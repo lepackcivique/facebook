@@ -1089,5 +1089,57 @@
     "photo_bottom": "outputs/webphoto_20261222_135235_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261222_135235.png"
+  },
+  {
+    "id": "https://www.lefigaro.fr/actualite-france/un-jeune-algerien-sous-oqtf-meurt-en-tombant-de-10-etages-alors-que-la-police-venait-l-interpeller-20261222",
+    "article_url": "https://www.lefigaro.fr/actualite-france/un-jeune-algerien-sous-oqtf-meurt-en-tombant-de-10-etages-alors-que-la-police-venait-l-interpeller-20261222",
+    "source": "Le Figaro",
+    "source_feed": "Le Figaro",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : وفاة شاب جزائري يبلغ من العمر تسعة عشر عاماً إثر سقوطه من ارتفاع عشرة طوابق خلال عملية توقيف أمنية ف)",
+    "processed_at": "2026-12-22T14:32:18+00:00",
+    "title": "Un jeune Algérien sous OQTF meurt en tombant de 10 étages, alors que la police venait l’interpeller",
+    "source_title": "Un jeune Algérien sous OQTF meurt en tombant de 10 étages, alors que la police venait l’interpeller",
+    "category": "immigration & justice",
+    "score": 92.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/22/autres/vols-france-algerie-une-nouvelle-taxe-attend-les-voyageurs-de-paris-cdg-des-2027-56/",
+    "article_url": "https://observalgerie.com/2026/12/22/autres/vols-france-algerie-une-nouvelle-taxe-attend-les-voyageurs-de-paris-cdg-des-2027-56/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-22T14:34:39+00:00",
+    "fb_post_id": "111342185251791_1144987031897604",
+    "title": "رحلات فرنسا والجزائر: رسوم جديدة تنتظر المسافرين من مطار باريس شارل ديغول اعتباراً من أبريل 2027",
+    "title_lines": [
+      "رحلات فرنسا والجزائر: رسوم جديدة",
+      "تنتظر المسافرين من مطار باريس",
+      "شارل ديغول اعتباراً من أبريل 2027"
+    ],
+    "source_title": "Vols France-AlgÃ©rie : une nouvelle taxe attend les voyageurs de Paris-CDG dÃ¨s 2027",
+    "category": "voyages & diaspora",
+    "score": 85.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "taxe-aerienne-cdg-2027",
+    "event_summary": "Instauration d'une nouvelle taxe de 1,07 euro par passager à l'aéroport Paris-CDG à partir d'avril 2027 pour financer un projet ferroviaire.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Nouvelle taxe aérienne à Paris-CDG touchant directement les voyageurs et la diaspora reliant la France et l'Algérie en 2027.",
+    "photo_top": "outputs/webphoto_20261222_143407_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261222_143407_2_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261222_143407.png"
   }
 ]
