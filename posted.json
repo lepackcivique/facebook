@@ -2287,5 +2287,41 @@
     "photo_bottom": "outputs/webphoto_20261223_123747_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_123747.png"
+  },
+  {
+    "id": "https://www.tsa-algerie.com/?p=308272",
+    "article_url": "https://www.tsa-algerie.com/jusqua-30-ans-de-prison-lalgerie-declare-la-guerre-a-la-contrebande-transfrontaliere/",
+    "source": "TSA Algérie",
+    "source_feed": "TSA Algérie",
+    "status": "published",
+    "published_at": "2026-12-23T13:17:43+00:00",
+    "fb_post_id": "111342185251791_1146004298462544",
+    "title": "عقوبات تصل إلى 30 سنة سجنا في الجزائر لحماية الاقتصاد من التهريب",
+    "title_lines": [
+      "عقوبات تصل إلى 30 سنة",
+      "سجنا في الجزائر لحماية",
+      "الاقتصاد من التهريب"
+    ],
+    "source_title": "Jusqu’à 30 ans de prison : l’Algérie déclare la guerre à la contrebande transfrontalière",
+    "category": "voyages",
+    "score": 58.0,
+    "band": "interet_reel",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "maghreb",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "lutte-contrebande-transfrontaliere-algerie",
+    "event_summary": "Le président algérien Abdelmadjid Tebboune a présidé une réunion consacrée à la lutte contre la contrebande transfrontalière et pris des mesures fermes.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Renforcement des lois sur la contrebande transfrontalière en Algérie, impact institutionnel.",
+    "photo_top": "outputs/webphoto_20261223_131716_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_131716_4_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_131716.png"
   }
 ]
