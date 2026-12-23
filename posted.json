@@ -1910,5 +1910,42 @@
     "photo_bottom": "outputs/webphoto_20261223_043457_1_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_043457.png"
+  },
+  {
+    "id": "https://www.bladi.net/espagne-finance-jusqu-euros-aide-famille-migrants-quitte-maroc,125755.html",
+    "article_url": "https://www.bladi.net/espagne-finance-jusqu-euros-aide-famille-migrants-quitte-maroc,125755.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "published",
+    "published_at": "2026-12-23T05:18:28+00:00",
+    "fb_post_id": "111342185251791_1145653545164286",
+    "title": "إسبانيا تخصص منحا مالية تصل إلى 4200 يورو لدعم العودة الطوعية لعائلات المهاجرين من المغرب ضمن برنامج تمويلي جديد بميزانية إجمالية قدرها 346535 يورو",
+    "title_lines": [
+      "إسبانيا تخصص منحا مالية تصل إلى 4200 يورو",
+      "لدعم العودة الطوعية لعائلات المهاجرين",
+      "من المغرب ضمن برنامج تمويلي جديد",
+      "بميزانية إجمالية قدرها 346535 يورو"
+    ],
+    "source_title": "L'Espagne finance jusqu'à 4 200 euros d'aide pour une famille de migrants qui quitte le Maroc",
+    "category": "visas & voyages",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "aide-retour-volontaire-espagne-maroc",
+    "event_summary": "L'Espagne propose une aide financière allant jusqu'à 4 200 euros pour les familles migrant volontairement du Maroc vers leur pays d'origine.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet concret concernant les aides au retour et les flux migratoires liés au Maroc, intéressant la diaspora et les binationaux.",
+    "photo_top": "outputs/webphoto_20261223_051745_2_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_051745_1_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_051745.png"
   }
 ]
