@@ -2520,5 +2520,49 @@
     "photo_bottom": "outputs/ai_20261223_171222.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261223_171222.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/23/immigration/france-visee-par-une-oqtf-une-mere-algerienne-de-deux-enfants-obtient-gain-de-cause-devant-la-justice-74/",
+    "article_url": "https://observalgerie.com/2026/12/23/immigration/france-visee-par-une-oqtf-une-mere-algerienne-de-deux-enfants-obtient-gain-de-cause-devant-la-justice-74/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-23T17:54:42+00:00",
+    "fb_post_id": "111342185251791_1146256695103971",
+    "title": "إلغاء OQTF أم جزائرية بفضل استقرار عائلتها محكمة الاستئناف الإدارية في بوردو تنصفها وتأمر بتسليمها تصريح إقامة خلال شهرين",
+    "title_lines": [
+      "إلغاء OQTF أم جزائرية بفضل استقرار عائلتها",
+      "محكمة الاستئناف الإدارية في بوردو تنصفها",
+      "وتأمر بتسليمها تصريح إقامة خلال شهرين"
+    ],
+    "source_title": "France : visÃ©e par une OQTF, une mÃ¨re algÃ©rienne de deux enfants obtient gain de cause devant la justice",
+    "category": "immigration",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 90,
+    "interest_level": 85,
+    "hook_score": 90,
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Ce sujet intéresse directement les Algériens et Maghrébins en France confrontés aux procédures d'OQTF, car il montre comment la vie de famille et la scolarisation des enfants permettent d'obtenir gain de cause en justice.",
+    "editorial_theme": "immigration",
+    "themes": [
+      "immigration",
+      "lois_justice",
+      "maghreb"
+    ],
+    "story_hook": "إلغاء OQTF أم جزائرية بفضل استقرار عائلتها",
+    "event_key": "annulation-oqtf-mere-algerienne-hautes-pyrenees",
+    "event_summary": "Une mère de famille algérienne obtient l'annulation de son OQTF en appel devant la justice administrative dans les Hautes-Pyrénées.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Victoire judiciaire face à une OQTF pour une ressortissante algérienne, sujet directement utile et porteur d'espoir pour la diaspora.",
+    "photo_top": "outputs/webphoto_20261223_175308_3_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_175308_1_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_175308.png"
   }
 ]
