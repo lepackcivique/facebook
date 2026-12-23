@@ -1783,5 +1783,61 @@
     "photo_bottom": "outputs/webphoto_20261223_011222_4_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_011222.png"
+  },
+  {
+    "id": "https://kapitalis.com/tunisie/?p=20156224",
+    "article_url": "https://kapitalis.com/tunisie/2026/12/22/du-nouveau-dans-laffaire-des-12-eleves-tunisiens-disparus-a-londres/",
+    "source": "Kapitalis",
+    "source_feed": "Kapitalis",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : Londres : Six élèves tunisiens toujours recherchés, leur accompagnateur maintenu en détention)",
+    "processed_at": "2026-12-23T02:22:00+00:00",
+    "title": "Du nouveau dans l’affaire des 12 élèves tunisiens disparus à Londres",
+    "source_title": "Du nouveau dans l’affaire des 12 élèves tunisiens disparus à Londres",
+    "category": "faits divers et diaspora",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.tsa-algerie.com/?p=308235",
+    "article_url": "https://www.tsa-algerie.com/mariages-blancs-en-algerie-un-depute-saisit-le-ministre-de-la-justice/",
+    "source": "TSA Algérie",
+    "source_feed": "TSA Algérie",
+    "status": "published",
+    "published_at": "2026-12-23T02:22:58+00:00",
+    "fb_post_id": "111342185251791_1145533371842970",
+    "title": "تحرك برلماني في الجزائر للتصدي لظاهرة الزواج الأبيض واستغلال النساء النائب نوي عبد الرحمن يطالب وزير العدل بفتح تحقيق حول عقود الزواج الصورية المسجلة بين عامي 2021 و2025",
+    "title_lines": [
+      "تحرك برلماني في الجزائر للتصدي لظاهرة",
+      "الزواج الأبيض واستغلال النساء",
+      "النائب نوي عبد الرحمن يطالب وزير العدل",
+      "بفتح تحقيق حول عقود الزواج الصورية",
+      "المسجلة بين عامي 2021 و2025"
+    ],
+    "source_title": "Mariages blancs en Algérie : un député saisit le ministre de la Justice",
+    "category": "immigration et justice",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "immigration",
+    "themes": [
+      "immigration",
+      "lois_justice",
+      "maghreb",
+      "politique"
+    ],
+    "event_key": "mariages-blancs-algerie-depute-justice",
+    "event_summary": "Un député algérien saisit le ministre de la Justice concernant l'exploitation de mariages blancs par des ressortissants étrangers en Algérie.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet abordant les mariages blancs en Algérie et le parallèle avec les pratiques d'obtention illégale de titres de séjour, intéressant directement la communauté maghrébine et le sujet de l'immigration.",
+    "photo_top": "outputs/webphoto_20261223_022231_3_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_022231_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_022231.png"
   }
 ]
