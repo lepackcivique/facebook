@@ -1839,5 +1839,41 @@
     "photo_bottom": "outputs/webphoto_20261223_022231_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_022231.png"
+  },
+  {
+    "id": "https://www.ladepeche.fr/2026/12/22/il-est-soupconne-dune-escroquerie-de-215-millions-deuros-a-lassurance-maladie-recherche-depuis-2023-le-cofondateur-dalliance-vision-extrade-en-france-13716382.php",
+    "article_url": "https://www.ladepeche.fr/2026/12/22/il-est-soupconne-dune-escroquerie-de-215-millions-deuros-a-lassurance-maladie-recherche-depuis-2023-le-cofondateur-dalliance-vision-extrade-en-france-13716382.php",
+    "source": "La Dépêche",
+    "source_feed": "La Dépêche",
+    "status": "published",
+    "published_at": "2026-12-23T03:18:16+00:00",
+    "fb_post_id": "111342185251791_1145573858505588",
+    "title": "تسليم يائير حداد مؤسس أليانس فيزيون لفرنسا بتهمة الاحتيال على التأمين الصحي بـ 21.5 مليون يورو بين عامي 2018 و2023 رجل الأعمال البالغ 58 عاماً رهن الحبس",
+    "title_lines": [
+      "تسليم يائير حداد مؤسس أليانس فيزيون لفرنسا",
+      "بتهمة الاحتيال على التأمين الصحي بـ 21.5",
+      "مليون يورو بين عامي 2018 و2023",
+      "رجل الأعمال البالغ 58 عاماً رهن الحبس"
+    ],
+    "source_title": "Il est soupçonné d'une escroquerie de 21,5 millions d'euros à l'Assurance maladie : recherché depuis 2023, le cofondateur d'Alliance Vision extradé en France",
+    "category": "justice et fraude",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "lois_justice",
+    "themes": [
+      "lois_justice"
+    ],
+    "event_key": "extradition-yahir-haddad-alliance-vision",
+    "event_summary": "Yahir Haddad, cofondateur d'Alliance Vision, a été extradé d'Israël vers la France ce mardi 22 décembre pour une affaire d'escroquerie à l'Assurance maladie.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Extradition vers la France du cofondateur d'Alliance Vision, soupçonné d'une immense escroquerie à l'Assurance maladie (21,5 millions d'euros), un sujet d'actualité judiciaire majeur.",
+    "photo_top": "outputs/webphoto_20261223_031750_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261223_031750.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261223_031750.png"
   }
 ]
