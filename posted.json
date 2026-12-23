@@ -1947,5 +1947,43 @@
     "photo_bottom": "outputs/webphoto_20261223_051745_1_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_051745.png"
+  },
+  {
+    "id": "https://kapitalis.com/tunisie/?p=20153561",
+    "article_url": "https://kapitalis.com/tunisie/2026/12/23/le-prochain-aeroport-de-tunis-carthage-doit-etre-la-grande-porte-de-la-tunisie/",
+    "source": "Kapitalis",
+    "source_feed": "Kapitalis",
+    "status": "published",
+    "published_at": "2026-12-23T07:59:50+00:00",
+    "fb_post_id": "111342185251791_1145767275152913",
+    "title": "مشروع ضخم لتوسعة مطار تونس قرطاج باستثمار يبلغ 3 مليارات دينار لتعزيز البنية التحتية الوطنية ورفع الطاقة الاستيعابية إلى 18.5 مليون مسافر سنويا مع رؤية معمارية تجمع بين الأصالة المحلية والمعايير العصرية",
+    "title_lines": [
+      "مشروع ضخم لتوسعة مطار تونس قرطاج باستثمار",
+      "يبلغ 3 مليارات دينار لتعزيز البنية التحتية",
+      "الوطنية ورفع الطاقة الاستيعابية إلى 18.5",
+      "مليون مسافر سنويا مع رؤية معمارية تجمع",
+      "بين الأصالة المحلية والمعايير العصرية"
+    ],
+    "source_title": "Le prochain aéroport de Tunis-Carthage doit être la grande porte de la Tunisie",
+    "category": "maghreb / voyages",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "projet-extension-aeroport-tunis-carthage",
+    "event_summary": "Annonce et débat sur le projet d'extension de l'aéroport Tunis-Carthage et ses infrastructures d'accès.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Projet d'extension de l'aéroport Tunis-Carthage avec un investissement massif, intéressant les voyageurs tunisiens de la diaspora.",
+    "photo_top": "outputs/webphoto_20261223_075821_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_075821_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_075821.png"
   }
 ]
