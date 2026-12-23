@@ -10,6 +10,12 @@ sources:
       url: "https://www.franceinfo.fr/politique.rss"
     - name: "Franceinfo Faits divers"
       url: "https://www.franceinfo.fr/faits-divers.rss"
+    - name: "Franceinfo Économie"
+      url: "https://www.franceinfo.fr/economie.rss"
+    - name: "Franceinfo Culture"
+      url: "https://www.franceinfo.fr/culture.rss"
+    - name: "Franceinfo Santé"
+      url: "https://www.franceinfo.fr/sante.rss"
     - name: "20 Minutes"
       url: "https://www.20minutes.fr/feeds/rss-une.xml"
     - name: "BFMTV"
@@ -18,6 +24,8 @@ sources:
       url: "https://www.cnews.fr/rss.xml"
     - name: "Le Figaro"
       url: "https://www.lefigaro.fr/rss/figaro_actualites.xml"
+    - name: "Le Figaro Économie"
+      url: "https://www.lefigaro.fr/rss/figaro_economie.xml"
     - name: "Europe 1"
       url: "https://www.europe1.fr/rss.xml"
     - name: "L'Express"
@@ -39,6 +47,12 @@ sources:
       url: "https://www.rfi.fr/fr/tag/tunisie/rss"
     - name: "France 24 Immigration"
       url: "https://www.france24.com/fr/tag/immigration/rss"
+    - name: "France 24 France"
+      url: "https://www.france24.com/fr/france/rss"
+    - name: "France 24 Économie"
+      url: "https://www.france24.com/fr/economie/rss"
+    - name: "RFI France"
+      url: "https://www.rfi.fr/fr/france/rss"
     - name: "France 24 Maghreb"
       url: "https://www.france24.com/fr/tag/maghreb/rss"
     - name: "France 24 Algérie"
@@ -89,6 +103,12 @@ sources:
       url: "https://news.google.com/rss/search?q=%28%22maghr%C3%A9bin%22+OR+%22alg%C3%A9rien%22+OR+%22marocain%22+OR+%22tunisien%22%29+%28agression+OR+meurtre+OR+proc%C3%A8s+OR+condamnation%29+France+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
     - name: "Google News Consulats visas"
       url: "https://news.google.com/rss/search?q=%28consulat+OR+visa+OR+rendez-vous%29+%28Alg%C3%A9rie+OR+Maroc+OR+Tunisie%29+France+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Économie quotidienne"
+      url: "https://news.google.com/rss/search?q=%28budget+OR+%22pouvoir+d%27achat%22+OR+imp%C3%B4ts+OR+retraites+OR+salaires+OR+%22aides+sociales%22%29+France+when%3A2d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Transports Logement Santé"
+      url: "https://news.google.com/rss/search?q=%28p%C3%A9ages+OR+autoroutes+OR+carburant+OR+transports+OR+logement+OR+loyers+OR+h%C3%B4pital+OR+sant%C3%A9+OR+%C3%A9cole+OR+%22rappel+produit%22%29+France+when%3A2d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Google News Société Culture Insolite"
+      url: "https://news.google.com/rss/search?q=%28soci%C3%A9t%C3%A9+OR+justice+OR+culture+OR+patrimoine+OR+histoire+OR+insolite+OR+viral%29+France+when%3A2d&hl=fr&gl=FR&ceid=FR:fr"
   # Découverte ciblée Google Actualités d'articles des médias retirés du pool direct.
   google_candidate_feeds:
     - name: "TSA Algérie (Google Actualités)"
@@ -110,19 +130,28 @@ selection:
   duplicate_similarity: 0.35
   recent_titles_in_prompt: 40
   google_titles_in_prompt: 16
-  max_eligible_candidates: 8  # on essaie jusqu'à 8 éligibles (1 par média en priorité)
+  max_eligible_candidates: 16  # jusqu'à 8 candidats par piste (CŒUR et FRANCE QUOTIDIENNE)
   source_cooldown_posts: 5    # pas de retour d'un média publié parmi les 5 derniers posts s'il existe une alternative
   rotation_score_margin: 8    # préférer un média frais seulement si son score est à ≤ 8 points du meilleur média en cooldown
 
 editorial:
-  strict_audience: true
-  min_france_impact: 60        # impact direct sur les Arabophones/Maghrébins/Musulmans vivant en France
-  min_interest_level: 60       # intérêt journalistique / enjeu / conséquences
-  min_hook_score: 60           # envie de lire, commenter ou partager
+  core_pool_quota: 12          # places du pool IA réservées à la piste CŒUR
+  daily_pool_quota: 12         # places du pool IA réservées à la piste FRANCE QUOTIDIENNE
+  track_balance_window_posts: 10  # équilibre 50/50 calculé sur les 10 derniers posts publiés
+  min_france_impact: 60        # CŒUR : impact direct sur les Arabophones/Maghrébins/Musulmans vivant en France
+  min_interest_level: 60       # CŒUR : intérêt journalistique / enjeu / conséquences
+  min_hook_score: 65           # envie de lire, curiosité, surprise ou indignation factuelle
+  min_engagement_score: 65     # envie réelle de commenter ou partager
+  daily_min_france_impact: 55  # FRANCE QUOTIDIENNE : utilité/conséquence concrète ou portée nationale
+  daily_min_interest_level: 65
+  daily_min_hook_score: 65
+  daily_min_engagement_score: 65
+  interessant_min_interest_level: 70  # valeur "interessant" : culture/insolite/société marquante uniquement
+  interessant_min_hook_score: 70
+  interessant_min_engagement_score: 70
   allowed_editorial_values: ["majeur", "fort", "utile_direct"]
+  daily_allowed_editorial_values: ["majeur", "fort", "utile_direct", "interessant"]
   must_know_priority: true     # priorité exceptionnelle pour les décisions majeures, sans contourner les contrôles
-  thematic_pool_quota: 20     # places du pool IA réservées aux sujets Maghreb/immigration/visas/lois/communauté
-  min_thematic_candidates: 8  # en dessous, on complète avec des candidats à vérifier sémantiquement par l'IA
   duplicate_event_window_hours: 168  # même événement bloqué 7 jours (sauf nouveau développement confirmé)
   duplicate_event_history_limit: 30
 

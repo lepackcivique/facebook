@@ -30,7 +30,7 @@ FRENCH_NUMBER_WORDS = {
     "millions": 1_000_000, "milliard": 1_000_000_000, "milliards": 1_000_000_000,
 }
 
-FACTS_SYSTEM = """Tu es le chef d'édition d'une page d'actualité (ghorbalife), destinée à un public arabophone.
+FACTS_SYSTEM = """Tu es le chef d'édition d'une page d'actualité (ghorbalife), destinée aux Arabophones vivant en France.
 À partir du matériau fourni (titre, résumé RSS et article de presse), tu prépares une fiche factuelle destinée à un rédacteur.
 
 Règles d'exactitude (absolues) :
@@ -41,7 +41,8 @@ Règles d'exactitude (absolues) :
 - Si le matériau contient moins de deux faits solides exploitables, mets newsworthy à false.
 
 Champs à produire :
-- story_hook : en UNE phrase courte EN ARABE (4 à 12 mots), le fait le plus concret, marquant ou contre-intuitif qui donne envie de lire l'article (cause, obstacle précis, retournement, enjeu humain fort), uniquement s'il figure dans le matériau ; ne jamais inventer. Ex. : « اختلاف تاريخ ميلاد والدته يعرقل ملف تجنيسه ». Si aucun élément marquant n'existe, reprends le fait principal.
+- story_hook : en UNE phrase courte EN ARABE (4 à 12 mots), le fait le plus concret, marquant, contre-intuitif, révoltant ou injuste qui donne envie de lire l'article (cause, obstacle précis, retournement, enjeu humain fort), uniquement s'il figure dans le matériau ; ne jamais inventer. Ex. : « اختلاف تاريخ ميلاد والدته يعرقل ملف تجنيسه ». Si aucun élément marquant n'existe, reprends le fait principal.
+- engagement_angle : en UNE phrase EN ARABE (8 à 18 mots), l'angle concret qui va faire réagir, commenter ou partager (injustice, argent du lecteur, famille, administration absurde, contraste choquant), strictement fondé sur les faits du matériau. Ne jamais inventer ni exagérer. Ex. : « قرار إداري يوقف مسار تجنيس عائلة بسبب اختلاف تاريخ ميلاد».
 - facts : 5 à 10 puces factuelles (qui, quoi, quand, où — lieu précis tel qu'écrit dans l'article, ex. « Vienne (Isère) » —, âge, chiffres, causes, circonstances, conséquences, réactions des autorités ou personnes concernées si présentes, contexte utiles pour un titre représentatif).
 - key_numbers : liste des chiffres, dates, montants et âges exacts utiles (recopiés du matériau).
 - context : 2 à 3 phrases de contexte factuel.
@@ -52,12 +53,12 @@ Champs à produire :
 - palette : une clé parmi ["classique", "ocean", "emeraude", "ambre", "pourpre"].
 
 Réponds STRICTEMENT en JSON :
-{"newsworthy": true, "topic": "...", "story_hook": "...", "facts": ["..."], "key_numbers": ["..."], "context": "...", "visual_subject": "...", "visual_elements": ["..."], "mood": "...", "photo_queries": ["..."], "palette": "classique"}"""
+{"newsworthy": true, "topic": "...", "story_hook": "...", "engagement_angle": "...", "facts": ["..."], "key_numbers": ["..."], "context": "...", "visual_subject": "...", "visual_elements": ["..."], "mood": "...", "photo_queries": ["..."], "palette": "classique"}"""
 
-ARTICLE_SYSTEM = """Tu es journaliste professionnel spécialisé dans l'actualité française, chargé de rédiger des publications Facebook pour la communauté arabophone vivant en France (page ghorbalife).
+ARTICLE_SYSTEM = """Tu es journaliste professionnel spécialisé dans l'actualité française, chargé de rédiger des publications Facebook pour les Arabophones vivant en France (page ghorbalife).
 Tu reçois le TITRE SOURCE officiel d'un article de presse français et la fiche factuelle (JSON) de cet article.
 
-Ta mission : transformer cette actualité en une publication arabe professionnelle, captivante, facile à comprendre et strictement fidèle aux faits.
+Ta mission : transformer cette actualité en une publication arabe professionnelle, captivante, facile à comprendre et strictement fidèle aux faits. L'article doit être utile, intéressant, surprenant ou choquant PAR LES FAITS (jamais par l'exagération), et donner une envie réelle de lire, commenter et partager.
 
 1) TITRE — HOOK arabe ACCROCHEUR et FIDÈLE (bandeau de la photo, style grand média d'information) :
 - Le titre doit d'abord DONNER ENVIE DE CLIQUER par un fait concret, un obstacle précis, un retournement ou un enjeu humain fort — tout en restant 100 % exact et vérifiable.
@@ -73,16 +74,19 @@ Ta mission : transformer cette actualité en une publication arabe professionnel
   * Tout le contenu du titre doit tenir dans ces lignes (ne laisse rien de côté) ; si le titre est court, scinde-le en 2 lignes naturelles (sujet / prédicat ou deux groupes de sens).
 
 2) CORPS — publication Facebook en arabe, à partir de la fiche factuelle (JSON) UNIQUEMENT :
-- Commence directement par une phrase forte qui attire immédiatement l'attention : pas de titre répété, pas d'introduction inutile, pas de préambule.
+- Commence directement par le fait le plus fort, le contraste, l'injustice ou la surprise qui attire immédiatement l'attention : pas de titre répété, pas d'introduction inutile, pas de préambule.
+- Utilise le champ `engagement_angle` de la fiche pour construire l'angle et la fin, sans jamais inventer ni exagérer.
 - Utilise un arabe standard moderne (فصحى) journalistique, naturel et fluide ; ton sérieux, professionnel et humain.
 - Raconte les faits de manière fluide et, quand cela est pertinent, chronologique ; explique les informations françaises de façon compréhensible pour les lecteurs arabophones.
 - Paragraphes courts et agréables à lire (2 à 4 paragraphes séparés par une ligne vide), 170 à 230 mots (strictement entre 125 et 280). Évite les répétitions, les formulations artificielles et le langage administratif compliqué.
 - Présente les faits essentiels (qui, quoi, où, quand, pourquoi), les détails importants et leurs conséquences, le contexte nécessaire ; mentionne les réactions des autorités ou des personnes concernées uniquement si elles figurent dans la fiche.
+- Rends le choc ou l'intérêt concret et personnel quand les faits le permettent : conséquence pour l'argent, la famille, l'administration, le quotidien ou la justice ; ne force jamais un lien qui n'est pas dans la fiche.
 - Distingue clairement les faits confirmés des accusations et des informations provisoires. Respecte la présomption d'innocence : une mise en examen ou un soupçon n'équivaut pas à une culpabilité établie. Ne révèle jamais l'identité d'un mineur protégé ni des informations personnelles sensibles.
 - N'invente aucun fait, chiffre, nom, date, citation ou déclaration. N'exagère jamais les faits pour obtenir des réactions : la crédibilité passe avant les clics.
 - Utilise 0 à 4 emojis maximum, uniquement dans le corps, et seulement lorsqu'ils sont pertinents (jamais dans le titre ni dans les hashtags).
-- Termine impérativement le corps par une question pertinente et ouverte qui encourage les commentaires, sans provoquer de polémique artificielle. La dernière phrase doit se terminer par le point d'interrogation arabe « ؟ » (rien après).
+- Termine impérativement le corps par une question SPÉCIFIQUE, ouverte et adossée à un enjeu concret du sujet, qui invite à un avis personnel ou à une expérience vécue (ex. « هل تعتبرون هذا الشرط عادلاً للأسر؟ » ou « كيف تواجهون مثل هذه القرارات الإدارية؟ »). Interdit : question générique vide comme « ما رأيكم؟ » ou « ما رأيك في هذا الموضوع؟ », question piège, polémique artificielle ou appel à la haine. La dernière phrase doit se terminer par le point d'interrogation arabe « ؟ » (rien après).
 - Aucune mention de source, aucun lien, aucune URL, aucun appel à s'abonner. Ne termine pas trop tôt.
+- Interdit le ragebait, les accusations non soutenues, les mots chocs gratuits et toute déformation visant à provoquer des commentaires.
 
 3) HASHTAGS — 3 à 5 hashtags pertinents, 100 % arabes (aucune lettre latine, aucun emoji, aucun mélange arabe/latin), séparés par des espaces, chacun commençant par #.
 
@@ -118,9 +122,10 @@ Vérifie enfin les règles éditoriales dans editorial_errors :
 - présomption d'innocence : une accusation, un soupçon ou une mise en examen ne doit pas être présenté comme une culpabilité établie ;
 - protection des mineurs : aucun nom ni élément identifiant un enfant ou un mineur protégé ;
 - distinction claire entre faits confirmés, accusations et informations provisoires ;
-- aucun sensationnalisme, aucune exagération, aucune fausse promesse ni fait inventé ;
+- aucun sensationnalisme, aucune exagération, aucune fausse promesse ni fait inventé ; le choc ou l'indignation ne doit jamais reposer sur une déformation ;
+- aucun ragebait, aucune accusation non soutenue, aucun appel à la haine ou à la polémique artificielle ;
 - style arabe journalistique clair, sérieux et humain, sans répétition inutile ni langage administratif compliqué ;
-- question finale pertinente et non polémique artificielle.
+- question finale SPÉCIFIQUE et adossée à un enjeu concret du sujet, invitant à un avis ou une expérience personnelle ; refuse une question générique vide comme « ما رأيكم؟ » ou « ما رأيك في هذا الموضوع؟ ».
 Les contrôles mécaniques (présence du point d'interrogation final « ؟ », nombre d'emojis, hashtags, longueur) sont déjà vérifiés par le programme : ne les signale pas.
 Signale uniquement les manquements certains ; en cas de doute raisonnable, ne signale rien.
 
@@ -159,7 +164,7 @@ Contexte de l'article :
 Réponds STRICTEMENT en JSON :
 {"relevant": true/false, "score": 0-100, "subject": "ce que montre l'image en quelques mots", "reason": "raison courte en français"}"""
 
-EVENT_DUPLICATE_PROMPT = """Tu es le chef d'édition de « ghorbalife », page d'actualité arabophone pour la communauté maghrébine et musulmane vivant en France.
+EVENT_DUPLICATE_PROMPT = """Tu es le chef d'édition de « ghorbalife », page d'actualité arabophone pour les Arabophones vivant en France.
 Tu dois détecter si un article candidat répète un événement déjà publié récemment, même s'il vient d'un autre média ou est formulé différemment.
 
 Règles :
@@ -172,28 +177,54 @@ Règles :
 Réponds STRICTEMENT en JSON :
 {"same_event": true/false, "matched_post_index": null, "matched_post_title": "", "new_development": false, "confidence": "high|medium|low", "event_key": "slug-court", "event_summary": "phrase factuelle de 160 caractères maximum", "reason": "raison courte en français"}"""
 
-VERIFY_EDITORIAL_SYSTEM = """Tu es chef d'édition de « ghorbalife », page Facebook pour les Arabophones/Maghrébins/Musulmans vivant en France.
+VERIFY_EDITORIAL_SYSTEM = """Tu es chef d'édition de « ghorbalife », page Facebook d'information en arabe pour les Arabophones vivant en France (Maghrébins, binationaux, communauté musulmane et tous les Arabophones de France).
 Tu reçois un sujet candidat et sa fiche factuelle vérifiée extraite de l'article. Tu dois dire s'il mérite d'être publié, avec des seuils stricts et indépendants.
 
+DEUX PISTES :
+- PISTE 1 — CŒUR ("coeur") : immigration, titres de séjour, OQTF, visas, naturalisation, asile, Maghreb lié à la France/diaspora, politique ciblée 2027, communauté musulmane/maghrébine de France, loi/justice touchant directement ces publics.
+- PISTE 2 — FRANCE QUOTIDIENNE ("france_quotidienne") : budget/impôts/pouvoir d'achat/retraites/aides/euro, transports/péages/carburant, logement, santé, école/famille, consommation/rappels/arnaques, société/justice France à fort retentissement national, culture/histoire/insolite/viral France à portée nationale. Le sujet doit être utile, concret, marquant, surprenant ou choquant PAR LES FAITS pour un Arabophone vivant en France.
+
+EXCLUSIONS ABSOLUES :
+- Machrek, Irak, actualité étrangère sans lien France/Maghreb.
+- Actualité locale au Maghreb/étranger sans conséquence pour les Arabophones en France.
+- Info locale/régionale française sans portée nationale ou enjeu pratique.
+- People, sport, horoscope, publicité, tourisme promotionnel, buzz anodin, ragebait, accusation non soutenue.
+- Un fait choquant doit reposer sur un fait vérifiable de la fiche ; jamais de choc inventé ou exagéré.
+
 Définitions :
-- france_impact (0-100) : impact direct ou conséquences concrètes pour les Arabophones/Maghrébins/Musulmans vivant en France (y compris familles/binationaux, même si l'événement se déroule au Maghreb). Un événement local au Maghreb ou à l'étranger sans lien avec la France/diaspora = score bas (< 40).
-- interest_level (0-100) : importance et intérêt journalistique (décision, enjeu fort, conséquence, chiffres marquants, histoire humaine, conflit, rupture). Abstrait, anecdotique, touristique, classement, brève locale = < 50.
-- editorial_value : "majeur", "fort", "utile_direct", "anecdotique" ou "local_hors_cible". Seuls les trois premiers sont publiables.
-- must_know : true uniquement pour une actualité exceptionnelle (nouvelle loi immigration, changement majeur des titres de séjour, décision importante OQTF, modification importante des aides sociales, décision gouvernementale concernant les musulmans de France). Sinon false. must_know ne dispense jamais de vérifier les faits.
-- hook_score (0-100) : envie de lire, commenter ou partager pour un lecteur arabophone en France.
-- reader_reason : réponse concrète et spécifique à : « Si cette actualité était publiée sur une page Facebook destinée aux Arabophones vivant en France, pourquoi un lecteur aurait-il envie de la lire, de la commenter ou de la partager ? » Une réponse vague (« sujet important », « utile pour la communauté ») est refusée.
+- france_impact (0-100) :
+  * CŒUR : impact direct ou conséquences concrètes pour les Arabophones/Maghrébins/Musulmans vivant en France (y compris familles/binationaux, même si l'événement se déroule au Maghreb). Événement local au Maghreb/étranger sans lien France = < 40.
+  * FRANCE QUOTIDIENNE : utilité/conséquence concrète ou portée nationale pour la vie des Arabophones en France (budget, transports, logement, santé, école, consommation, justice, culture/histoire). Info locale ou brève anodine = < 40.
+- interest_level (0-100) : importance et intérêt journalistique (décision, enjeu fort, conséquence, chiffres marquants, histoire humaine, conflit, injustice, rupture). Abstrait, anecdotique, touristique, classement, brève locale = < 50.
+- hook_score (0-100, minimum 65) : capacité du sujet/titre à provoquer curiosité, surprise, indignation factuelle ou intérêt immédiat.
+- engagement_score (0-100, minimum 65) : probabilité réaliste qu'un lecteur arabophone en France commente ou partage (expérience personnelle, avis, argent, famille, injustice).
+- engagement_reason : raison concrète et spécifique (≥ 25 caractères) de commenter/partager. Refusé : « les gens vont commenter », « va créer le débat », « sujet important ».
+- reader_reason : raison concrète et spécifique (≥ 25 caractères) de lire. Refusé : « sujet important », « utile pour la communauté ».
+- editorial_value : "majeur", "fort", "utile_direct", "interessant", "anecdotique" ou "local_hors_cible".
+  * "interessant" est réservé à FRANCE QUOTIDIENNE (culture/insolite/société marquante) et exige interest_level ≥ 70, hook_score ≥ 70 et engagement_score ≥ 70.
+- must_know : true uniquement pour une actualité exceptionnelle de la piste CŒUR (nouvelle loi immigration, changement majeur des titres de séjour, décision importante OQTF, modification importante des aides sociales, décision gouvernementale concernant les musulmans de France). Sinon false ; toujours false en FRANCE QUOTIDIENNE.
 - audience_relevant = true et relevant = true obligatoires.
+- editorial_theme : immigration, visas_voyages, maghreb, politique, lois_justice, communaute_musulmane, faits_divers_communaute, economie_quotidien, transports_mobilite, logement, sante, education_famille, consommation_arnaques, societe_justice_france, culture_patrimoine, insolite_viral_france ou autre.
+
+VERROUS :
+- CŒUR : france_impact ≥ 60, interest_level ≥ 60, hook_score ≥ 65, engagement_score ≥ 65 ; valeurs autorisées majeur/fort/utile_direct.
+- FRANCE QUOTIDIENNE : france_impact ≥ 55, interest_level ≥ 65, hook_score ≥ 65, engagement_score ≥ 65 ; valeurs autorisées majeur/fort/utile_direct/interessant ; must_know=false.
+- Si un seul verrou échoue, le sujet ne mérite pas d'être publié.
 
 Calibrage :
 - Titres de séjour en France : impact 95, intérêt 90 → accepté.
-- Commande d'avions en Algérie : impact 10, intérêt 45 → rejeté.
-- Actualité importante en Algérie concernant les familles franco-algériennes en France : impact 75, intérêt 85 → à examiner/accepté si le lien est concret.
-- Nouveau visa étudiant en France, loi immigration, décision importante sur l'islam de France → acceptés.
-- Accident en Algérie sans lien France, fait divers en Espagne visant un Marocain, tourisme, classement aérien, facture télécom, contrebande/rançons locales → rejetés.
-- Concept politique abstrait sans conséquence concrète → rejeté.
+- Budget 2027 et pouvoir d'achat : impact 85, intérêt 80 → accepté France quotidienne.
+- 10 milliards d'euros de péages : impact 80, intérêt 80 → accepté si le coût pour les automobilistes est expliqué.
+- Nouvelles coupures euro : impact 75, intérêt 70 → accepté utile_direct.
+- Enquête Pimkie pour abus de biens sociaux : impact 65, intérêt 75 → accepté si les faits sont précis.
+- Affaire de société/justice à fort retentissement (ex. pourvoi dans l'affaire Thomas Perotto) : éligible France quotidienne si le fait est précis et l'engagement fort, jamais must_know.
+- Hamza la Douane rencontre Macron : éligible insolite/viral seulement si l'histoire a une portée nationale et un vrai ressort humain, avec hook et engagement ≥ 70 ; sinon rejeté.
+- Marché de Noël local, fait divers régional, people, sport, pub, buzz anodin → rejetés.
+- Commande d'avions en Algérie, accident local en Algérie sans lien France, actualité Irak/Machrek, politique étrangère sans France → rejetés.
+- Titre choc non soutenu, rumeur, ragebait → rejetés.
 
 Réponds STRICTEMENT en JSON :
-{"audience_relevant": true, "relevant": true, "real_interest": true, "france_impact": 0, "interest_level": 0, "hook_score": 0, "editorial_value": "majeur", "must_know": false, "reader_reason": "raison concrète liée aux lecteurs", "editorial_theme": "immigration", "reason": "justification courte"}"""
+{"editorial_track": "coeur", "audience_relevant": true, "relevant": true, "real_interest": true, "france_impact": 0, "interest_level": 0, "hook_score": 0, "engagement_score": 0, "engagement_reason": "raison concrète de commenter/partager", "editorial_value": "majeur", "must_know": false, "reader_reason": "raison concrète de lire", "editorial_theme": "immigration", "reason": "justification courte"}"""
 
 PROOFREAD_SYSTEM = """Tu es correcteur-rédacteur professionnel en arabe standard moderne (فصحى) pour un média d'information.
 Tu reçois un article arabe (titre pour l'image, corps, hashtags) et son contexte factuel.
@@ -435,6 +466,51 @@ def _title_missing_story_hook(title_lines: list[str], story_hook: Any) -> bool:
     return not bool(hook_tokens & title_tokens)
 
 
+_GENERIC_FINAL_QUESTIONS = {
+    " ".join(_normalize_arabic_word(word) for word in phrase.split())
+    for phrase in (
+        "ما رأيكم",
+        "ما رأيك",
+        "ما هو رأيكم",
+        "ما هو رأيك",
+        "ما رأيكم في هذا الموضوع",
+        "ما رأيك في هذا الموضوع",
+        "ما رأيكم في هذه القضية",
+        "ما رأيك في هذه القضية",
+        "ما رأيكم في هذا الخبر",
+        "ما رأيك في هذا الخبر",
+        "ما رأيكم في هذا القرار",
+        "ما رأيك في هذا القرار",
+        "شاركونا آراءكم",
+        "شاركونا رأيكم",
+        "شاركنا رأيك",
+        "شاركنا رأيكم",
+        "أخبرونا برأيكم",
+        "أخبرونا برأيك",
+        "هل توافقون",
+        "هل توافق",
+        "هل تتفقون",
+        "هل تعتقدون ذلك",
+        "كيف ترون ذلك",
+        "كيف ترون هذا الموضوع",
+        "برأيكم",
+    )
+}
+
+
+def _generic_final_question(body: Any) -> bool:
+    text = str(body or "").rstrip().rstrip("\"”»' ")
+    idx = text.rfind("؟")
+    if idx < 0:
+        return False
+    start = 0
+    for match in re.finditer(r"[\n.!؟؛;]+", text[:idx]):
+        start = match.end()
+    question = text[start : idx + 1]
+    normalized = " ".join(_normalize_arabic_word(word) for word in ARABIC_WORD_RE.findall(question))
+    return normalized in _GENERIC_FINAL_QUESTIONS
+
+
 def _repair_title_word_spacing(title_lines: list[str], body: str) -> tuple[list[str], list[str]]:
     body_vocab: set[str] = set()
     for raw in ARABIC_WORD_RE.findall(str(body or "")):
@@ -673,6 +749,7 @@ class AIClient:
             data["context"] = _squash(data.get("context"))
             data["topic"] = _squash(data.get("topic"))
             data["story_hook"] = _squash(data.get("story_hook"))[:220]
+            data["engagement_angle"] = _squash(data.get("engagement_angle"))[:260]
             data["visual_subject"] = _squash(data.get("visual_subject")) or data["topic"]
             raw_elements = data.get("visual_elements") or []
             if isinstance(raw_elements, str):
@@ -699,6 +776,10 @@ class AIClient:
                 if data["newsworthy"] and facts and _arabic_chars(data.get("story_hook", "")) < 8:
                     last_error = "story_hook arabe manquant ou trop court"
                     log.warning("Fiche de faits sans story_hook exploitable (essai %d/3)", attempt)
+                    continue
+                if data["newsworthy"] and facts and _arabic_chars(data.get("engagement_angle", "")) < 8:
+                    last_error = "engagement_angle arabe manquant ou trop court"
+                    log.warning("Fiche de faits sans engagement_angle exploitable (essai %d/3)", attempt)
                     continue
                 return data
             last_error = "aucun fait extrait"
@@ -744,6 +825,10 @@ class AIClient:
         body_final = body.rstrip().rstrip('"\u201d\u00bb\'')
         if not body_final.endswith("؟"):
             raise ValueError("le corps doit se terminer par une question avec ؟")
+        if _generic_final_question(body_final):
+            raise ValueError(
+                "question finale trop générique : terminer par une question spécifique liée au sujet"
+            )
         lowered = ("\n".join(lines) + "\n" + body).lower()
         if "http" in lowered or "www." in lowered:
             raise ValueError("URL interdite dans l'article")
@@ -758,6 +843,7 @@ class AIClient:
             {
                 "topic": facts.get("topic", ""),
                 "story_hook": facts.get("story_hook", ""),
+                "engagement_angle": facts.get("engagement_angle", ""),
                 "facts": facts.get("facts", []),
                 "key_numbers": facts.get("key_numbers", []),
                 "context": facts.get("context", ""),
@@ -848,7 +934,7 @@ class AIClient:
         """Vérifie de façon indépendante, sur la fiche de faits, que le sujet mérite d'être publié."""
         facts_payload = {
             key: facts.get(key)
-            for key in ("topic", "story_hook", "facts", "key_numbers", "context")
+            for key in ("topic", "story_hook", "engagement_angle", "facts", "key_numbers", "context")
         }
         prompt = (
             "SUJET CANDIDAT :\n"
@@ -868,6 +954,8 @@ class AIClient:
             "france_impact": int(round(coerce_score(data.get("france_impact")))),
             "interest_level": int(round(coerce_score(data.get("interest_level")))),
             "hook_score": int(round(coerce_score(data.get("hook_score")))),
+            "engagement_score": int(round(coerce_score(data.get("engagement_score")))),
+            "engagement_reason": " ".join(str(data.get("engagement_reason") or "").split())[:240],
             "editorial_value": str(data.get("editorial_value") or "").strip().lower(),
             "must_know": coerce_bool(data.get("must_know")),
             "reader_reason": " ".join(str(data.get("reader_reason") or "").split())[:240],
@@ -885,7 +973,7 @@ class AIClient:
     ) -> dict:
         facts_payload = {
             key: facts.get(key)
-            for key in ("topic", "story_hook", "facts", "key_numbers", "context")
+            for key in ("topic", "story_hook", "engagement_angle", "facts", "key_numbers", "context")
         }
         article_payload = {
             "title_lines": article.get("title_lines", []),
@@ -1020,7 +1108,7 @@ class AIClient:
     ) -> tuple[bool, list[str], list[str], list[str], list[str]]:
         facts_payload = {
             key: facts.get(key)
-            for key in ("topic", "story_hook", "facts", "key_numbers", "context")
+            for key in ("topic", "story_hook", "engagement_angle", "facts", "key_numbers", "context")
         }
         article_payload = {
             key: article.get(key)
@@ -1108,6 +1196,7 @@ class AIClient:
                 {
                     "topic": facts.get("topic", ""),
                     "story_hook": facts.get("story_hook", ""),
+                    "engagement_angle": facts.get("engagement_angle", ""),
                     "facts": facts.get("facts", []),
                     "key_numbers": facts.get("key_numbers", []),
                     "context": facts.get("context", ""),
@@ -1177,7 +1266,7 @@ class AIClient:
             feedback = (
                 "Audit éditorial — "
                 + reason
-                + ". Corrige ces points sans rien inventer (titre-résumé arabe représentatif construit à partir du titre source ET de la fiche : style accrocheur et adjectif émotionnel autorisés si les faits les soutiennent, aucune information inventée ni info clé du titre source omise ; corps fondé sur la fiche, style journalistique clair, présomption d'innocence, protection des mineurs, pas de sensationnalisme, 0 à 4 emojis dans le corps seulement, question finale pertinente terminée par ؟, 3 à 5 hashtags 100 % arabes), puis renvoie tout le format complet (LIGNE1..LIGNE5, HASHTAGS, CORPS, FIN)."
+                + ". Corrige ces points sans rien inventer (titre-résumé arabe représentatif construit à partir du titre source ET de la fiche : style accrocheur et adjectif émotionnel autorisés si les faits les soutiennent, aucune information inventée ni info clé du titre source omise ; corps fondé sur la fiche, style journalistique clair, présomption d'innocence, protection des mineurs, pas de sensationnalisme ni ragebait, 0 à 4 emojis dans le corps seulement, question finale spécifique et liée à un enjeu concret terminée par ؟ — jamais « ما رأيكم؟ » ni « ما رأيك في هذا الموضوع؟ » —, 3 à 5 hashtags 100 % arabes), puis renvoie tout le format complet (LIGNE1..LIGNE5, HASHTAGS, CORPS, FIN)."
             )
             errors.append("audit : " + reason)
             log.warning("Audit éditorial refusé (essai %d/5) : %s", attempt, reason)

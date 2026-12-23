@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from . import editorial
 from .outlets import outlet_label
 from .sources import SourceItem
-from .state import recent_categories, recent_sources, recent_titles
+from .state import recent_categories, recent_sources, recent_titles, recent_tracks
 
 log = logging.getLogger(__name__)
 
@@ -28,74 +28,85 @@ STOPWORDS = {
     "quelles", "voici", "voila", "selon", "face", "tout", "rien",
 }
 
-SELECTION_SYSTEM = """Tu es rédacteur en chef de « ghorbalife », page Facebook d'information pour la communauté maghrébine et musulmane arabophone vivant en France.
-Tu dois classer les sujets candidats pour choisir celui à publier maintenant, à partir des articles fournis.
+SELECTION_SYSTEM = """Tu es rédacteur en chef de « ghorbalife », page Facebook d'information en arabe destinée aux Arabophones vivant en France (Maghrébins, binationaux, communauté musulmane et tous les Arabophones de France).
+Tu dois classer les sujets candidats pour choisir celui à publier maintenant, à partir des articles fournis. Un bon sujet doit être utile, surprenant, marquant ou choquant PAR LES FAITS, et donner une envie réelle de commenter ou partager.
 
-PÉRIMÈTRE STRICT : Algérie, Maroc, Tunisie, diaspora maghrébine en France et communauté musulmane de France.
+DEUX PISTES ÉDITORIALES :
+PISTE 1 — CŒUR (priorité) :
+- Immigration et droits : lois immigration, titres de séjour, cartes de résident, OQTF, naturalisation, asile, régularisation, sans-papiers, regroupement familial, ANEF, préfectures, expulsion, rétention.
+- Visas et voyages France ↔ Algérie/Maroc/Tunisie : visas, rendez-vous consulaires, consulats, ambassades, passeports, frontières, MRE, diaspora.
+- Politique française ciblée : présidentielle 2027, Jean-Luc Mélenchon, Marine Le Pen, RN, LFI, gouvernement, Assemblée nationale, Sénat, Conseil constitutionnel.
+- Lois et justice impactant directement les étrangers, immigrés, binationaux, Maghrébins ou musulmans de France.
+- Communauté musulmane/maghrébine de France : mosquées, laïcité, islam de France, voile, halal, islamophobie, discriminations visant cette communauté, faits divers en France la concernant directement.
+- Une actualité au Maghreb n'est acceptée que si elle touche directement les familles, binationaux ou ressortissants vivant en France.
+
+PISTE 2 — FRANCE QUOTIDIENNE :
+- Argent et budget : budget 2027, impôts, pouvoir d'achat, retraites, salaires, aides sociales, inflation, prix, banque, euro, factures.
+- Transports et mobilité : péages, autoroutes, trains, carburant, permis, contrôles, sécurité routière.
+- Logement, santé, école/famille, travail, consommation, rappels de produits, fraudes et arnaques.
+- Société et justice française à fort retentissement national (grandes affaires, procès, enquêtes, décisions de justice, faits de société).
+- Culture, histoire, patrimoine, insolite/viral France à portée nationale ou avec une histoire forte.
+- Ces sujets sont valables même sans lien communautaire direct : il faut qu'ils soient utiles, concrets, marquants ou surprenants pour un Arabophone vivant en France.
+
+REFUS CATÉGORIQUE :
 - Ne retiens JAMAIS le Machrek, l'Irak ni une actualité étrangère sans lien direct avec la France ou le Maghreb.
-- Ne retiens pas la vie quotidienne française générale si elle ne touche pas directement cette communauté.
-- Une actualité qui se déroule au Maghreb n'est PAS rejetée automatiquement : si elle touche directement les familles, binationaux ou ressortissants vivant en France, elle peut être pertinente et importante.
-- À l'inverse, une actualité locale au Maghreb sans conséquence pour les Arabophones vivant en France est hors cible.
-
-THÈMES CŒUR :
-1. Immigration et droits : lois immigration, titres de séjour, cartes de résident, OQTF, naturalisation, asile, régularisation, sans-papiers, regroupement familial, ANEF, préfectures, expulsion, rétention.
-2. Visas et voyages France ↔ Algérie/Maroc/Tunisie : visas, rendez-vous consulaires, consulats, ambassades, passeports, frontières, MRE, diaspora.
-3. Politique française : présidentielle 2027, Jean-Luc Mélenchon, Marine Le Pen, RN, LFI, gouvernement, Assemblée nationale, Sénat, Conseil constitutionnel.
-4. Lois et justice impactant directement les étrangers, immigrés, binationaux, Maghrébins ou musulmans de France.
-5. Faits divers, sécurité et justice concernant directement la communauté maghrébine, arabe ou musulmane EN FRANCE (pas un fait divers au Maghreb ou en Espagne sans lien direct avec la France).
-6. Communauté musulmane de France : mosquées, laïcité, islam de France, voile, halal, discriminations, islamophobie.
+- Refuse l'actualité locale au Maghreb ou en Espagne sans conséquence pour les Arabophones vivant en France.
+- Refuse les infos locales/régionales françaises sans portée nationale ou enjeu pratique (simple marché de Noël, fête locale, petit fait divers local).
+- Refuse people, sport, horoscope, publicité, tourisme promotionnel, classements, brèves anodines, concepts abstraits.
+- Refuse le sensationnalisme inventé, les rumeurs, le ragebait, les accusations non soutenues et les appels artificiels à la polémique.
 
 GRILLE DE NOTATION /100 :
-- Impact direct et conséquences concrètes sur la vie des Arabophones/Maghrébins/Musulmans vivant en France : 30 points
-- Importance et intérêt journalistique (décision, enjeu, conséquence, chiffres marquants, histoire humaine forte, conflit, rupture) : 25 points
-- Chaleur du sujet : fraîcheur, nombre de médias qui le couvrent (champ "mentions"), présence Google News : 20 points
-- Enjeu politique, légal ou institutionnel pour la communauté : 15 points
-- Originalité par rapport aux derniers posts et équilibre des thèmes : 10 points
+- Impact/utilité concrète ou portée nationale pour les Arabophones vivant en France : 25 points
+- Intérêt/intensité du fait : curieux, surprenant, injuste, révoltant ou important par les faits : 25 points
+- Potentiel d'engagement : raison réaliste de commenter ou partager (expérience vécue, avis, argent, famille, injustice à réagir) : 25 points
+- Chaleur de l'actualité (fraîcheur, mentions, présence Google News) : 15 points
+- Originalité et équilibre par rapport aux derniers posts : 10 points
 
 CALIBRAGE DU SCORE :
-- 65 à 100 : sujet majeur/fort pour la communauté, priorité.
-- 60 à 64 : sujet pertinent mais moins chaud.
-- 55 à 59 : intérêt réel et vérifiable uniquement.
+- 65 à 100 : sujet fort, priorité.
+- 60 à 64 : sujet pertinent et publiable.
+- 55 à 59 : seulement si intérêt réel et vérifiable (jamais pour un sujet choquant artificiel).
 - Moins de 55 : à écarter.
 
 CHAMPS OBLIGATOIRES POUR CHAQUE SUJET :
-- audience_relevant : true seulement si le sujet intéresse directement les Arabophones/Maghrébins/Musulmans vivant en France.
-- relevant : true seulement si le sujet appartient au périmètre strict et aux thèmes cœur.
-- real_interest : true si l'information est réelle, précise et vérifiable ; false pour rumeur, buzz, people, pub, contenu anodin.
-- france_impact (0-100) : impact direct ou conséquences concrètes pour les Arabophones/Maghrébins/Musulmans vivant en France, y compris via leurs familles/binationaux, même si l'événement se déroule au Maghreb. Un événement local au Maghreb sans lien avec la France ou la diaspora = score bas (< 40).
-- interest_level (0-100) : importance et intérêt journalistique (enjeu fort, décision, conséquence, chiffres marquants, histoire humaine, conflit, rupture). Une actualité abstraite, anecdotique, touristique, un classement ou une brève locale = score bas (< 50).
-- editorial_value : une valeur exacte parmi ["majeur", "fort", "utile_direct", "anecdotique", "local_hors_cible"]. Seuls "majeur", "fort" et "utile_direct" sont publiables.
-- must_know : true UNIQUEMENT pour une actualité exceptionnelle : nouvelle loi immigration, changement majeur des titres de séjour, décision importante OQTF, modification importante des aides sociales, décision gouvernementale concernant les musulmans de France. Sinon false.
-- hook_score (0-100) : force de l'envie de lire, commenter ou partager pour un lecteur arabophone en France.
-- reader_reason : réponse concrète et spécifique (pas générique) à la question : « Si cette actualité était publiée sur une page Facebook destinée aux Arabophones vivant en France, pourquoi un lecteur aurait-il envie de la lire, de la commenter ou de la partager ? » Une réponse vague comme « sujet important » ou « utile pour la communauté » est refusée.
-- editorial_theme : une valeur exacte parmi ["immigration", "visas_voyages", "maghreb", "politique", "lois_justice", "communaute_musulmane", "faits_divers_communaute", "autre"].
+- audience_relevant : true seulement si le sujet intéresse, aide ou marque fortement un Arabophone vivant en France (pas seulement un lien communautaire direct).
+- relevant : true seulement si le sujet appartient à la PISTE 1 ou à la PISTE 2.
+- real_interest : true si l'information est réelle, précise et vérifiable ; false pour rumeur, buzz anodin, people, pub.
+- france_impact (0-100) : impact direct/utilité/conséquence concrète ou portée nationale en France. Événement local au Maghreb/étranger sans lien France = < 40.
+- interest_level (0-100) : importance et intérêt journalistique (enjeu, décision, conséquence, chiffres, histoire humaine, injustice, rupture). Abstrait, anecdotique, touristique, classement ou brève locale = < 50.
+- hook_score (0-100, minimum 65) : capacité du titre/angle à susciter curiosité, surprise, indignation factuelle ou intérêt immédiat.
+- engagement_score (0-100, minimum 65) : probabilité réaliste qu'un lecteur arabophone en France commente ou partage (expérience personnelle, avis, utilité à transmettre, injustice à dénoncer).
+- engagement_reason : raison CONCRÈTE et spécifique (≥ 25 caractères) pour laquelle les lecteurs vont commenter ou partager. Interdit : « les gens vont commenter », « sujet important », « va créer le débat ».
+- reader_reason : raison CONCRÈTE pour laquelle un lecteur voudra lire (≥ 25 caractères), pas générique.
+- editorial_value : parmi ["majeur", "fort", "utile_direct", "interessant", "anecdotique", "local_hors_cible"]. "interessant" est réservé à la piste FRANCE QUOTIDIENNE (culture/insolite/société marquante) et exige interest_level ≥ 70, hook_score ≥ 70 et engagement_score ≥ 70.
+- must_know : true UNIQUEMENT pour une actualité exceptionnelle de la PISTE 1 (nouvelle loi immigration, changement majeur des titres de séjour, décision importante OQTF, modification importante des aides sociales, décision gouvernementale concernant les musulmans de France). Sinon false. must_know ne dispense jamais des contrôle des faits.
+- editorial_track : "coeur" ou "france_quotidienne".
+- editorial_theme : une valeur exacte parmi ["immigration", "visas_voyages", "maghreb", "politique", "lois_justice", "communaute_musulmane", "faits_divers_communaute", "economie_quotidien", "transports_mobilite", "logement", "sante", "education_famille", "consommation_arnaques", "societe_justice_france", "culture_patrimoine", "insolite_viral_france", "autre"].
 
 VERROUS OBLIGATOIRES :
-- audience_relevant = true ET relevant = true ;
-- france_impact >= 60 ;
-- interest_level >= 60 ;
-- hook_score >= 60 ;
-- editorial_value dans ["majeur", "fort", "utile_direct"].
-Si UN SEUL de ces verrous échoue, le sujet est REJETÉ quel que soit son score et tu dois le noter sous 55.
+- audience_relevant = true ET relevant = true.
+- PISTE CŒUR : france_impact ≥ 60, interest_level ≥ 60, hook_score ≥ 65, engagement_score ≥ 65 ; editorial_value dans ["majeur", "fort", "utile_direct"].
+- PISTE FRANCE QUOTIDIENNE : france_impact ≥ 55, interest_level ≥ 65, hook_score ≥ 65, engagement_score ≥ 65 ; editorial_value dans ["majeur", "fort", "utile_direct", "interessant"] ; must_know = false.
+- engagement_reason et reader_reason concrètes et spécifiques.
+Si UN SEUL verrou échoue, le sujet est REJETÉ quel que soit son score.
 
 EXEMPLES DE CALIBRAGE :
-- Nouvelle mesure sur les titres de séjour en France : impact 95, intérêt 90 → accepté.
-- Commande de nouveaux avions en Algérie : impact 10, intérêt 45 → rejeté.
-- Actualité importante en Algérie concernant les familles franco-algériennes en France : impact 75, intérêt 85 → à examiner/accepté si le lien est concret.
-- Un nouveau visa étudiant en France, une nouvelle loi immigration, une décision importante sur l'islam de France → acceptés.
-- Accident en Algérie sans lien avec la France, fait divers en Espagne visant un Marocain, tourisme, classement de compagnie aérienne, facture télécom, contrebande/rançonne locale → rejetés.
-- Événement politique abstrait sans conséquence concrète en France → rejeté ou très bas.
-
-À REFUSER OU NOTER SOUS 55 :
-- actualités hors cible (soldes, commerce/consommation générale, BCE/économie générale, cyberattaque générique, people, sport, météo, insolite, horoscopes, publicité) ;
-- actualités étrangères sans lien avec la France/le Maghreb (Jordanie, Serbie, Islande, Machrek, Irak…) ;
-- tourisme, aéroports, commandes d'avions, classements de compagnies, anecdotes télécom, contrebande/rançons locales, faits divers au Maghreb ou en Espagne sans lien France ;
-- rumeurs, buzz, contenus anodins, sujets déjà traités récemment (y compris même événement reformulé par un autre média) ;
-- résumés fourre-tout.
+- Nouvelle mesure sur les titres de séjour en France : PISTE 1, impact 95, intérêt 90, hook 85, engagement 85 → accepté, must_know possible.
+- Budget 2027 : ce qui change pour votre pouvoir d'achat : PISTE 2, impact 85, intérêt 80, hook 75, engagement 80 → accepté utile_direct.
+- 10 milliards d'euros de péages : où va l'argent ? : PISTE 2, impact 80, intérêt 80, hook 80, engagement 85 → accepté.
+- Nouvelles coupures euro avec les bâtiments de l'UE : PISTE 2, impact 75, intérêt 70, hook 70, engagement 70 → accepté utile_direct.
+- Enquête pour abus de biens sociaux chez Pimkie : PISTE 2, impact 65, intérêt 75, hook 75, engagement 75 → accepté fort ou interessant.
+- Affaire Thomas Perotto : pourvoi devant la Cour de cassation, procès des accusés : PISTE 2 société/justice si les faits sont précis ; intérêt élevé, engagement élevé, jamais must_know.
+- Hamza la Douane rencontre Macron aux Champs-Élysées : PISTE 2 insolite/viral seulement si l'histoire a une portée nationale et un vrai ressort humain ; hook et engagement ≥ 70 ; sinon rejeté comme buzz anodin.
+- Commande d'avions en Algérie, tourisme, classement de compagnies, facture télécom locale, contrebande/rançons locales : REJETÉS.
+- Accident local en Algérie sans lien France, actualité au Maghreb sans diaspora, Irak/Machrek/politique étrangère : REJETÉS.
+- Marché de Noël local, petite fête régionale, fait divers local sans portée nationale : REJETÉS.
+- People, sport, horoscope, publicité, rumeur, titre choc non soutenu ou ragebait : REJETÉS.
+- Actualité choquante mais fondée sur un fait vérifiable (injustice, décision absurde, abus, contraste fort) : acceptée si les seuils et l'engagement sont atteints.
 
 Réponds STRICTEMENT en JSON :
-{"top": [{"id": "c1", "score": 0, "category": "une catégorie courte en français", "audience_relevant": true, "relevant": true, "real_interest": true, "france_impact": 0, "interest_level": 0, "hook_score": 0, "editorial_value": "majeur", "must_know": false, "reader_reason": "raison concrète liée aux lecteurs", "editorial_theme": "immigration", "reason": "justification courte"}]}
-Classe uniquement les 8 meilleurs candidats, du meilleur au moins bon. N'invente aucun id."""
+{"top": [{"id": "c1", "score": 0, "category": "catégorie courte en français", "editorial_track": "coeur", "audience_relevant": true, "relevant": true, "real_interest": true, "france_impact": 0, "interest_level": 0, "hook_score": 0, "engagement_score": 0, "engagement_reason": "raison concrète de commenter/partager", "editorial_value": "majeur", "must_know": false, "reader_reason": "raison concrète de lire", "editorial_theme": "immigration", "reason": "justification courte"}]}
+Classe jusqu'à 8 meilleurs candidats de la PISTE CŒUR et jusqu'à 8 meilleurs de la PISTE FRANCE QUOTIDIENNE (16 maximum au total), du meilleur au moins bon, en respectant les deux pistes. N'invente aucun id."""
 
 
 @dataclass
@@ -113,10 +124,13 @@ class Selection:
     rank_score: float = 0.0
     audience_relevant: bool = False
     editorial_theme: str = ""
+    editorial_track: str = ""
     themes: list[str] = field(default_factory=list)
     france_impact: float = 0.0
     interest_level: float = 0.0
     hook_score: float = 0.0
+    engagement_score: float = 0.0
+    engagement_reason: str = ""
     editorial_value: str = ""
     must_know: bool = False
     reader_reason: str = ""
@@ -220,9 +234,9 @@ def choose_topics(
     source_cooldown_posts = int(selection_cfg.get("source_cooldown_posts", 5))
     rotation_margin = float(selection_cfg.get("rotation_score_margin", 8))
     editorial_cfg = cfg.get("editorial") or {}
-    strict_audience = bool(editorial_cfg.get("strict_audience", True))
-    thematic_quota = max(1, int(editorial_cfg.get("thematic_pool_quota", 20)))
-    min_thematic = max(1, int(editorial_cfg.get("min_thematic_candidates", 8)))
+    core_quota = max(1, int(editorial_cfg.get("core_pool_quota", 12)))
+    daily_quota = max(1, int(editorial_cfg.get("daily_pool_quota", 12)))
+    balance_window = max(1, int(editorial_cfg.get("track_balance_window_posts", 10)))
 
     posted = {str(entry.get("article_url")) for entry in entries if entry.get("article_url")}
     candidates = [item for item in items if _is_candidate(item, now, fresh_hours, posted)]
@@ -249,33 +263,52 @@ def choose_topics(
 
     for item in candidates:
         item._themes = editorial.match_themes(item.title, item.summary)  # type: ignore[attr-defined]
+        item._track = editorial.match_track(getattr(item, "_themes", []))  # type: ignore[attr-defined]
 
     candidates.sort(
         key=lambda item: (getattr(item, "_mentions", 1.0), item.published_at or datetime.min.replace(tzinfo=timezone.utc)),
         reverse=True,
     )
-    thematic = [item for item in candidates if editorial.is_core_themes(getattr(item, "_themes", []))]
-    non_thematic = [item for item in candidates if not editorial.is_core_themes(getattr(item, "_themes", []))]
-    thematic_sorted = sorted(
-        thematic,
+    core_items = [item for item in candidates if getattr(item, "_track", "") == editorial.TRACK_CORE]
+    daily_items = [item for item in candidates if getattr(item, "_track", "") == editorial.TRACK_DAILY]
+    min_dt = datetime.min.replace(tzinfo=timezone.utc)
+    core_sorted = sorted(
+        core_items,
         key=lambda item: (
             editorial.theme_priority(getattr(item, "_themes", [])),
             getattr(item, "_mentions", 1.0),
-            item.published_at or datetime.min.replace(tzinfo=timezone.utc),
+            item.published_at or min_dt,
+        ),
+        reverse=True,
+    )
+    daily_sorted = sorted(
+        daily_items,
+        key=lambda item: (
+            editorial.theme_priority(getattr(item, "_themes", [])),
+            getattr(item, "_mentions", 1.0),
+            item.published_at or min_dt,
         ),
         reverse=True,
     )
     log.info(
-        "Sélection : %d candidat(s) cœur de cible Maghreb/immigration/visas/communauté sur %d dans la fenêtre",
-        len(thematic),
+        "Sélection : %d candidat(s) CŒUR et %d FRANCE QUOTIDIENNE sur %d dans la fenêtre (hors piste : %d)",
+        len(core_sorted),
+        len(daily_sorted),
         len(candidates),
+        len(candidates) - len(core_sorted) - len(daily_sorted),
     )
-    if strict_audience and len(thematic) >= min_thematic:
-        ordered_source = thematic_sorted
-    elif strict_audience:
-        ordered_source = thematic_sorted + non_thematic
-    else:
-        ordered_source = thematic_sorted[:thematic_quota] + non_thematic + thematic_sorted[thematic_quota:]
+    if not core_sorted and not daily_sorted:
+        log.info("Sélection : aucun candidat reconnu dans les deux pistes éditoriales.")
+        return []
+    core_pick = core_sorted[:core_quota]
+    daily_pick = daily_sorted[:daily_quota]
+    missing_core = max(0, core_quota - len(core_pick))
+    missing_daily = max(0, daily_quota - len(daily_pick))
+    if missing_core:
+        daily_pick = daily_sorted[: min(len(daily_sorted), daily_quota + missing_core)]
+    if missing_daily:
+        core_pick = core_sorted[: min(len(core_sorted), core_quota + missing_daily)]
+    ordered_source = core_pick + daily_pick
 
     if max_per_source > 0:
         groups: dict[str, list[SourceItem]] = {}
@@ -305,11 +338,12 @@ def choose_topics(
     else:
         candidates = ordered_source[:limit]
     log.info(
-        "Sélection : %d candidat(s) retenus pour l'IA (%d média(x) distinct(s), max %d par média, %d cœur de cible)",
+        "Sélection : %d candidat(s) retenus pour l'IA (%d média(x) distinct(s), max %d par média, %d CŒUR, %d FRANCE QUOTIDIENNE)",
         len(candidates),
         len({outlet_label(item.source) for item in candidates}),
         max_per_source,
-        sum(1 for item in candidates if editorial.is_core_themes(getattr(item, "_themes", []))),
+        sum(1 for item in candidates if getattr(item, "_track", "") == editorial.TRACK_CORE),
+        sum(1 for item in candidates if getattr(item, "_track", "") == editorial.TRACK_DAILY),
     )
 
     payload = []
@@ -319,6 +353,7 @@ def choose_topics(
             {
                 "id": f"c{index}",
                 "source": item.source,
+                "piste": getattr(item, "_track", ""),
                 "age_h": age_hours,
                 "mentions": getattr(item, "_mentions", 1.0),
                 "google": getattr(item, "_google", 0),
@@ -330,6 +365,24 @@ def choose_topics(
 
     recent_topics = recent_titles(entries, limit=prompt_recent)
     recent_cats = recent_categories(entries, limit=5)
+    track_history = recent_tracks(entries, limit=balance_window)
+    core_recent = sum(1 for track in track_history if track == editorial.TRACK_CORE)
+    daily_recent = sum(1 for track in track_history if track == editorial.TRACK_DAILY)
+    if core_recent < daily_recent:
+        preferred_track = editorial.TRACK_CORE
+    elif daily_recent < core_recent:
+        preferred_track = editorial.TRACK_DAILY
+    elif track_history:
+        preferred_track = editorial.TRACK_DAILY if track_history[0] == editorial.TRACK_CORE else editorial.TRACK_CORE
+    else:
+        preferred_track = editorial.TRACK_CORE
+    log.info(
+        "Sélection : équilibre 50/50 sur les %d derniers posts (%d CŒUR, %d FRANCE QUOTIDIENNE) → piste prioritaire = %s",
+        len(track_history),
+        core_recent,
+        daily_recent,
+        preferred_track,
+    )
     unique_google = []
     seen_g = set()
     for title in google_titles:
@@ -346,14 +399,17 @@ def choose_topics(
         + json.dumps(recent_topics, ensure_ascii=False)
         + "\nDernières rubriques publiées : "
         + json.dumps(recent_cats, ensure_ascii=False)
+        + "\n\nÉquilibre récent : "
+        + f"{core_recent} CŒUR / {daily_recent} FRANCE QUOTIDIENNE sur les {len(track_history)} derniers posts"
+        + f" — piste prioritaire pour ce créneau : {preferred_track}."
         + "\n\nTitres Google News France du moment (signal de chaleur) :\n"
         + "\n".join(f"- {title}" for title in unique_google)
         + "\n\nArticles candidats :\n"
         + json.dumps(payload, ensure_ascii=False, indent=1)
-        + "\n\nClasse les candidats selon la grille, le calibrage et les verrous obligatoires, avec audience_relevant, relevant, real_interest, france_impact, interest_level, hook_score, editorial_value, must_know, reader_reason et editorial_theme. "
-        "Rappel : cible stricte Maghreb/immigration/visas/lois/politique ciblée/communauté maghrébine et musulmane en France ; "
-        "tout sujet hors cible doit avoir relevant=false, audience_relevant=false et un score bas ; pas de répétition des derniers sujets. "
-        "Un lecteur arabophone en France doit avoir une raison concrète de lire, commenter ou partager (hook_score >= 60, reader_reason précise)."
+        + "\n\nClasse les candidats selon les deux pistes, la grille, le calibrage et les verrous obligatoires, avec editorial_track, audience_relevant, relevant, real_interest, france_impact, interest_level, hook_score, engagement_score, engagement_reason, editorial_value, must_know, reader_reason et editorial_theme. "
+        "Retourne jusqu'à 8 meilleurs candidats CŒUR et 8 meilleurs FRANCE QUOTIDIENNE (16 maximum), même si une piste semble moins forte. "
+        "Tout sujet hors des deux pistes (Machrek/Irak, actualité locale au Maghreb/à l'étranger sans lien France, people/sport/pub, ragebait) doit avoir relevant=false, audience_relevant=false et un score bas. "
+        "Chaque sujet retenu doit être utile, surprenant, marquant ou choquant PAR LES FAITS et avoir une raison concrète de faire lire, commenter ou partager (hook_score >= 65, engagement_score >= 65, engagement_reason et reader_reason précises)."
     )
 
     data = ai_client.complete_json(SELECTION_SYSTEM, prompt, temperature=0.2)
@@ -376,7 +432,7 @@ def choose_topics(
             score = 0.0
         scored.append((score, candidate, entry))
 
-    # Filtre : verrous éditoriaux stricts + seuils hybrides + doublon lexical
+    # Filtre : verrous éditoriaux stricts (par piste) + seuils hybrides + doublon lexical
     eligible_rows: list[dict] = []
     for score, candidate, entry in scored:
         audience_relevant = editorial.coerce_bool(entry.get("audience_relevant"))
@@ -385,28 +441,43 @@ def choose_topics(
         france_impact = editorial.coerce_score(entry.get("france_impact"))
         interest_level = editorial.coerce_score(entry.get("interest_level"))
         hook_score = editorial.coerce_score(entry.get("hook_score"))
+        engagement_score = editorial.coerce_score(entry.get("engagement_score"))
+        engagement_reason = " ".join(str(entry.get("engagement_reason") or "").split())[:240]
         editorial_value = str(entry.get("editorial_value") or "").strip().lower()
         must_know = editorial.coerce_bool(entry.get("must_know"))
         reader_reason = " ".join(str(entry.get("reader_reason") or "").split())[:240]
+        local_themes = list(getattr(candidate, "_themes", []))
+        track = getattr(candidate, "_track", "") or editorial.match_track(local_themes)
+        track = editorial.normalize_track(track) or editorial.normalize_track(entry.get("editorial_track"))
+        if not track:
+            log.info("Sélection : [%.0f/100] écarté (piste inconnue) — %s", score, candidate.title[:80])
+            continue
         gate_payload = {
+            "editorial_track": track,
             "audience_relevant": audience_relevant,
             "relevant": relevant,
             "france_impact": france_impact,
             "interest_level": interest_level,
             "hook_score": hook_score,
+            "engagement_score": engagement_score,
+            "engagement_reason": engagement_reason,
             "editorial_value": editorial_value,
             "reader_reason": reader_reason,
         }
-        failures = editorial.evaluation_failures(gate_payload, editorial_cfg)
+        failures = editorial.evaluation_failures(gate_payload, editorial_cfg, track=track)
+        if must_know and track != editorial.TRACK_CORE:
+            failures.append("must_know=true interdit pour france_quotidienne")
         if failures:
             log.info(
-                "Sélection : [%.0f/100] écarté (verrous éditoriaux : %s) — %s | impact=%.0f intérêt=%.0f hook=%.0f valeur=%s",
+                "Sélection : [%.0f/100] écarté (verrous éditoriaux %s : %s) — %s | impact=%.0f intérêt=%.0f hook=%.0f engagement=%.0f valeur=%s",
                 score,
+                track,
                 " ; ".join(failures),
                 candidate.title[:80],
                 france_impact,
                 interest_level,
                 hook_score,
+                engagement_score,
                 editorial_value or "?",
             )
             continue
@@ -440,12 +511,15 @@ def choose_topics(
                 "candidate": candidate,
                 "entry": entry,
                 "band": band,
+                "editorial_track": track,
                 "audience_relevant": audience_relevant,
                 "relevant": relevant,
                 "real_interest": real_interest,
                 "france_impact": france_impact,
                 "interest_level": interest_level,
                 "hook_score": hook_score,
+                "engagement_score": engagement_score,
+                "engagement_reason": engagement_reason,
                 "editorial_value": editorial_value,
                 "must_know": must_know,
                 "reader_reason": reader_reason,
@@ -475,15 +549,21 @@ def choose_topics(
             row["candidate"].published_at or min_dt,
         )
 
-    # Rotation : palier must_know prioritaire, puis 1 média distinct par slot,
-    # préférence média frais uniquement si son score est à <= rotation_margin du meilleur cooldown.
+    # Rotation : palier must_know prioritaire, puis piste prioritaire (équilibre 50/50),
+    # 1 média distinct par slot, préférence média frais si son score est à <= rotation_margin du meilleur cooldown.
     ordered_rows: list[dict] = []
     remaining_rows = list(eligible_rows)
     selected_media: set[str] = set()
     use_must_priority = bool(editorial_cfg.get("must_know_priority", True))
     while remaining_rows and len(ordered_rows) < max_eligible:
         must_rows = [row for row in remaining_rows if row["must_know"]] if use_must_priority else []
-        tier_rows = must_rows if must_rows else remaining_rows
+        if must_rows:
+            tier_rows = must_rows
+        else:
+            preferred_rows = [
+                row for row in remaining_rows if row["editorial_track"] == preferred_track
+            ]
+            tier_rows = preferred_rows or remaining_rows
         unseen_rows = [
             row
             for row in tier_rows
@@ -508,13 +588,15 @@ def choose_topics(
         selected_media.add(outlet_label(chosen["candidate"].source))
 
     log.info(
-        "Sélection : ordre des essais (rotation %.0f pts, cooldown %d posts = %s) = %s",
+        "Sélection : ordre des essais (piste prioritaire=%s, rotation %.0f pts, cooldown %d posts = %s) = %s",
+        preferred_track,
         rotation_margin,
         source_cooldown_posts,
         ",".join(sorted(cooldown_media)) or "aucun",
         " > ".join(
-            "{source}({score:.0f}{mk}{fresh})".format(
+            "{source}[{track}]({score:.0f}{mk}{fresh})".format(
                 source=outlet_label(row["candidate"].source),
+                track=row["editorial_track"],
                 score=row["score"],
                 mk="/MK" if row["must_know"] else "",
                 fresh="/frais" if row["fresh"] else "/cooldown",
@@ -531,6 +613,15 @@ def choose_topics(
         "lois_justice",
         "communaute_musulmane",
         "faits_divers_communaute",
+        "economie_quotidien",
+        "transports_mobilite",
+        "logement",
+        "sante",
+        "education_famille",
+        "consommation_arnaques",
+        "societe_justice_france",
+        "culture_patrimoine",
+        "insolite_viral_france",
         "autre",
     }
 
@@ -542,7 +633,7 @@ def choose_topics(
             if item in allowed_themes:
                 return item
             if item == "faits_divers":
-                return "faits_divers_communaute"
+                return "societe_justice_france"
         return "autre"
 
     results: list[Selection] = []
@@ -557,6 +648,7 @@ def choose_topics(
         category = str(entry.get("category") or "autre").strip().lower()[:40] or "autre"
         local_themes = list(getattr(candidate, "_themes", []))
         theme = _normalize_theme(entry.get("editorial_theme"), local_themes)
+        track = row["editorial_track"]
         reason = " ".join(str(entry.get("reason") or "").split())[:240]
         selection = Selection(
             item=candidate,
@@ -572,19 +664,23 @@ def choose_topics(
             rank_score=score,
             audience_relevant=audience_relevant,
             editorial_theme=theme,
+            editorial_track=track,
             themes=local_themes,
             france_impact=float(row["france_impact"]),
             interest_level=float(row["interest_level"]),
             hook_score=float(row["hook_score"]),
+            engagement_score=float(row["engagement_score"]),
+            engagement_reason=str(row["engagement_reason"]),
             editorial_value=str(row["editorial_value"]),
             must_know=bool(row["must_know"]),
             reader_reason=str(row["reader_reason"]),
         )
         results.append(selection)
         log.info(
-            "Sélection : candidat éligible [%.0f/100 · %s · %s] %s — %s (%s, impact=%.0f, intérêt=%.0f, hook=%.0f, valeur=%s, must_know=%s, %s, mentions=%.1f, Google=%d, thèmes=%s)",
+            "Sélection : candidat éligible [%.0f/100 · %s · %s · %s] %s — %s (%s, impact=%.0f, intérêt=%.0f, hook=%.0f, engagement=%.0f, valeur=%s, must_know=%s, %s, mentions=%.1f, Google=%d, thèmes=%s)",
             score,
             band,
+            track,
             theme,
             candidate.title[:90],
             outlet_label(candidate.source),
@@ -592,6 +688,7 @@ def choose_topics(
             selection.france_impact,
             selection.interest_level,
             selection.hook_score,
+            selection.engagement_score,
             selection.editorial_value,
             "oui" if selection.must_know else "non",
             "frais" if row["fresh"] else "cooldown",

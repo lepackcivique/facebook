@@ -122,6 +122,7 @@ def recent_published_posts(
             "event_key",
             "event_summary",
             "editorial_theme",
+            "editorial_track",
         ):
             value = entry.get(key)
             if value:
@@ -144,6 +145,46 @@ def recent_sources(entries: list[dict], limit: int = 5) -> list[str]:
         if len(sources) >= limit:
             break
     return sources
+
+
+def recent_tracks(entries: list[dict], limit: int = 10) -> list[str]:
+    """Retourne les pistes éditoriales des derniers posts publiés (plus récent d'abord)."""
+    legacy_core_themes = {
+        "immigration", "visas_voyages", "maghreb", "politique",
+        "communaute_musulmane", "lois_justice", "faits_divers_communaute",
+        "faits_divers",
+    }
+    daily_themes = {
+        "economie_quotidien", "transports_mobilite", "logement", "sante",
+        "education_famille", "consommation_arnaques", "societe_justice_france",
+        "culture_patrimoine", "insolite_viral_france",
+    }
+    tracks: list[str] = []
+    for entry in reversed(entries):
+        if entry.get("status") != "published":
+            continue
+        raw = str(entry.get("editorial_track") or "").strip().lower()
+        if raw in {"coeur", "cœur", "core"}:
+            track = "coeur"
+        elif raw in {"france_quotidienne", "france_quotidien", "quotidien", "quotidienne", "daily"}:
+            track = "france_quotidienne"
+        else:
+            theme = str(entry.get("editorial_theme") or "").strip().lower()
+            themes = {theme} | {
+                str(item).strip().lower()
+                for item in (entry.get("themes") or [])
+                if str(item).strip()
+            } if isinstance(entry.get("themes"), list) else {theme}
+            if themes & legacy_core_themes:
+                track = "coeur"
+            elif themes & daily_themes:
+                track = "france_quotidienne"
+            else:
+                continue
+        tracks.append(track)
+        if len(tracks) >= max(1, int(limit)):
+            break
+    return tracks
 
 
 def now_iso() -> str:

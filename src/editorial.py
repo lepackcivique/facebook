@@ -9,9 +9,25 @@ CORE_THEMES = {
     "visas_voyages",
     "maghreb",
     "politique",
-    "lois_justice",
     "communaute_musulmane",
 }
+
+DAILY_THEMES = {
+    "economie_quotidien",
+    "transports_mobilite",
+    "logement",
+    "sante",
+    "education_famille",
+    "consommation_arnaques",
+    "societe_justice_france",
+    "culture_patrimoine",
+    "insolite_viral_france",
+}
+
+DAILY_TRACK_THEMES = DAILY_THEMES | {"lois_justice", "faits_divers"}
+
+TRACK_CORE = "coeur"
+TRACK_DAILY = "france_quotidienne"
 
 THEME_PRIORITY = {
     "immigration": 5,
@@ -21,6 +37,15 @@ THEME_PRIORITY = {
     "communaute_musulmane": 4,
     "lois_justice": 2,
     "faits_divers": 1,
+    "economie_quotidien": 2,
+    "transports_mobilite": 2,
+    "logement": 2,
+    "sante": 2,
+    "education_famille": 2,
+    "consommation_arnaques": 2,
+    "societe_justice_france": 2,
+    "culture_patrimoine": 1,
+    "insolite_viral_france": 1,
 }
 
 THEME_KEYWORDS: dict[str, tuple[str, ...]] = {
@@ -94,7 +119,7 @@ THEME_KEYWORDS: dict[str, tuple[str, ...]] = {
         "mosquee", "mosquees", "imam", "imams", "salle de priere",
         "laicite", "halal", "voile", "voiles", "hijab", "abaya", "burqa", "niqab",
         "ramadan", "aid el fitr", "aid el kebir", "aid el adha",
-        "islamophobie", "discriminations", "racisme", "foulard",
+        "islamophobie", "foulard",
     ),
     "faits_divers": (
         "agression", "agressions", "agresse", "agressee",
@@ -106,6 +131,79 @@ THEME_KEYWORDS: dict[str, tuple[str, ...]] = {
         "urgence absolue", "hospitalise", "hospitalisee", "garde a vue",
         "condamne", "condamnation", "proces", "enquete", "police", "gendarmerie",
         "incendie", "accident", "chute", "intoxication", "bagarre",
+    ),
+    "economie_quotidien": (
+        "budget", "budget 2027", "budget de l etat", "pouvoir d achat",
+        "impot", "impots", "fiscalite", "impot sur le revenu",
+        "retraite", "retraites", "pension", "pensions", "salaire", "salaires", "smic",
+        "aides sociales", "allocations", "prime d activite", "apl",
+        "inflation", "prix", "euro", "euros", "billets", "coupures",
+        "banque", "banques", "epargne", "livret a", "credit", "taux",
+        "assurance", "assurances", "mutuelle", "facture", "factures",
+        "electricite", "gaz", "taxe", "taxes", "prelevement", "prelevements",
+        "deficit public", "dette publique",
+    ),
+    "transports_mobilite": (
+        "peage", "peages", "autoroute", "autoroutes", "carburant", "essence", "diesel",
+        "train", "trains", "sncf", "rer", "metro", "tramway", "bus",
+        "greve des transports", "transport", "transports", "mobilite",
+        "permis de conduire", "permis", "controle technique", "zfe",
+        "zone a faibles emissions", "malus ecologique", "voiture", "voitures",
+        "radar", "radars", "amende", "amendes", "securite routiere", "bison fute",
+        "covoiturage", "velo", "piste cyclable", "taxi", "taxis",
+    ),
+    "logement": (
+        "logement", "logements", "loyer", "loyers", "immobilier", "hlm",
+        "logement social", "dpe", "diagnostic de performance energetique",
+        "encadrement des loyers", "gel des loyers", "expulsion locative",
+        "proprietaire", "proprietaires", "locataire", "locataires", "copropriete",
+        "taxe fonciere", "construction", "urbanisme", "habitat",
+        "sans abri", "hebergement d urgence",
+    ),
+    "sante": (
+        "sante", "hopital", "hopitaux", "medecin", "medecins", "medecin traitant",
+        "desert medical", "urgences", "securite sociale", "assurance maladie",
+        "remboursement", "medicament", "medicaments", "pharmacie", "mutuelle",
+        "vaccin", "carte vitale", "samu", "ehpad", "handicap", "arret maladie",
+        "soins", "patient", "patients",
+    ),
+    "education_famille": (
+        "ecole", "ecoles", "college", "lycee", "universite", "parcoursup",
+        "cantine", "cantines", "enseignant", "enseignants", "professeur", "professeurs",
+        "education nationale", "rentree scolaire", "vacances scolaires",
+        "bourse", "bourses", "creche", "creches", "garde d enfants",
+        "allocation de rentree", "famille monoparentale", "petite enfance",
+        "aide sociale a l enfance", "protection de l enfance",
+    ),
+    "consommation_arnaques": (
+        "consommation", "consommateur", "consommateurs", "consommatrice", "consommatrices",
+        "rappel produit", "rappel de produit", "rappels produits", "rappel conso",
+        "arnaque", "arnaques", "fraude", "fraudes", "contrefacon", "contrefacons",
+        "litige", "litiges", "surfacturation", "dgccrf", "pimkie", "garantie",
+        "remboursement", "dropshipping", "demarchage", "spam",
+    ),
+    "societe_justice_france": (
+        "fait de societe", "faits de societe", "societe francaise", "debats de societe",
+        "affaire", "scandale", "polemique", "abus de biens sociaux",
+        "violences conjugales", "feminicide", "feminicides", "harcelement",
+        "racisme", "discriminations", "discrimination", "victime", "victimes",
+        "prevenu", "prevenus", "accuse", "accuses", "avocat", "avocats",
+        "cour d assises", "assises", "cour de cassation", "cour d appel",
+        "pourvoi", "prison", "peine", "peines",
+    ),
+    "culture_patrimoine": (
+        "culture", "culturel", "culturelle", "patrimoine", "histoire", "historique",
+        "musee", "musees", "cinema", "film", "films", "festival", "festivals",
+        "livre", "livres", "litterature", "theatre", "exposition", "expositions",
+        "monument", "monuments", "chateau", "chateaux", "cathedrale", "notre dame",
+        "louvre", "commemoration", "anniversaire", "tradition", "traditions",
+        "art", "arts", "peinture", "musique", "spectacle", "spectacles",
+    ),
+    "insolite_viral_france": (
+        "insolite", "viral", "viraux", "buzz", "phenomene", "incroyable",
+        "surprenant", "surprenante", "etonnant", "etonnante", "meme", "memes",
+        "reseau social", "reseaux sociaux", "video virale", "videos virales",
+        "tiktok", "influenceur", "influenceurs",
     ),
 }
 
@@ -154,6 +252,24 @@ def is_core_themes(themes: list[str] | tuple[str, ...] | set[str]) -> bool:
     return bool(set(themes) & CORE_THEMES)
 
 
+def normalize_track(value: Any) -> str:
+    raw = str(value or "").strip().lower()
+    if raw in {"coeur", "cœur", "core"}:
+        return TRACK_CORE
+    if raw in {"france_quotidienne", "france_quotidien", "quotidien", "quotidienne", "daily"}:
+        return TRACK_DAILY
+    return ""
+
+
+def match_track(themes: list[str] | tuple[str, ...] | set[str]) -> str:
+    matched = set(themes or [])
+    if matched & CORE_THEMES:
+        return TRACK_CORE
+    if matched & DAILY_TRACK_THEMES:
+        return TRACK_DAILY
+    return ""
+
+
 def theme_priority(themes: list[str] | tuple[str, ...] | set[str]) -> int:
     return sum(THEME_PRIORITY.get(theme, 0) for theme in set(themes))
 
@@ -197,6 +313,7 @@ def coerce_score(value: Any, default: float = 0.0) -> float:
 
 
 DEFAULT_ALLOWED_EDITORIAL_VALUES = ("majeur", "fort", "utile_direct")
+DEFAULT_DAILY_ALLOWED_EDITORIAL_VALUES = ("majeur", "fort", "utile_direct", "interessant")
 GENERIC_READER_REASONS = {
     "sujet important",
     "actualite importante",
@@ -208,10 +325,28 @@ GENERIC_READER_REASONS = {
     "actualite chaude",
     "sujet pertinent",
 }
+GENERIC_ENGAGEMENT_REASONS = {
+    "sujet important",
+    "actualite importante",
+    "information importante",
+    "utile pour la communaute",
+    "les gens vont commenter",
+    "les lecteurs vont reagir",
+    "va creer le debat",
+    "sujet qui fait reagir",
+    "attire l engagement",
+    "suscite l interet",
+    "va faire parler",
+    "tres interessant",
+    "actualite chaude",
+    "sujet pertinent",
+}
 
 
-def evaluation_failures(payload: dict, editorial_cfg: dict | None = None) -> list[str]:
+def evaluation_failures(payload: dict, editorial_cfg: dict | None = None, track: str | None = None) -> list[str]:
     cfg = editorial_cfg or {}
+    resolved_track = normalize_track(track or payload.get("editorial_track")) or TRACK_CORE
+    daily = resolved_track == TRACK_DAILY
     failures: list[str] = []
     if not coerce_bool(payload.get("relevant")):
         failures.append("relevant=false")
@@ -219,38 +354,76 @@ def evaluation_failures(payload: dict, editorial_cfg: dict | None = None) -> lis
         failures.append("audience_relevant=false")
 
     impact = coerce_score(payload.get("france_impact"))
-    min_impact = float(cfg.get("min_france_impact", 60))
+    min_impact = float(cfg.get("daily_min_france_impact", 55) if daily else cfg.get("min_france_impact", 60))
     if impact < min_impact:
         failures.append(f"france_impact {impact:.0f} < {min_impact:.0f}")
 
     interest = coerce_score(payload.get("interest_level"))
-    min_interest = float(cfg.get("min_interest_level", 60))
+    min_interest = float(
+        cfg.get("daily_min_interest_level", 65) if daily else cfg.get("min_interest_level", 60)
+    )
     if interest < min_interest:
         failures.append(f"interest_level {interest:.0f} < {min_interest:.0f}")
 
     hook = coerce_score(payload.get("hook_score"))
-    min_hook = float(cfg.get("min_hook_score", 60))
+    min_hook = float(cfg.get("daily_min_hook_score", 65) if daily else cfg.get("min_hook_score", 65))
     if hook < min_hook:
         failures.append(f"hook_score {hook:.0f} < {min_hook:.0f}")
 
-    allowed = {
-        str(item).strip().lower()
-        for item in (cfg.get("allowed_editorial_values") or DEFAULT_ALLOWED_EDITORIAL_VALUES)
-        if str(item).strip()
-    }
+    engagement = coerce_score(payload.get("engagement_score"))
+    min_engagement = float(
+        cfg.get("daily_min_engagement_score", 65) if daily else cfg.get("min_engagement_score", 65)
+    )
+    if engagement < min_engagement:
+        failures.append(f"engagement_score {engagement:.0f} < {min_engagement:.0f}")
+
+    if daily:
+        allowed = {
+            str(item).strip().lower()
+            for item in (
+                cfg.get("daily_allowed_editorial_values") or DEFAULT_DAILY_ALLOWED_EDITORIAL_VALUES
+            )
+            if str(item).strip()
+        }
+    else:
+        allowed = {
+            str(item).strip().lower()
+            for item in (cfg.get("allowed_editorial_values") or DEFAULT_ALLOWED_EDITORIAL_VALUES)
+            if str(item).strip()
+        }
     editorial_value = str(payload.get("editorial_value") or "").strip().lower()
     if editorial_value not in allowed:
-        failures.append(f"editorial_value '{editorial_value or '?'}' non autorisée")
+        failures.append(f"editorial_value '{editorial_value or '?'}' non autorisée pour {resolved_track}")
+    elif editorial_value == "interessant":
+        if not daily:
+            failures.append("editorial_value 'interessant' réservée à la piste france_quotidienne")
+        else:
+            min_marked_interest = float(cfg.get("interessant_min_interest_level", 70))
+            min_marked_hook = float(cfg.get("interessant_min_hook_score", 70))
+            min_marked_engagement = float(cfg.get("interessant_min_engagement_score", 70))
+            if interest < min_marked_interest:
+                failures.append(f"interessant : interest_level {interest:.0f} < {min_marked_interest:.0f}")
+            if hook < min_marked_hook:
+                failures.append(f"interessant : hook_score {hook:.0f} < {min_marked_hook:.0f}")
+            if engagement < min_marked_engagement:
+                failures.append(
+                    f"interessant : engagement_score {engagement:.0f} < {min_marked_engagement:.0f}"
+                )
 
     reader_reason = " ".join(str(payload.get("reader_reason") or "").split())
     reader_key = _normalize(reader_reason)
     if len(reader_reason) < 25 or (reader_key and reader_key in GENERIC_READER_REASONS):
         failures.append("reader_reason vague ou absente")
+
+    engagement_reason = " ".join(str(payload.get("engagement_reason") or "").split())
+    engagement_key = _normalize(engagement_reason)
+    if len(engagement_reason) < 25 or (engagement_key and engagement_key in GENERIC_ENGAGEMENT_REASONS):
+        failures.append("engagement_reason vague ou absente")
     return failures
 
 
-def evaluation_passes(payload: dict, editorial_cfg: dict | None = None) -> bool:
-    return not evaluation_failures(payload, editorial_cfg)
+def evaluation_passes(payload: dict, editorial_cfg: dict | None = None, track: str | None = None) -> bool:
+    return not evaluation_failures(payload, editorial_cfg, track=track)
 
 
 def fallback_duplicate(title: str, recent_posts: list[dict]) -> dict | None:
