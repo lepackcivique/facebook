@@ -2161,5 +2161,42 @@
     "photo_bottom": "outputs/ai_20261223_103722.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261223_103722.png"
+  },
+  {
+    "id": "https://www.bladi.net/france-marocain-venir-femme,125760.html",
+    "article_url": "https://www.bladi.net/france-marocain-venir-femme,125760.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "published",
+    "published_at": "2026-12-23T11:18:13+00:00",
+    "fb_post_id": "111342185251791_1145906775138963",
+    "title": "بعد خمسين عاما في فرنسا رفض لم الشمل لمغربي يبلغ 61 عاما",
+    "title_lines": [
+      "بعد خمسين عاما في فرنسا",
+      "رفض لم الشمل لمغربي يبلغ 61 عاما"
+    ],
+    "source_title": "Après 50 ans en France, un Marocain ne peut toujours pas faire venir sa femme",
+    "category": "immigration",
+    "score": 90.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "immigration",
+    "themes": [
+      "faits_divers",
+      "immigration",
+      "lois_justice",
+      "maghreb"
+    ],
+    "event_key": "refus-regroupement-familial-marocain-tarn",
+    "event_summary": "Un Marocain installé en France depuis 1976 perd son recours en appel contre le préfet du Tarn concernant le regroupement familial de son épouse.",
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Cas concret et marquant de refus de regroupement familial après 50 ans en France pour un ressortissant marocain, sujet très sensible pour la diaspora.",
+    "photo_top": "outputs/webphoto_20261223_111716_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_111716_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_111716.png"
   }
 ]
