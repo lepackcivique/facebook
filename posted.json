@@ -3006,5 +3006,52 @@
     "hook_score": 75.0,
     "engagement_score": 70.0,
     "engagement_reason": "Les partisans et détracteurs de LFI vont débattre vivement de ces accusations portées par Reporters sans frontières."
+  },
+  {
+    "id": "https://www.lefigaro.fr/societes/la-banque-postale-sanctionnee-d-une-amende-de-6-5-millions-d-euros-pour-des-manquements-concernant-ses-contrats-d-assurance-20261223",
+    "article_url": "https://www.lefigaro.fr/societes/la-banque-postale-sanctionnee-d-une-amende-de-6-5-millions-d-euros-pour-des-manquements-concernant-ses-contrats-d-assurance-20261223",
+    "source": "Le Figaro",
+    "source_feed": "Le Figaro Économie",
+    "status": "published",
+    "published_at": "2026-12-23T23:20:42+00:00",
+    "fb_post_id": "111342185251791_1146452155084425",
+    "title": "تغريم لا بانك بوستال 6.5 مليون يورو بسبب مخالفات في عقود التأمين للزبائن والتعويضات لا تتجاوز 5.4 يورو لكل 100",
+    "title_lines": [
+      "تغريم لا بانك بوستال 6.5 مليون يورو",
+      "بسبب مخالفات في عقود التأمين للزبائن",
+      "والتعويضات لا تتجاوز 5.4 يورو لكل 100"
+    ],
+    "source_title": "La Banque Postale sanctionnée d’une amende de 6,5 millions d’euros pour des manquements concernant ses contrats d’assurance",
+    "category": "conso & banque",
+    "score": 80.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 80,
+    "engagement_reason": "Les lecteurs se sentiront lésés par le faible taux de remboursement (5,4€ pour 100€) et partageront leur mécontentement face aux pratiques bancaires abusives.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "La Banque Postale est une banque très utilisée par les familles modestes et les travailleurs ; connaître ces manquements permet de vérifier ses propres contrats d'assurance.",
+    "editorial_theme": "economie_quotidien",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "transports_mobilite"
+    ],
+    "story_hook": "تغريم لا بانك بوستال 6.5 مليون يورو بسبب عقود تأمين",
+    "engagement_angle": "البنك يجمع مبالغ طائلة من التأمين مقابل تعويضات زهيدة للزبائن في ممارسات غير قانونية",
+    "event_key": "amende-banque-postale-acpr",
+    "event_summary": "La Banque Postale est sanctionnée par l'ACPR d'une amende de 6,5 millions d'euros pour des manquements dans la gestion de ses contrats d'assurance.",
+    "mentions": 2.0,
+    "google_matches": 0,
+    "reason": "Sanction financière importante d'une grande banque française pour les assurés.",
+    "photo_top": "outputs/webphoto_20261223_231934_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_231934_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_231934.png"
   }
 ]
