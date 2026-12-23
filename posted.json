@@ -2393,5 +2393,46 @@
     "photo_bottom": "outputs/webphoto_20261223_143819_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_143819.png"
+  },
+  {
+    "id": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril_VN-202612230466.html",
+    "article_url": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril_VN-202612230466.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "published",
+    "published_at": "2026-12-23T15:48:56+00:00",
+    "fb_post_id": "111342185251791_1146156341780673",
+    "title": "تقديم موعد الانتخابات الرئاسية في فرنسا لعام 2027 ليجري التصويت يومي الحادي عشر والـ25 من أبريل",
+    "title_lines": [
+      "تقديم موعد الانتخابات الرئاسية",
+      "في فرنسا لعام 2027 ليجري التصويت",
+      "يومي الحادي عشر والـ25 من أبريل"
+    ],
+    "source_title": "Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril",
+    "category": "politique",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 70,
+    "hook_score": 65,
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Les binationaux et citoyens vivant en France sont directement concernés par le calendrier électoral présidentiel et les enjeux politiques nationaux à venir.",
+    "editorial_theme": "politique",
+    "themes": [
+      "politique"
+    ],
+    "event_key": "dates-election-presidentielle-2027-avancees",
+    "event_summary": "Les dates des deux tours de l'élection présidentielle de 2027 ont été avancées aux 11 et 25 avril.",
+    "mentions": 34.6,
+    "google_matches": 36,
+    "reason": "Modification majeure et officielle du calendrier de la présidentielle 2027 en France, sujet politique incontournable.",
+    "photo_top": "outputs/webphoto_20261223_154823_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_154823_3_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_154823.png"
   }
 ]
