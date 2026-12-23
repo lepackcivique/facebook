@@ -2323,5 +2323,40 @@
     "photo_bottom": "outputs/webphoto_20261223_131716_4_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_131716.png"
+  },
+  {
+    "id": "https://www.tsa-algerie.com/?p=308288",
+    "article_url": "https://www.tsa-algerie.com/recuperation-des-otages-chinois-au-mali-lalgerie-reitere-son-rejet-du-paiement-de-rancons/",
+    "source": "TSA Algérie",
+    "source_feed": "TSA Algérie",
+    "status": "published",
+    "published_at": "2026-12-23T13:58:24+00:00",
+    "fb_post_id": "111342185251791_1146040271792280",
+    "title": "استعادة ستة رعايا صينيين احتجزوا في مالي عاماً الجزائر تستقبلهم رسمياً وتجدد رفضها دفع الفدية",
+    "title_lines": [
+      "استعادة ستة رعايا صينيين احتجزوا في مالي عاماً",
+      "الجزائر تستقبلهم رسمياً وتجدد رفضها دفع الفدية"
+    ],
+    "source_title": "Récupération des otages chinois au Mali : l’Algérie réitère son rejet du paiement de rançons",
+    "category": "maghreb",
+    "score": 56.0,
+    "band": "interet_reel",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "maghreb",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "algerie-rejet-paiement-rancons-otages-chinois",
+    "event_summary": "L'Algérie réitère son refus de payer des rançons lors de la remise à l'ambassade de Chine de six otages chinois libérés au Mali.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Actualité géopolitique et sécuritaire de l'Algérie (récupération d'otages au Mali et position sur les rançons).",
+    "photo_top": "outputs/webphoto_20261223_135756_1_article.jpg",
+    "photo_bottom": null,
+    "ai_visual": false,
+    "image": "outputs/post_20261223_135756.png"
   }
 ]
