@@ -1695,5 +1695,42 @@
     "photo_bottom": null,
     "ai_visual": false,
     "image": "outputs/post_20261222_235237.png"
+  },
+  {
+    "id": "1977249 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/france/2026-12-22/noel-2026-laurent-nunez-appelle-renforcer-les-mesures-de-securite-pour-les-fetes",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "published",
+    "published_at": "2026-12-23T00:33:42+00:00",
+    "fb_post_id": "111342185251791_1145462138516760",
+    "title": "تشديد الإجراءات الأمنية في فرنسا بمناسبة أعياد نهاية العام ٢٠٢٦ بسبب التهديدات لوران نونيز يوجه بحماية دور العبادة ويربط القرار بتصاعد المخاطر الإرهابية",
+    "title_lines": [
+      "تشديد الإجراءات الأمنية في فرنسا بمناسبة",
+      "أعياد نهاية العام ٢٠٢٦ بسبب التهديدات",
+      "لوران نونيز يوجه بحماية دور العبادة",
+      "ويربط القرار بتصاعد المخاطر الإرهابية"
+    ],
+    "source_title": "Noël 2026 : Laurent Nuñez appelle à renforcer les mesures de sécurité pour les fêtes de fin d'année, en raison de la menace terroriste",
+    "category": "sécurité et culte",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "communaute_musulmane",
+    "themes": [
+      "faits_divers",
+      "politique"
+    ],
+    "event_key": "laurent-nunez-securite-fetes-fin-annee-2026",
+    "event_summary": "Appel du ministre de l'Intérieur Laurent Nuñez à renforcer la sécurité des lieux de culte pour les fêtes de fin d'année.",
+    "mentions": 2.0,
+    "google_matches": 0,
+    "reason": "Appel du ministre de l'Intérieur à renforcer la protection des lieux de culte pour les fêtes, impact direct sur la communauté musulmane de France.",
+    "photo_top": "outputs/webphoto_20261223_003325_1_cluster.jpg",
+    "photo_bottom": "outputs/ai_20261223_003325.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261223_003325.png"
   }
 ]
