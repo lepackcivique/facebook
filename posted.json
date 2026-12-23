@@ -2564,5 +2564,50 @@
     "photo_bottom": "outputs/webphoto_20261223_175308_1_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_175308.png"
+  },
+  {
+    "id": "1977783 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/france/2026-12-23/racisme-anti-blancs-dans-le-drame-de-crepol-le-procureur-general-forme-aussi-un",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "published",
+    "published_at": "2026-12-23T18:33:25+00:00",
+    "fb_post_id": "111342185251791_1146283765101264",
+    "title": "النيابة العامة بغرونوبل تطعن بقرار يتضمن ظرف التشديد العنصري في قضية مقتل الشاب توماس بيروتو التي تعود إلى عام 2023 بعد قرار غرفة التحقيق",
+    "title_lines": [
+      "النيابة العامة بغرونوبل تطعن بقرار",
+      "يتضمن ظرف التشديد العنصري في قضية",
+      "مقتل الشاب توماس بيروتو التي تعود",
+      "إلى عام 2023 بعد قرار غرفة التحقيق"
+    ],
+    "source_title": "Racisme anti-Blancs dans le drame de Crépol : le procureur général forme aussi un pourvoi en cassation",
+    "category": "faits divers et justice",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 80,
+    "hook_score": 85,
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Cette affaire judiciaire très médiatisée en France implique des jeunes de quartiers populaires et soulève des questions sensibles autour des qualifications pénales et des tensions communautaires, ce qui intéresse directement les Algériens e",
+    "editorial_theme": "faits_divers_communaute",
+    "themes": [
+      "communaute_musulmane",
+      "faits_divers",
+      "lois_justice"
+    ],
+    "story_hook": "النيابة العامة بطرونوبل تطعن بقرار يتضمن ظرف التشديد العنصري",
+    "event_key": "pourvoi-cassation-crepol-racisme",
+    "event_summary": "Le parquet général de Grenoble forme un pourvoi en cassation contre l'arrêt retenant la circonstance aggravante de racisme dans l'affaire de Crépol.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet judiciaire à fort impact en France concernant les tensions et les qualifications pénales sensibles.",
+    "photo_top": "outputs/webphoto_20261223_183257_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261223_183257.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261223_183257.png"
   }
 ]
