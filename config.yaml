@@ -59,14 +59,8 @@ sources:
       url: "https://www.bladi.net/spip.php?page=backend"
     - name: "Yabiladi"
       url: "https://www.yabiladi.com/rss/actualite.xml"
-    - name: "TSA Algérie"
-      url: "https://www.tsa-algerie.com/feed/"
     - name: "ObservAlgérie"
       url: "https://www.observalgerie.com/feed/"
-    - name: "Kapitalis"
-      url: "https://kapitalis.com/tunisie/feed/"
-    - name: "Webdo"
-      url: "https://www.webdo.tn/fr/feed/"
     - name: "La Cimade"
       url: "https://www.lacimade.org/feed/"
     - name: "SaphirNews"
@@ -95,6 +89,14 @@ sources:
       url: "https://news.google.com/rss/search?q=%28%22maghr%C3%A9bin%22+OR+%22alg%C3%A9rien%22+OR+%22marocain%22+OR+%22tunisien%22%29+%28agression+OR+meurtre+OR+proc%C3%A8s+OR+condamnation%29+France+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
     - name: "Google News Consulats visas"
       url: "https://news.google.com/rss/search?q=%28consulat+OR+visa+OR+rendez-vous%29+%28Alg%C3%A9rie+OR+Maroc+OR+Tunisie%29+France+when%3A3d&hl=fr&gl=FR&ceid=FR:fr"
+  # Découverte ciblée Google Actualités d'articles des médias retirés du pool direct.
+  google_candidate_feeds:
+    - name: "TSA Algérie (Google Actualités)"
+      url: "https://news.google.com/rss/search?q=site%3Atsa-algerie.com+France+visas+diaspora+when%3A7d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Kapitalis (Google Actualités)"
+      url: "https://news.google.com/rss/search?q=site%3Akapitalis.com+diaspora+tunisienne+France+when%3A7d&hl=fr&gl=FR&ceid=FR:fr"
+    - name: "Webdo (Google Actualités)"
+      url: "https://news.google.com/rss/search?q=site%3Awebdo.tn+diaspora+tunisienne+France+when%3A7d&hl=fr&gl=FR&ceid=FR:fr"
 
 selection:
   fresh_hours: 8
@@ -110,12 +112,15 @@ selection:
   google_titles_in_prompt: 16
   max_eligible_candidates: 8  # on essaie jusqu'à 8 éligibles (1 par média en priorité)
   source_cooldown_posts: 5    # pas de retour d'un média publié parmi les 5 derniers posts s'il existe une alternative
-  diversity_window: 5         # nombre de derniers posts examinés pour la diversité des médias
-  diversity_fresh_bonus: 8    # bonus si le média n'apparaît pas dans la fenêtre
-  diversity_recent_bonus: 4   # bonus si le média apparaît une fois (hors dernier post)
+  rotation_score_margin: 8    # préférer un média frais seulement si son score est à ≤ 8 points du meilleur média en cooldown
 
 editorial:
   strict_audience: true
+  min_france_impact: 60        # impact direct sur les Arabophones/Maghrébins/Musulmans vivant en France
+  min_interest_level: 60       # intérêt journalistique / enjeu / conséquences
+  min_hook_score: 60           # envie de lire, commenter ou partager
+  allowed_editorial_values: ["majeur", "fort", "utile_direct"]
+  must_know_priority: true     # priorité exceptionnelle pour les décisions majeures, sans contourner les contrôles
   thematic_pool_quota: 20     # places du pool IA réservées aux sujets Maghreb/immigration/visas/lois/communauté
   min_thematic_candidates: 8  # en dessous, on complète avec des candidats à vérifier sémantiquement par l'IA
   duplicate_event_window_hours: 168  # même événement bloqué 7 jours (sauf nouveau développement confirmé)

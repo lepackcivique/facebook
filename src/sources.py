@@ -179,6 +179,89 @@ def _parse_google_feed(url: str, timeout: int = 25) -> list[str]:
     raise last_error or RuntimeError("Google News RSS indisponible")
 
 
+GOOGLE_CONSENT_COOKIE = "CAESHAgBEhJnd3NfMjAyMzA4MTAtMF9SQzIaAmVuIAEaBgiA_LyaBg"
+
+
+def _decode_google_news_urls(links: list[str]) -> dict[str, str]:
+    if not links:
+        return {}
+    try:
+        from googlenewsdecoder import GoogleDecoder
+    except ImportError:
+        log.warning("googlenewsdecoder indisponible : impossible de résoudre les liens Google Actualités")
+        return {}
+    decoded: dict[str, str] = {}
+    try:
+        with GoogleDecoder(timeout=15, user_agent=USER_AGENT) as decoder:
+            decoder.client.cookies.set("SOCS", GOOGLE_CONSENT_COOKIE, domain=".google.com")
+            decoder.client.cookies.set("CONSENT", "YES+", domain=".google.com")
+            results = decoder.decode_google_news_urls(links)
+        for link, result in zip(links, results):
+            if isinstance(result, dict) and result.get("success") and result.get("decoded_url"):
+                decoded[link] = str(result["decoded_url"])
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Résolution des liens Google Actualités impossible : %s", exc)
+    return decoded
+
+
+def _parse_google_candidate_feed(source_name: str, url: str, timeout: int = 25) -> list[SourceItem]:
+    response = requests.get(url, timeout=timeout, headers={"User-Agent": USER_AGENT})
+    response.raise_for_status()
+    feed = feedparser.parse(response.content)
+    entries = list(feed.entries[:10])
+    if not entries:
+        return []
+
+    to_decode: list[str] = []
+    for entry in entries:
+        link = str(entry.get("link") or "").strip()
+        if link.startswith("http") and "news.google.com/" in link and link not in to_decode:
+            to_decode.append(link)
+    decoded = _decode_google_news_urls(to_decode)
+
+    items: list[SourceItem] = []
+    seen: set[str] = set()
+    for entry in entries:
+        raw_link = str(entry.get("link") or "").strip()
+        direct_url = decoded.get(raw_link) or (raw_link if raw_link.startswith("http") and "news.google.com/" not in raw_link else "")
+        if not direct_url.startswith("http") or direct_url in seen:
+            continue
+        title = _squash(entry.get("title", ""))
+        source_obj = entry.get("source") or {}
+        publisher = _squash(source_obj.get("title") if isinstance(source_obj, dict) else "")
+        if publisher and title.lower().endswith(" - " + publisher.lower()):
+            title = title[: -(len(publisher) + 3)].strip()
+        if not title:
+            continue
+        summary_html = _entry_html(entry)
+        summary = ""
+        if summary_html:
+            summary = _squash(BeautifulSoup(summary_html, "html.parser").get_text(" ", strip=True))
+        if not summary:
+            summary = _squash(entry.get("summary") or "")
+        if title and summary == title:
+            summary = ""
+        seen.add(direct_url)
+        items.append(
+            SourceItem(
+                id=f"gnews:{hashlib.sha1(direct_url.encode('utf-8')).hexdigest()[:16]}",
+                title=title[:220],
+                url=direct_url,
+                source=source_name,
+                summary=summary[:700],
+                published_at=_parse_date(entry),
+                image_url=_entry_image(entry, summary_html),
+            )
+        )
+    log.info(
+        "Google Actualités ciblé %-24s : %d entrée(s), %d lien(s) résolu(s)",
+        source_name,
+        len(entries),
+        len(decoded),
+    )
+    return items
+
+
 def fetch_sources(cfg: dict) -> tuple[list[SourceItem], list[str], list[str]]:
     """Lit tous les flux configurés.
 
@@ -187,6 +270,7 @@ def fetch_sources(cfg: dict) -> tuple[list[SourceItem], list[str], list[str]]:
     sources = cfg.get("sources") or {}
     feeds = sources.get("feeds") or []
     google_feeds = sources.get("google_feeds") or []
+    google_candidate_feeds = sources.get("google_candidate_feeds") or []
     timeout = int(sources.get("fetch_timeout_seconds", 25))
 
     direct_items: list[SourceItem] = []
@@ -225,6 +309,20 @@ def fetch_sources(cfg: dict) -> tuple[list[SourceItem], list[str], list[str]]:
         else:
             log.info("Flux %-24s : %d titres (signal chaleur)", name, len(titles))
             google_titles.extend(titles)
+        time.sleep(0.8)
+
+    for feed in google_candidate_feeds:
+        name = str(feed.get("name") or "Google Actualités ciblé")
+        url = str(feed.get("url") or "")
+        try:
+            items = _parse_google_candidate_feed(name, url, timeout=timeout)
+        except Exception as exc:  # noqa: BLE001
+            error = f"{name} : {exc}"
+            errors.append(error)
+            log.warning("Flux %s en échec : %s", name, error)
+        else:
+            log.info("Flux %-24s : %d article(s) (Google Actualités ciblé)", name, len(items))
+            direct_items.extend(items)
         time.sleep(0.8)
 
     # Dédoublonnage par URL normalisée (les sections Franceinfo peuvent se recouper)

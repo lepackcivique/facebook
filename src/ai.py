@@ -11,6 +11,8 @@ from typing import Any
 from google import genai
 from google.genai import types
 
+from .editorial import coerce_bool, coerce_score
+
 log = logging.getLogger(__name__)
 
 ARABIC_RE = re.compile(r"[\u0600-\u06FF]")
@@ -162,6 +164,29 @@ Règles :
 
 Réponds STRICTEMENT en JSON :
 {"same_event": true/false, "matched_post_index": null, "matched_post_title": "", "new_development": false, "confidence": "high|medium|low", "event_key": "slug-court", "event_summary": "phrase factuelle de 160 caractères maximum", "reason": "raison courte en français"}"""
+
+VERIFY_EDITORIAL_SYSTEM = """Tu es chef d'édition de « ghorbalife », page Facebook pour les Arabophones/Maghrébins/Musulmans vivant en France.
+Tu reçois un sujet candidat et sa fiche factuelle vérifiée extraite de l'article. Tu dois dire s'il mérite d'être publié, avec des seuils stricts et indépendants.
+
+Définitions :
+- france_impact (0-100) : impact direct ou conséquences concrètes pour les Arabophones/Maghrébins/Musulmans vivant en France (y compris familles/binationaux, même si l'événement se déroule au Maghreb). Un événement local au Maghreb ou à l'étranger sans lien avec la France/diaspora = score bas (< 40).
+- interest_level (0-100) : importance et intérêt journalistique (décision, enjeu fort, conséquence, chiffres marquants, histoire humaine, conflit, rupture). Abstrait, anecdotique, touristique, classement, brève locale = < 50.
+- editorial_value : "majeur", "fort", "utile_direct", "anecdotique" ou "local_hors_cible". Seuls les trois premiers sont publiables.
+- must_know : true uniquement pour une actualité exceptionnelle (nouvelle loi immigration, changement majeur des titres de séjour, décision importante OQTF, modification importante des aides sociales, décision gouvernementale concernant les musulmans de France). Sinon false. must_know ne dispense jamais de vérifier les faits.
+- hook_score (0-100) : envie de lire, commenter ou partager pour un lecteur arabophone en France.
+- reader_reason : réponse concrète et spécifique à : « Si cette actualité était publiée sur une page Facebook destinée aux Arabophones vivant en France, pourquoi un lecteur aurait-il envie de la lire, de la commenter ou de la partager ? » Une réponse vague (« sujet important », « utile pour la communauté ») est refusée.
+- audience_relevant = true et relevant = true obligatoires.
+
+Calibrage :
+- Titres de séjour en France : impact 95, intérêt 90 → accepté.
+- Commande d'avions en Algérie : impact 10, intérêt 45 → rejeté.
+- Actualité importante en Algérie concernant les familles franco-algériennes en France : impact 75, intérêt 85 → à examiner/accepté si le lien est concret.
+- Nouveau visa étudiant en France, loi immigration, décision importante sur l'islam de France → acceptés.
+- Accident en Algérie sans lien France, fait divers en Espagne visant un Marocain, tourisme, classement aérien, facture télécom, contrebande/rançons locales → rejetés.
+- Concept politique abstrait sans conséquence concrète → rejeté.
+
+Réponds STRICTEMENT en JSON :
+{"audience_relevant": true, "relevant": true, "real_interest": true, "france_impact": 0, "interest_level": 0, "hook_score": 0, "editorial_value": "majeur", "must_know": false, "reader_reason": "raison concrète liée aux lecteurs", "editorial_theme": "immigration", "reason": "justification courte"}"""
 
 PROOFREAD_SYSTEM = """Tu es correcteur-rédacteur professionnel en arabe standard moderne (فصحى) pour un média d'information.
 Tu reçois un article arabe (titre pour l'image, corps, hashtags) et son contexte factuel.
@@ -703,6 +728,37 @@ class AIClient:
             "confidence": confidence,
             "event_key": event_key,
             "event_summary": event_summary or " ".join(str(candidate.get("title") or "").split())[:160],
+            "reason": " ".join(str(data.get("reason") or "").split())[:240],
+        }
+
+    def verify_editorial_story(self, candidate: dict, facts: dict) -> dict:
+        """Vérifie de façon indépendante, sur la fiche de faits, que le sujet mérite d'être publié."""
+        facts_payload = {
+            key: facts.get(key)
+            for key in ("topic", "facts", "key_numbers", "context")
+        }
+        prompt = (
+            "SUJET CANDIDAT :\n"
+            + json.dumps(candidate, ensure_ascii=False, indent=2)
+            + "\n\nFICHE FACTUELLE VÉRIFIÉE :\n"
+            + json.dumps(facts_payload, ensure_ascii=False, indent=2)
+            + "\n\nÉvalue les verrous éditoriaux et réponds strictement au format JSON demandé."
+        )
+        raw = self._generate_text(VERIFY_EDITORIAL_SYSTEM, prompt, json_mode=True, temperature=0.0)
+        data = _parse_json(raw)
+        if not isinstance(data, dict):
+            raise AIError("Vérification éditoriale : réponse non exploitable")
+        return {
+            "audience_relevant": coerce_bool(data.get("audience_relevant")),
+            "relevant": coerce_bool(data.get("relevant")),
+            "real_interest": coerce_bool(data.get("real_interest")),
+            "france_impact": int(round(coerce_score(data.get("france_impact")))),
+            "interest_level": int(round(coerce_score(data.get("interest_level")))),
+            "hook_score": int(round(coerce_score(data.get("hook_score")))),
+            "editorial_value": str(data.get("editorial_value") or "").strip().lower(),
+            "must_know": coerce_bool(data.get("must_know")),
+            "reader_reason": " ".join(str(data.get("reader_reason") or "").split())[:240],
+            "editorial_theme": str(data.get("editorial_theme") or "").strip().lower(),
             "reason": " ".join(str(data.get("reason") or "").split())[:240],
         }
 

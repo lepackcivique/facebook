@@ -34,47 +34,67 @@ Tu dois classer les sujets candidats pour choisir celui à publier maintenant, �
 PÉRIMÈTRE STRICT : Algérie, Maroc, Tunisie, diaspora maghrébine en France et communauté musulmane de France.
 - Ne retiens JAMAIS le Machrek, l'Irak ni une actualité étrangère sans lien direct avec la France ou le Maghreb.
 - Ne retiens pas la vie quotidienne française générale si elle ne touche pas directement cette communauté.
+- Une actualité qui se déroule au Maghreb n'est PAS rejetée automatiquement : si elle touche directement les familles, binationaux ou ressortissants vivant en France, elle peut être pertinente et importante.
+- À l'inverse, une actualité locale au Maghreb sans conséquence pour les Arabophones vivant en France est hors cible.
 
-THÈMES CŒUR (à privilégier fortement) :
+THÈMES CŒUR :
 1. Immigration et droits : lois immigration, titres de séjour, cartes de résident, OQTF, naturalisation, asile, régularisation, sans-papiers, regroupement familial, ANEF, préfectures, expulsion, rétention.
-2. Visas et voyages France ↔ Algérie/Maroc/Tunisie : visas, rendez-vous consulaires, consulats, ambassades, passeports, frontières, liaisons aériennes, MRE, diaspora.
+2. Visas et voyages France ↔ Algérie/Maroc/Tunisie : visas, rendez-vous consulaires, consulats, ambassades, passeports, frontières, MRE, diaspora.
 3. Politique française : présidentielle 2027, Jean-Luc Mélenchon, Marine Le Pen, RN, LFI, gouvernement, Assemblée nationale, Sénat, Conseil constitutionnel.
 4. Lois et justice impactant directement les étrangers, immigrés, binationaux, Maghrébins ou musulmans de France.
-5. Faits divers, sécurité et justice concernant directement la communauté maghrébine, arabe ou musulmane en France.
+5. Faits divers, sécurité et justice concernant directement la communauté maghrébine, arabe ou musulmane EN FRANCE (pas un fait divers au Maghreb ou en Espagne sans lien direct avec la France).
 6. Communauté musulmane de France : mosquées, laïcité, islam de France, voile, halal, discriminations, islamophobie.
 
 GRILLE DE NOTATION /100 :
-- Impact direct sur la communauté maghrébine/musulmane en France : 35 points
+- Impact direct et conséquences concrètes sur la vie des Arabophones/Maghrébins/Musulmans vivant en France : 30 points
+- Importance et intérêt journalistique (décision, enjeu, conséquence, chiffres marquants, histoire humaine forte, conflit, rupture) : 25 points
 - Chaleur du sujet : fraîcheur, nombre de médias qui le couvrent (champ "mentions"), présence Google News : 20 points
-- Enjeu politique, légal ou institutionnel pour la communauté : 20 points
-- Chiffres, dates, conséquences concrètes exploitables : 10 points
-- Originalité par rapport aux derniers posts et équilibre des thèmes : 15 points
+- Enjeu politique, légal ou institutionnel pour la communauté : 15 points
+- Originalité par rapport aux derniers posts et équilibre des thèmes : 10 points
 
-CALIBRAGE DU SCORE (important) :
-- 65 à 100 : sujet chaud majeur pour la communauté, priorité absolue.
-- 60 à 64 : sujet pertinent pour la ligne éditoriale (immigration, visas, lois, politique, communauté) mais moins chaud.
-- 55 à 59 : sujet d'intérêt réel et vérifiable touchant directement la communauté.
-- Moins de 55 : sujet à écarter.
+CALIBRAGE DU SCORE :
+- 65 à 100 : sujet majeur/fort pour la communauté, priorité.
+- 60 à 64 : sujet pertinent mais moins chaud.
+- 55 à 59 : intérêt réel et vérifiable uniquement.
+- Moins de 55 : à écarter.
 
-INDICATEURS OBLIGATOIRES À RETOURNER POUR CHAQUE SUJET :
-- audience_relevant : true seulement si le sujet intéresse directement la communauté maghrébine/musulmane arabophone vivant en France.
-- relevant : true seulement si le sujet appartient au périmètre strict et aux thèmes cœur ci-dessus ; sinon false.
-- real_interest : true si l'information présente un intérêt réel et vérifiable (fait précis, source sérieuse, enjeu concret) ; false pour rumeur, buzz, people, pub, contenu anodin.
+CHAMPS OBLIGATOIRES POUR CHAQUE SUJET :
+- audience_relevant : true seulement si le sujet intéresse directement les Arabophones/Maghrébins/Musulmans vivant en France.
+- relevant : true seulement si le sujet appartient au périmètre strict et aux thèmes cœur.
+- real_interest : true si l'information est réelle, précise et vérifiable ; false pour rumeur, buzz, people, pub, contenu anodin.
+- france_impact (0-100) : impact direct ou conséquences concrètes pour les Arabophones/Maghrébins/Musulmans vivant en France, y compris via leurs familles/binationaux, même si l'événement se déroule au Maghreb. Un événement local au Maghreb sans lien avec la France ou la diaspora = score bas (< 40).
+- interest_level (0-100) : importance et intérêt journalistique (enjeu fort, décision, conséquence, chiffres marquants, histoire humaine, conflit, rupture). Une actualité abstraite, anecdotique, touristique, un classement ou une brève locale = score bas (< 50).
+- editorial_value : une valeur exacte parmi ["majeur", "fort", "utile_direct", "anecdotique", "local_hors_cible"]. Seuls "majeur", "fort" et "utile_direct" sont publiables.
+- must_know : true UNIQUEMENT pour une actualité exceptionnelle : nouvelle loi immigration, changement majeur des titres de séjour, décision importante OQTF, modification importante des aides sociales, décision gouvernementale concernant les musulmans de France. Sinon false.
+- hook_score (0-100) : force de l'envie de lire, commenter ou partager pour un lecteur arabophone en France.
+- reader_reason : réponse concrète et spécifique (pas générique) à la question : « Si cette actualité était publiée sur une page Facebook destinée aux Arabophones vivant en France, pourquoi un lecteur aurait-il envie de la lire, de la commenter ou de la partager ? » Une réponse vague comme « sujet important » ou « utile pour la communauté » est refusée.
 - editorial_theme : une valeur exacte parmi ["immigration", "visas_voyages", "maghreb", "politique", "lois_justice", "communaute_musulmane", "faits_divers_communaute", "autre"].
-IMPORTANT : si relevant=false OU audience_relevant=false, le sujet est REJETÉ quel que soit son score.
 
-À REFUSER OU NOTER TRÈS BAS :
-- toute actualité hors cible : soldes, commerce/consommation générale, BCE/économie générale, cyberattaque générique sans impact sur la communauté, people, sport, météo banale, insolite, horoscopes, publicité ;
-- actualités étrangères sans lien direct avec la France ou le Maghreb (Jordanie, Serbie, Islande, Machrek, Irak, etc.) ;
-- actualités locales du Maghreb sans lien avec la France, les visas France↔Maghreb, la diaspora en France ou les binationaux (tourisme Maroc-Thaïlande, politique interne algérienne/marocaine/tunisienne sans impact diaspora, sport local) ;
-- actualité française générale sans impact direct identifié sur les immigrés, binationaux, Maghrébins ou musulmans de France ;
-- rumeurs non confirmées, buzz sans enjeu, contenus anodins ;
-- faits divers glauques sans portée utile ou sans lien avec la communauté ;
-- sujets déjà traités récemment (liste fournie, y compris le même événement reformulé par un autre média) ;
-- résumés fourre-tout (« toute l'info en 2 minutes »).
+VERROUS OBLIGATOIRES :
+- audience_relevant = true ET relevant = true ;
+- france_impact >= 60 ;
+- interest_level >= 60 ;
+- hook_score >= 60 ;
+- editorial_value dans ["majeur", "fort", "utile_direct"].
+Si UN SEUL de ces verrous échoue, le sujet est REJETÉ quel que soit son score et tu dois le noter sous 55.
+
+EXEMPLES DE CALIBRAGE :
+- Nouvelle mesure sur les titres de séjour en France : impact 95, intérêt 90 → accepté.
+- Commande de nouveaux avions en Algérie : impact 10, intérêt 45 → rejeté.
+- Actualité importante en Algérie concernant les familles franco-algériennes en France : impact 75, intérêt 85 → à examiner/accepté si le lien est concret.
+- Un nouveau visa étudiant en France, une nouvelle loi immigration, une décision importante sur l'islam de France → acceptés.
+- Accident en Algérie sans lien avec la France, fait divers en Espagne visant un Marocain, tourisme, classement de compagnie aérienne, facture télécom, contrebande/rançonne locale → rejetés.
+- Événement politique abstrait sans conséquence concrète en France → rejeté ou très bas.
+
+À REFUSER OU NOTER SOUS 55 :
+- actualités hors cible (soldes, commerce/consommation générale, BCE/économie générale, cyberattaque générique, people, sport, météo, insolite, horoscopes, publicité) ;
+- actualités étrangères sans lien avec la France/le Maghreb (Jordanie, Serbie, Islande, Machrek, Irak…) ;
+- tourisme, aéroports, commandes d'avions, classements de compagnies, anecdotes télécom, contrebande/rançons locales, faits divers au Maghreb ou en Espagne sans lien France ;
+- rumeurs, buzz, contenus anodins, sujets déjà traités récemment (y compris même événement reformulé par un autre média) ;
+- résumés fourre-tout.
 
 Réponds STRICTEMENT en JSON :
-{"top": [{"id": "c1", "score": 0, "category": "une catégorie courte en français", "audience_relevant": true, "relevant": true, "real_interest": true, "editorial_theme": "immigration", "reason": "justification courte"}]}
+{"top": [{"id": "c1", "score": 0, "category": "une catégorie courte en français", "audience_relevant": true, "relevant": true, "real_interest": true, "france_impact": 0, "interest_level": 0, "hook_score": 0, "editorial_value": "majeur", "must_know": false, "reader_reason": "raison concrète liée aux lecteurs", "editorial_theme": "immigration", "reason": "justification courte"}]}
 Classe uniquement les 8 meilleurs candidats, du meilleur au moins bon. N'invente aucun id."""
 
 
@@ -94,6 +114,12 @@ class Selection:
     audience_relevant: bool = False
     editorial_theme: str = ""
     themes: list[str] = field(default_factory=list)
+    france_impact: float = 0.0
+    interest_level: float = 0.0
+    hook_score: float = 0.0
+    editorial_value: str = ""
+    must_know: bool = False
+    reader_reason: str = ""
 
 
 def _strip_accents(text: str) -> str:
@@ -191,10 +217,8 @@ def choose_topics(
     prompt_google = int(selection_cfg.get("google_titles_in_prompt", 16))
     max_eligible = int(selection_cfg.get("max_eligible_candidates", 8))
     max_per_source = int(selection_cfg.get("max_per_source_candidates", 2))
-    diversity_window = int(selection_cfg.get("diversity_window", 5))
     source_cooldown_posts = int(selection_cfg.get("source_cooldown_posts", 5))
-    fresh_bonus = float(selection_cfg.get("diversity_fresh_bonus", 8))
-    recent_bonus = float(selection_cfg.get("diversity_recent_bonus", 4))
+    rotation_margin = float(selection_cfg.get("rotation_score_margin", 8))
     editorial_cfg = cfg.get("editorial") or {}
     strict_audience = bool(editorial_cfg.get("strict_audience", True))
     thematic_quota = max(1, int(editorial_cfg.get("thematic_pool_quota", 20)))
@@ -326,9 +350,10 @@ def choose_topics(
         + "\n".join(f"- {title}" for title in unique_google)
         + "\n\nArticles candidats :\n"
         + json.dumps(payload, ensure_ascii=False, indent=1)
-        + "\n\nClasse les candidats selon la grille et le calibrage, avec audience_relevant, relevant, real_interest et editorial_theme. "
+        + "\n\nClasse les candidats selon la grille, le calibrage et les verrous obligatoires, avec audience_relevant, relevant, real_interest, france_impact, interest_level, hook_score, editorial_value, must_know, reader_reason et editorial_theme. "
         "Rappel : cible stricte Maghreb/immigration/visas/lois/politique ciblée/communauté maghrébine et musulmane en France ; "
-        "tout sujet hors cible doit avoir relevant=false et audience_relevant=false ; pas de répétition des derniers sujets."
+        "tout sujet hors cible doit avoir relevant=false, audience_relevant=false et un score bas ; pas de répétition des derniers sujets. "
+        "Un lecteur arabophone en France doit avoir une raison concrète de lire, commenter ou partager (hook_score >= 60, reader_reason précise)."
     )
 
     data = ai_client.complete_json(SELECTION_SYSTEM, prompt, temperature=0.2)
@@ -351,22 +376,49 @@ def choose_topics(
             score = 0.0
         scored.append((score, candidate, entry))
 
-    # Filtre : éligibilité hybride + doublon déterministe + doublon sémantique signalé par l'IA
-    eligible_entries: list[tuple[float, SourceItem, dict]] = []
+    # Filtre : verrous éditoriaux stricts + seuils hybrides + doublon lexical
+    eligible_rows: list[dict] = []
     for score, candidate, entry in scored:
-        audience_relevant = _as_bool(entry.get("audience_relevant"))
-        relevant = _as_bool(entry.get("relevant"))
-        real_interest = _as_bool(entry.get("real_interest"))
+        audience_relevant = editorial.coerce_bool(entry.get("audience_relevant"))
+        relevant = editorial.coerce_bool(entry.get("relevant"))
+        real_interest = editorial.coerce_bool(entry.get("real_interest"))
+        france_impact = editorial.coerce_score(entry.get("france_impact"))
+        interest_level = editorial.coerce_score(entry.get("interest_level"))
+        hook_score = editorial.coerce_score(entry.get("hook_score"))
+        editorial_value = str(entry.get("editorial_value") or "").strip().lower()
+        must_know = editorial.coerce_bool(entry.get("must_know"))
+        reader_reason = " ".join(str(entry.get("reader_reason") or "").split())[:240]
+        gate_payload = {
+            "audience_relevant": audience_relevant,
+            "relevant": relevant,
+            "france_impact": france_impact,
+            "interest_level": interest_level,
+            "hook_score": hook_score,
+            "editorial_value": editorial_value,
+            "reader_reason": reader_reason,
+        }
+        failures = editorial.evaluation_failures(gate_payload, editorial_cfg)
+        if failures:
+            log.info(
+                "Sélection : [%.0f/100] écarté (verrous éditoriaux : %s) — %s | impact=%.0f intérêt=%.0f hook=%.0f valeur=%s",
+                score,
+                " ; ".join(failures),
+                candidate.title[:80],
+                france_impact,
+                interest_level,
+                hook_score,
+                editorial_value or "?",
+            )
+            continue
         band = _eligible_band(score, relevant, real_interest, selection_cfg, audience_relevant)
         if band is None:
             log.info(
-                "Sélection : [%.0f/100] écarté (seuil hybride/audience) — %s | relevant=%s audience=%s real_interest=%s themes=%s",
+                "Sélection : [%.0f/100] écarté (seuil hybride) — %s | relevant=%s audience=%s real_interest=%s",
                 score,
                 candidate.title[:80],
                 relevant,
                 audience_relevant,
                 real_interest,
-                ",".join(getattr(candidate, "_themes", [])),
             )
             continue
         duplicate = False
@@ -382,73 +434,93 @@ def choose_topics(
                 break
         if duplicate:
             continue
-        eligible_entries.append((score, candidate, entry))
+        eligible_rows.append(
+            {
+                "score": score,
+                "candidate": candidate,
+                "entry": entry,
+                "band": band,
+                "audience_relevant": audience_relevant,
+                "relevant": relevant,
+                "real_interest": real_interest,
+                "france_impact": france_impact,
+                "interest_level": interest_level,
+                "hook_score": hook_score,
+                "editorial_value": editorial_value,
+                "must_know": must_know,
+                "reader_reason": reader_reason,
+            }
+        )
 
-    if not eligible_entries:
-        log.info("Sélection : aucun candidat éligible (seuils hybrides / doublons).")
+    if not eligible_rows:
+        log.info("Sélection : aucun candidat éligible (verrous éditoriaux / seuils / doublons).")
         return []
 
-    # Diversité des médias : cooldown strict (derniers posts) + bonus de fraîcheur
-    recent_media = [outlet_label(source) for source in recent_sources(entries, diversity_window)]
     cooldown_media = (
         {outlet_label(source) for source in recent_sources(entries, source_cooldown_posts)}
         if source_cooldown_posts > 0
         else set()
     )
+    for row in eligible_rows:
+        row["fresh"] = outlet_label(row["candidate"].source) not in cooldown_media
 
-    def _source_bonus(source: str) -> float:
-        label = outlet_label(source)
-        if not recent_media:
-            return 0.0
-        if label == recent_media[0]:
-            return 0.0
-        occurrences = recent_media.count(label)
-        if occurrences == 0:
-            return fresh_bonus
-        if occurrences == 1:
-            return recent_bonus
-        return 0.0
+    min_dt = datetime.min.replace(tzinfo=timezone.utc)
 
-    # Tri : médias hors cooldown d'abord, puis score ajusté, bonus, score brut, récence
-    ranked: list[tuple[int, float, float, float, SourceItem, dict]] = []
-    for score, candidate, entry in eligible_entries:
-        label = outlet_label(candidate.source)
-        bonus = _source_bonus(candidate.source)
-        cooldown_tier = 1 if label in cooldown_media else 0
-        ranked.append((cooldown_tier, score + bonus, bonus, score, candidate, entry))
-    ranked.sort(
-        key=lambda row: (
-            -row[0],
-            row[1],
-            row[2],
-            row[3],
-            row[4].published_at or datetime.min.replace(tzinfo=timezone.utc),
-        ),
-        reverse=True,
-    )
-    ordered: list[tuple[int, float, float, float, SourceItem, dict]] = []
-    seen_media: set[str] = set()
-    for row in ranked:
-        label = outlet_label(row[4].source)
-        if label in seen_media:
-            continue
-        ordered.append(row)
-        seen_media.add(label)
-        if len(ordered) >= max_eligible:
+    def _quality(row: dict) -> tuple:
+        return (
+            row["score"],
+            row["interest_level"],
+            row["france_impact"],
+            row["hook_score"],
+            row["candidate"].published_at or min_dt,
+        )
+
+    # Rotation : palier must_know prioritaire, puis 1 média distinct par slot,
+    # préférence média frais uniquement si son score est à <= rotation_margin du meilleur cooldown.
+    ordered_rows: list[dict] = []
+    remaining_rows = list(eligible_rows)
+    selected_media: set[str] = set()
+    use_must_priority = bool(editorial_cfg.get("must_know_priority", True))
+    while remaining_rows and len(ordered_rows) < max_eligible:
+        must_rows = [row for row in remaining_rows if row["must_know"]] if use_must_priority else []
+        tier_rows = must_rows if must_rows else remaining_rows
+        unseen_rows = [
+            row
+            for row in tier_rows
+            if outlet_label(row["candidate"].source) not in selected_media
+        ]
+        pool = unseen_rows or tier_rows
+        fresh_rows = [row for row in pool if row["fresh"]]
+        cooldown_rows = [row for row in pool if not row["fresh"]]
+        best_fresh = max(fresh_rows, key=_quality) if fresh_rows else None
+        best_cooldown = max(cooldown_rows, key=_quality) if cooldown_rows else None
+        if best_fresh is not None and best_cooldown is not None:
+            if best_cooldown["score"] - best_fresh["score"] <= rotation_margin:
+                chosen = best_fresh
+            else:
+                chosen = best_cooldown
+        else:
+            chosen = best_fresh or best_cooldown
+        if chosen is None:
             break
-    # Si moins de médias distincts éligibles que max_eligible, on complète par les meilleurs restants.
-    if len(ordered) < max_eligible:
-        for row in ranked:
-            if row in ordered:
-                continue
-            ordered.append(row)
-            if len(ordered) >= max_eligible:
-                break
+        ordered_rows.append(chosen)
+        remaining_rows.remove(chosen)
+        selected_media.add(outlet_label(chosen["candidate"].source))
+
     log.info(
-        "Sélection : ordre des essais médias = %s (cooldown %d posts = %s)",
-        " > ".join(outlet_label(row[4].source) for row in ordered),
+        "Sélection : ordre des essais (rotation %.0f pts, cooldown %d posts = %s) = %s",
+        rotation_margin,
         source_cooldown_posts,
         ",".join(sorted(cooldown_media)) or "aucun",
+        " > ".join(
+            "{source}({score:.0f}{mk}{fresh})".format(
+                source=outlet_label(row["candidate"].source),
+                score=row["score"],
+                mk="/MK" if row["must_know"] else "",
+                fresh="/frais" if row["fresh"] else "/cooldown",
+            )
+            for row in ordered_rows
+        ),
     )
 
     allowed_themes = {
@@ -474,11 +546,14 @@ def choose_topics(
         return "autre"
 
     results: list[Selection] = []
-    for cooldown_tier, rank_score, bonus, score, candidate, entry in ordered:
-        audience_relevant = _as_bool(entry.get("audience_relevant"))
-        relevant = _as_bool(entry.get("relevant"))
-        real_interest = _as_bool(entry.get("real_interest"))
-        band = _eligible_band(score, relevant, real_interest, selection_cfg, audience_relevant) or "priorite"
+    for row in ordered_rows:
+        score = float(row["score"])
+        candidate: SourceItem = row["candidate"]
+        entry: dict = row["entry"]
+        band = row["band"]
+        audience_relevant = row["audience_relevant"]
+        relevant = row["relevant"]
+        real_interest = row["real_interest"]
         category = str(entry.get("category") or "autre").strip().lower()[:40] or "autre"
         local_themes = list(getattr(candidate, "_themes", []))
         theme = _normalize_theme(entry.get("editorial_theme"), local_themes)
@@ -493,24 +568,33 @@ def choose_topics(
             relevant=relevant,
             real_interest=real_interest,
             band=band,
-            diversity_bonus=bonus,
-            rank_score=rank_score,
+            diversity_bonus=0.0,
+            rank_score=score,
             audience_relevant=audience_relevant,
             editorial_theme=theme,
             themes=local_themes,
+            france_impact=float(row["france_impact"]),
+            interest_level=float(row["interest_level"]),
+            hook_score=float(row["hook_score"]),
+            editorial_value=str(row["editorial_value"]),
+            must_know=bool(row["must_know"]),
+            reader_reason=str(row["reader_reason"]),
         )
         results.append(selection)
         log.info(
-            "Sélection : candidat éligible [%.0f/100 · %s · %s] %s — %s (%s, rang=%.1f, bonus=+%.0f, cooldown=%s, mentions=%.1f, Google=%d, thèmes=%s)",
+            "Sélection : candidat éligible [%.0f/100 · %s · %s] %s — %s (%s, impact=%.0f, intérêt=%.0f, hook=%.0f, valeur=%s, must_know=%s, %s, mentions=%.1f, Google=%d, thèmes=%s)",
             score,
             band,
             theme,
             candidate.title[:90],
             outlet_label(candidate.source),
             candidate.url,
-            rank_score,
-            bonus,
-            "oui" if cooldown_tier else "non",
+            selection.france_impact,
+            selection.interest_level,
+            selection.hook_score,
+            selection.editorial_value,
+            "oui" if selection.must_know else "non",
+            "frais" if row["fresh"] else "cooldown",
             selection.mentions,
             selection.google_matches,
             ",".join(local_themes),

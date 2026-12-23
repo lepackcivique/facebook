@@ -183,6 +183,7 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 if not dry_run:
                     _record_skipped(state_path, entries, selection, "matériau source insuffisant")
                 continue
+            source_title = _source_title(item, article_data)
 
             facts = ai_client.make_facts(material)
             if not facts.get("newsworthy", True) or not facts.get("facts"):
@@ -205,7 +206,6 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                     )
                 continue
 
-            source_title = _source_title(item, article_data)
             log.info("Titre source officiel : %s", source_title)
             log.info(
                 "Fiche de faits : %d fait(s) | sujet : %s | palette : %s",
@@ -213,6 +213,54 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 facts.get("topic", "?"),
                 facts.get("palette", "classique"),
             )
+
+            verify_payload = {
+                "title": item.title,
+                "source": outlet_label(item.source),
+                "summary": item.summary[:700],
+                "source_title": source_title,
+                "published_at": item.published_at.isoformat() if item.published_at else None,
+                "editorial_theme": selection.editorial_theme,
+                "themes": getattr(item, "_themes", []),
+            }
+            final_editorial = {
+                "audience_relevant": selection.audience_relevant,
+                "relevant": selection.relevant,
+                "real_interest": selection.real_interest,
+                "france_impact": selection.france_impact,
+                "interest_level": selection.interest_level,
+                "hook_score": selection.hook_score,
+                "editorial_value": selection.editorial_value,
+                "must_know": selection.must_know,
+                "reader_reason": selection.reader_reason,
+            }
+            try:
+                verdict = ai_client.verify_editorial_story(verify_payload, facts)
+                failures = editorial.evaluation_failures(verdict, editorial_cfg)
+                if failures:
+                    reason = "vérification éditoriale avant rédaction : " + " ; ".join(failures)
+                    log.info(
+                        "Candidat écarté après fiche de faits (%s) — %s",
+                        " ; ".join(failures),
+                        item.title[:90],
+                    )
+                    if not dry_run:
+                        _record_skipped(state_path, entries, selection, reason)
+                    continue
+                final_editorial = verdict
+                log.info(
+                    "Vérification éditoriale avant rédaction : impact=%.0f intérêt=%.0f hook=%.0f valeur=%s must_know=%s",
+                    float(verdict.get("france_impact", 0)),
+                    float(verdict.get("interest_level", 0)),
+                    float(verdict.get("hook_score", 0)),
+                    verdict.get("editorial_value", "?"),
+                    "oui" if verdict.get("must_know") else "non",
+                )
+            except Exception as exc:  # noqa: BLE001
+                log.warning(
+                    "Vérification éditoriale indépendante indisponible (%s) — verrous de sélection conservés",
+                    exc,
+                )
 
             article = ai_client.write_article(facts, source_title)
         except ai_mod.AIError as exc:
@@ -231,6 +279,23 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
             " | ".join(article["title_lines"]),
         )
         log.info("Article : %d mots | hashtags : %s", len(article["body"].split()), " ".join(article["hashtags"]))
+
+        final_gate = {
+            "audience_relevant": final_editorial.get("audience_relevant", selection.audience_relevant),
+            "relevant": final_editorial.get("relevant", selection.relevant),
+            "france_impact": final_editorial.get("france_impact", selection.france_impact),
+            "interest_level": final_editorial.get("interest_level", selection.interest_level),
+            "hook_score": final_editorial.get("hook_score", selection.hook_score),
+            "editorial_value": final_editorial.get("editorial_value", selection.editorial_value),
+            "reader_reason": final_editorial.get("reader_reason", selection.reader_reason),
+        }
+        final_failures = editorial.evaluation_failures(final_gate, editorial_cfg)
+        if final_failures:
+            reason = "vérification éditoriale avant publication : " + " ; ".join(final_failures)
+            log.info("Publication annulée avant rendu (%s) — %s", " ; ".join(final_failures), item.title[:90])
+            if not dry_run:
+                _record_skipped(state_path, entries, selection, reason)
+            continue
 
         out_dir = root / cfg.get("paths", {}).get("outputs", "outputs")
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -311,9 +376,15 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 "category": selection.category,
                 "score": selection.score,
                 "band": selection.band,
-                "relevant": selection.relevant,
-                "real_interest": selection.real_interest,
-                "audience_relevant": selection.audience_relevant,
+                "relevant": final_editorial.get("relevant", selection.relevant),
+                "real_interest": final_editorial.get("real_interest", selection.real_interest),
+                "audience_relevant": final_editorial.get("audience_relevant", selection.audience_relevant),
+                "france_impact": final_editorial.get("france_impact", selection.france_impact),
+                "interest_level": final_editorial.get("interest_level", selection.interest_level),
+                "hook_score": final_editorial.get("hook_score", selection.hook_score),
+                "editorial_value": final_editorial.get("editorial_value", selection.editorial_value),
+                "must_know": final_editorial.get("must_know", selection.must_know),
+                "reader_reason": final_editorial.get("reader_reason", selection.reader_reason),
                 "editorial_theme": selection.editorial_theme,
                 "themes": selection.themes,
                 "event_key": event_key,

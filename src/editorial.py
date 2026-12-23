@@ -174,6 +174,85 @@ def event_signature(title: str) -> str:
     return "-".join(tokens[:10])[:120] or "evenement"
 
 
+def coerce_bool(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return bool(value)
+    return str(value or "").strip().lower() in ("true", "vrai", "oui", "yes", "1")
+
+
+def coerce_score(value: Any, default: float = 0.0) -> float:
+    if isinstance(value, (int, float)):
+        score = float(value)
+    else:
+        match = re.search(r"-?\d+(?:[.,]\d+)?", str(value or ""))
+        if not match:
+            return float(default)
+        try:
+            score = float(match.group(0).replace(",", "."))
+        except ValueError:
+            return float(default)
+    return max(0.0, min(100.0, score))
+
+
+DEFAULT_ALLOWED_EDITORIAL_VALUES = ("majeur", "fort", "utile_direct")
+GENERIC_READER_REASONS = {
+    "sujet important",
+    "actualite importante",
+    "information importante",
+    "utile pour la communaute",
+    "interessant",
+    "tres important",
+    "pour informer",
+    "actualite chaude",
+    "sujet pertinent",
+}
+
+
+def evaluation_failures(payload: dict, editorial_cfg: dict | None = None) -> list[str]:
+    cfg = editorial_cfg or {}
+    failures: list[str] = []
+    if not coerce_bool(payload.get("relevant")):
+        failures.append("relevant=false")
+    if not coerce_bool(payload.get("audience_relevant")):
+        failures.append("audience_relevant=false")
+
+    impact = coerce_score(payload.get("france_impact"))
+    min_impact = float(cfg.get("min_france_impact", 60))
+    if impact < min_impact:
+        failures.append(f"france_impact {impact:.0f} < {min_impact:.0f}")
+
+    interest = coerce_score(payload.get("interest_level"))
+    min_interest = float(cfg.get("min_interest_level", 60))
+    if interest < min_interest:
+        failures.append(f"interest_level {interest:.0f} < {min_interest:.0f}")
+
+    hook = coerce_score(payload.get("hook_score"))
+    min_hook = float(cfg.get("min_hook_score", 60))
+    if hook < min_hook:
+        failures.append(f"hook_score {hook:.0f} < {min_hook:.0f}")
+
+    allowed = {
+        str(item).strip().lower()
+        for item in (cfg.get("allowed_editorial_values") or DEFAULT_ALLOWED_EDITORIAL_VALUES)
+        if str(item).strip()
+    }
+    editorial_value = str(payload.get("editorial_value") or "").strip().lower()
+    if editorial_value not in allowed:
+        failures.append(f"editorial_value '{editorial_value or '?'}' non autorisée")
+
+    reader_reason = " ".join(str(payload.get("reader_reason") or "").split())
+    reader_key = _normalize(reader_reason)
+    if len(reader_reason) < 25 or (reader_key and reader_key in GENERIC_READER_REASONS):
+        failures.append("reader_reason vague ou absente")
+    return failures
+
+
+def evaluation_passes(payload: dict, editorial_cfg: dict | None = None) -> bool:
+    return not evaluation_failures(payload, editorial_cfg)
+
+
 def fallback_duplicate(title: str, recent_posts: list[dict]) -> dict | None:
     current = event_tokens(title)
     if not current:
