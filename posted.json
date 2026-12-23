@@ -2051,5 +2051,41 @@
     "photo_bottom": "outputs/webphoto_20261223_083932_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_083932.png"
+  },
+  {
+    "id": "https://www.tsa-algerie.com/?p=308260",
+    "article_url": "https://www.tsa-algerie.com/air-algerie-appel-doffres-en-janvier-pour-un-achat-record-de-56-avions/",
+    "source": "TSA Algérie",
+    "source_feed": "TSA Algérie",
+    "status": "published",
+    "published_at": "2026-12-23T09:18:42+00:00",
+    "fb_post_id": "111342185251791_1145817165147924",
+    "title": "طيران الجزائر يطلق صفقة تاريخية لشراء 56 طائرة جديدة في يناير بهدف رفع عدد المسافرين لملايين",
+    "title_lines": [
+      "طيران الجزائر يطلق صفقة تاريخية",
+      "لشراء 56 طائرة جديدة في يناير",
+      "بهدف رفع عدد المسافرين لملايين"
+    ],
+    "source_title": "Air Algérie : appel d'offres en janvier pour un achat record de 56 avions",
+    "category": "voyages & transport",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "air-algerie-appel-offres-56-avions",
+    "event_summary": "Air Algérie annonce le lancement d'un appel d'offres en janvier 2027 pour l'acquisition de 56 nouveaux avions.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Annonce d'un appel d'offres massif par Air Algérie pour 56 avions, intéressant fortement la diaspora voyageant entre la France et l'Algérie.",
+    "photo_top": "outputs/webphoto_20261223_091824_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261223_091824.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261223_091824.png"
   }
 ]
