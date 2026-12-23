@@ -2609,5 +2609,37 @@
     "photo_bottom": "outputs/ai_20261223_183257.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261223_183257.png"
+  },
+  {
+    "id": "https://www.20minutes.fr/politique/4271907-20261223-presidentielle-2027-vacances-tout-faut-savoir-voter-procuration-nouvelles-dates?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/politique/4271907-20261223-presidentielle-2027-vacances-tout-faut-savoir-voter-procuration-nouvelles-dates",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril)",
+    "processed_at": "2026-12-23T19:12:51+00:00",
+    "title": "Présidentielle 2027 : Vous serez en vacances ? Tout ce qu’il faut savoir pour voter par procuration aux nouvelles dates",
+    "source_title": "Présidentielle 2027 : Vous serez en vacances ? Tout ce qu’il faut savoir pour voter par procuration aux nouvelles dates",
+    "category": "politique",
+    "score": 79.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.ladepeche.fr/2026/12/23/decryptage-presidentielle-2027-vacances-complot-contre-lfi-1er-mai-quel-impact-va-vraiment-avoir-le-changement-de-dates-du-scrutin-13717785.php",
+    "article_url": "https://www.ladepeche.fr/2026/12/23/decryptage-presidentielle-2027-vacances-complot-contre-lfi-1er-mai-quel-impact-va-vraiment-avoir-le-changement-de-dates-du-scrutin-13717785.php",
+    "source": "La Dépêche",
+    "source_feed": "La Dépêche",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril)",
+    "processed_at": "2026-12-23T19:12:54+00:00",
+    "title": "DÉCRYPTAGE. Présidentielle 2027 : vacances, \"complot contre LFI\", 1er mai... Quel impact va vraiment avoir le changement de dates du scrutin ?",
+    "source_title": "DÉCRYPTAGE. Présidentielle 2027 : vacances, \"complot contre LFI\", 1er mai... Quel impact va vraiment avoir le changement de dates du scrutin ?",
+    "category": "politique",
+    "score": 76.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
   }
 ]
