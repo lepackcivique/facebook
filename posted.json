@@ -2358,5 +2358,40 @@
     "photo_bottom": null,
     "ai_visual": false,
     "image": "outputs/post_20261223_135756.png"
+  },
+  {
+    "id": "https://www.lefigaro.fr/actualite-france/pourquoi-paris-veut-desormais-rendre-hommage-aux-travailleurs-immigres-chaque-1er-janvier-20261223",
+    "article_url": "https://www.lefigaro.fr/actualite-france/pourquoi-paris-veut-desormais-rendre-hommage-aux-travailleurs-immigres-chaque-1er-janvier-20261223",
+    "source": "Le Figaro",
+    "source_feed": "Le Figaro",
+    "status": "published",
+    "published_at": "2026-12-23T14:38:46+00:00",
+    "fb_post_id": "111342185251791_1146094128453561",
+    "title": "باريس تقترح تكريم العمال المهاجرين في الأول من يناير كل عام تقديراً لدورهم التاريخي في إعادة بناء فرنسا",
+    "title_lines": [
+      "باريس تقترح تكريم العمال المهاجرين",
+      "في الأول من يناير كل عام تقديراً",
+      "لدورهم التاريخي في إعادة بناء فرنسا"
+    ],
+    "source_title": "Pourquoi Paris veut désormais rendre hommage aux travailleurs immigrés chaque 1er janvier",
+    "category": "immigration",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "immigration",
+    "themes": [
+      "immigration"
+    ],
+    "event_key": "hommage-travailleurs-immigres-paris-1er-janvier",
+    "event_summary": "La ville de Paris souhaite rendre hommage aux travailleurs immigrés chaque 1er janvier.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Proposition de la mairie de Paris de rendre hommage aux travailleurs immigrés chaque 1er janvier, sujet touchant directement la diaspora et l'histoire des immigrés maghrébins en France.",
+    "photo_top": "outputs/webphoto_20261223_143819_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_143819_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_143819.png"
   }
 ]
