@@ -2087,5 +2087,43 @@
     "photo_bottom": "outputs/ai_20261223_091824.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261223_091824.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/23/immigration/etudiants-algeriens-en-france-moins-de-visas-et-des-titres-de-sejour-menaces-avec-retailleau-66/",
+    "article_url": "https://observalgerie.com/2026/12/23/immigration/etudiants-algeriens-en-france-moins-de-visas-et-des-titres-de-sejour-menaces-avec-retailleau-66/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-23T09:57:46+00:00",
+    "fb_post_id": "111342185251791_1145844138478560",
+    "title": "قيود جديدة لبرونو ريتايو تستهدف الطلاب الجزائريين وتلغي إقاماتهم عند أول رسوب",
+    "title_lines": [
+      "قيود جديدة لبرونو ريتايو",
+      "تستهدف الطلاب الجزائريين",
+      "وتلغي إقاماتهم عند أول رسوب"
+    ],
+    "source_title": "Ãtudiants algÃ©riens en France : moins de visas et des titres de sÃ©jour menacÃ©s avec Retailleau",
+    "category": "immigration",
+    "score": 92.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "immigration",
+    "themes": [
+      "immigration",
+      "maghreb",
+      "politique",
+      "visas_voyages"
+    ],
+    "event_key": "programme-immigration-retailleau-etudiants-algeriens",
+    "event_summary": "Présentation par Bruno Retailleau de propositions sur l'immigration et les étudiants étrangers, ciblant notamment les Algériens.",
+    "mentions": 3.4,
+    "google_matches": 4,
+    "reason": "Sujet brûlant et direct sur les menaces de restrictions de visas et durcissement des titres de séjour pour les étudiants algériens en France.",
+    "photo_top": "outputs/webphoto_20261223_095723_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_095723_2_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_095723.png"
   }
 ]
