@@ -13,6 +13,8 @@ from urllib.parse import quote
 import requests
 from PIL import Image, ImageEnhance, ImageOps
 
+from .image_quality import is_nearly_black
+
 log = logging.getLogger(__name__)
 
 PALETTE_LOOKS = {
@@ -167,7 +169,15 @@ def generate_visual(
     """Génère le visuel IA (portrait/scène, sans texte) destiné au collage."""
     image_cfg = cfg.get("image", {})
     provider = str(image_cfg.get("provider", "cloudflare")).lower()
-    tries = max(1, int(image_cfg.get("max_ai_tries", 2)))
+    cf_tries = max(0, int(image_cfg.get("max_ai_tries", 1)))
+    poll_tries = (
+        max(0, int(image_cfg.get("max_pollinations_tries", 2)))
+        if image_cfg.get("pollinations_fallback", True)
+        else 0
+    )
+    if provider == "pollinations":
+        cf_tries = 0
+        poll_tries = max(1, poll_tries, int(image_cfg.get("max_ai_tries", 1)))
     check_text = bool(image_cfg.get("check_ai_text", True))
     pollinations_model = str(image_cfg.get("pollinations_model", "flux"))
     prompt = build_visual_prompt(facts, cfg)
@@ -185,23 +195,45 @@ def generate_visual(
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / (f"ai_{stamp}.jpg" if variant <= 0 else f"ai_{stamp}_{variant + 1}.jpg")
 
-    for attempt in range(1, tries + 1):
+    attempts: list[tuple[str, int]] = []
+    attempts.extend(("cloudflare", index) for index in range(1, cf_tries + 1))
+    attempts.extend(("pollinations", index) for index in range(1, poll_tries + 1))
+    if not attempts:
+        log.warning("Visuel IA : aucun fournisseur configuré (Cloudflare/Pollinations)")
+        return None
+
+    total_attempts = len(attempts)
+    for attempt_index, (provider_name, provider_attempt) in enumerate(attempts, start=1):
+        attempt_prompt = prompt
+        if provider_name == "pollinations" or attempt_index > 1:
+            attempt_prompt = attempt_prompt.replace(
+                "DO NOT INCLUDE",
+                "CRITICAL: plain neutral studio background; no flag, no emblem, no badge, no plaque, no sign. DO NOT INCLUDE",
+            )[:2048]
+
         data: bytes | None = None
-        source = ""
-        if provider == "cloudflare":
-            data = _cloudflare_flux(prompt, cfg)
+        if provider_name == "cloudflare":
+            data = _cloudflare_flux(attempt_prompt, cfg)
             source = "Cloudflare FLUX"
-        if not data and image_cfg.get("pollinations_fallback", True):
-            data = _pollinations(prompt, 1024, 1280, model=pollinations_model)
+        else:
+            data = _pollinations(attempt_prompt, 1024, 1280, model=pollinations_model)
             source = "Pollinations (secours)"
         if not data:
-            log.warning("Visuel IA : aucune image reçue (essai %d/%d)", attempt, tries)
+            log.warning(
+                "Visuel IA : aucune image reçue de %s (essai %d/%d)",
+                source,
+                attempt_index,
+                total_attempts,
+            )
             continue
 
         try:
             image = _prepare_ai_image(data, strip_bottom=source.startswith("Pollinations"))
         except Exception as exc:  # noqa: BLE001
             log.warning("Visuel IA illisible (%s) — essai suivant", exc)
+            continue
+        if is_nearly_black(image):
+            log.warning("Visuel IA rejeté (image quasi noire) — essai suivant (%s)", source)
             continue
 
         report: dict = {
@@ -227,20 +259,28 @@ def generate_visual(
         log.info(
             "Visuel IA %s (essai %d/%d) : texte/logo=%s | qualité=%s | sujet=%s | composition=%s",
             source,
-            attempt,
-            tries,
+            attempt_index,
+            total_attempts,
             report.get("contains_text_or_logo"),
             report.get("visual_quality"),
             report.get("subject_match"),
             report.get("composition"),
         )
         if report.get("contains_text_or_logo"):
-            log.info("Visuel IA rejeté (texte, chiffres ou logo détecté) — nouvel essai (%s)", report.get("notes", ""))
+            log.info(
+                "Visuel IA rejeté (texte, chiffres ou logo détecté) — essai suivant (%s)",
+                report.get("notes", ""),
+            )
             continue
 
         image.save(out_path, format="JPEG", quality=92, optimize=True)
         log.info("Visuel IA retenu (%s) : %s", source, out_path)
         return out_path
 
-    log.warning("Aucun visuel IA valide après %d essai(s) : collage sans visuel IA", tries)
+    log.warning(
+        "Aucun visuel IA valide après %d tentative(s) (Cloudflare=%d, Pollinations=%d) : panneau éditorial de secours",
+        total_attempts,
+        cf_tries,
+        poll_tries,
+    )
     return None

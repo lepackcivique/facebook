@@ -15,6 +15,7 @@ import requests
 from PIL import Image, ImageOps
 
 from . import extract
+from .image_quality import is_nearly_black
 from .select import similarity
 from .sources import SourceItem, normalize_url
 
@@ -372,6 +373,9 @@ def _try_download_urls(
         ratio = width / float(height)
         if ratio < 0.45 or ratio > 2.8:
             continue
+        if is_nearly_black(image):
+            log.info("Photo écartée (image quasi noire) : %s", url[:95])
+            continue
         fingerprint = _dhash(image)
         if any(
             other.padded == padded and _hamming(fingerprint, other.dhash) <= 8
@@ -427,7 +431,30 @@ def _try_download_urls(
     return added
 
 
-def _photo_queries(facts: dict) -> list[str]:
+QUERY_STOPWORDS = {
+    "les", "des", "une", "dans", "avec", "pour", "apres", "après", "sur", "par",
+    "aux", "pour", "son", "ses", "leur", "leurs", "qui", "que", "quoi", "dont",
+    "cette", "ces", "cet", "entre", "contre", "sans", "sous", "vers", "chez",
+    "depuis", "pendant", "avant", "apres", "était", "sont", "ont", "avec",
+}
+
+
+def _compact_query(text: str, max_words: int = 5) -> str:
+    words = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9\u0600-\u06FF]+", str(text or ""))
+    kept: list[str] = []
+    seen: set[str] = set()
+    for word in words:
+        lowered = word.lower()
+        if len(lowered) < 3 or lowered in QUERY_STOPWORDS or lowered in seen:
+            continue
+        seen.add(lowered)
+        kept.append(word)
+        if len(kept) >= max_words:
+            break
+    return " ".join(kept)
+
+
+def _photo_queries(facts: dict, extra_titles: tuple[str, ...] = ()) -> list[str]:
     raw = facts.get("photo_queries") or []
     if isinstance(raw, str):
         raw = [raw]
@@ -436,10 +463,22 @@ def _photo_queries(facts: dict) -> list[str]:
         cleaned = _squash(item)
         if cleaned and cleaned not in queries:
             queries.append(cleaned)
+        if len(queries) >= 2:
+            break
     topic = _squash(facts.get("topic"))
     if topic and topic not in queries:
         queries.append(topic)
-    return queries[:3]
+    for title in extra_titles:
+        if len(queries) >= 4:
+            break
+        compact = _compact_query(title)
+        if len(compact.split()) >= 2 and compact not in queries:
+            queries.append(compact)
+    if len(queries) < 4 and facts.get("facts"):
+        compact_facts = _compact_query(" ".join(str(x) for x in (facts.get("facts") or [])[:2]))
+        if len(compact_facts.split()) >= 2 and compact_facts not in queries:
+            queries.append(compact_facts)
+    return queries[:4]
 
 
 def _score(candidate: PhotoCandidate, for_top: bool) -> float:
@@ -567,7 +606,7 @@ def find_photos(
         )
         log.info("Photos web : %d après le cluster (%d URL(s) examinée(s))", len(candidates), len(cluster_urls))
 
-    queries = _photo_queries(facts)
+    queries = _photo_queries(facts, (selected.title, article_data.title))
 
     # 3) Google Images puis Bing Images uniquement si nécessaire
     if _needs_more(candidates) and queries:

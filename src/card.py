@@ -8,6 +8,9 @@ import re
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from PIL import Image
+
+from .image_quality import is_nearly_black
 
 log = logging.getLogger(__name__)
 
@@ -56,12 +59,34 @@ def _title_lines_html(lines: list[str]) -> str:
     return "\n".join(parts)
 
 
-def _photo_tag(path: Path | None) -> str:
+def _fallback_panel(brand: str) -> str:
+    safe_brand = html.escape(brand, quote=True)
+    return (
+        '<div class="fallback-visual">'
+        '<span class="fallback-orbit orbit-a"></span>'
+        '<span class="fallback-orbit orbit-b"></span>'
+        f'<span class="fallback-brand">{safe_brand}</span>'
+        '</div>'
+    )
+
+
+def _photo_tag(path: Path | None, brand: str, side: str) -> str:
     if not path:
-        return ""
+        log.warning("Photo %s absente : panneau éditorial de secours utilisé", side)
+        return _fallback_panel(brand)
     candidate = Path(path)
     if not candidate.exists():
-        return ""
+        log.warning("Photo %s introuvable (%s) : panneau éditorial de secours utilisé", side, candidate)
+        return _fallback_panel(brand)
+    try:
+        with Image.open(candidate) as image:
+            image.load()
+            if is_nearly_black(image.convert("RGB")):
+                log.warning("Photo %s quasi noire (%s) : panneau éditorial de secours utilisé", side, candidate)
+                return _fallback_panel(brand)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Photo %s illisible (%s : %s) : panneau éditorial utilisé", side, candidate, exc)
+        return _fallback_panel(brand)
     return f'<img src="{_data_uri(candidate)}" alt="">'
 
 
@@ -98,8 +123,8 @@ def render_card(
     rendered = (
         template.replace("{{FONT_URL}}", _data_uri(font_path, "font/ttf"))
         .replace("{{LOGO_URL}}", _data_uri(logo_path))
-        .replace("{{TOP_TAG}}", _photo_tag(photo_top))
-        .replace("{{BOTTOM_TAG}}", _photo_tag(photo_bottom))
+        .replace("{{TOP_TAG}}", _photo_tag(photo_top, brand, "haut"))
+        .replace("{{BOTTOM_TAG}}", _photo_tag(photo_bottom, brand, "bas"))
         .replace("{{C_BG1}}", palette["bg1"])
         .replace("{{C_BG2}}", palette["bg2"])
         .replace("{{C_ACCENT}}", palette["accent"])
