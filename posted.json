@@ -2198,5 +2198,41 @@
     "photo_bottom": "outputs/webphoto_20261223_111716_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_111716.png"
+  },
+  {
+    "id": "67949ba75ad6cc37",
+    "article_url": "https://www.yabiladi.com/articles/details/211394/espagne-homme-avoue-television-avoir.html",
+    "source": "Yabiladi",
+    "source_feed": "Yabiladi",
+    "status": "published",
+    "published_at": "2026-12-23T11:57:57+00:00",
+    "fb_post_id": "111342185251791_1145938061802501",
+    "title": "اعتراف صادم على الهواء في إسبانيا رجل يقر بتعمد دهس مواطن مغربي بسيارته إثر خلاف في منطقة مورسيا",
+    "title_lines": [
+      "اعتراف صادم على الهواء في إسبانيا",
+      "رجل يقر بتعمد دهس مواطن مغربي",
+      "بسيارته إثر خلاف في منطقة مورسيا"
+    ],
+    "source_title": "Espagne : un homme avoue à la télévision avoir volontairement renversé un Marocain",
+    "category": "immigration & justice",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "immigration",
+    "themes": [
+      "immigration",
+      "maghreb"
+    ],
+    "event_key": "aveu-tele-agression-espagne",
+    "event_summary": "Un invité avoue en direct à la télévision espagnole avoir volontairement renversé un Marocain.",
+    "mentions": 2.0,
+    "google_matches": 0,
+    "reason": "Sujet fort sur une agression contre un ressortissant marocain en Espagne, repris par plusieurs médias et touchant directement la sécurité des Maghrébins en Europe.",
+    "photo_top": "outputs/webphoto_20261223_115734_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_115734_4_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_115734.png"
   }
 ]
