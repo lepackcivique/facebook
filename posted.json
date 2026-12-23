@@ -1985,5 +1985,71 @@
     "photo_bottom": "outputs/webphoto_20261223_075821_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_075821.png"
+  },
+  {
+    "id": "https://www.20minutes.fr/politique/4271769-20261223-direct-presidentielle-2027-amine-kessaci-rejoint-glucksmann-nunez-veut-proteger-campagne-liberte-reunion?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/politique/4271769-20261223-direct-presidentielle-2027-amine-kessaci-rejoint-glucksmann-nunez-veut-proteger-campagne-liberte-reunion",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : أمين كيساسي يغادر حزب البيئيين ويعلن دعمه لرفائيل غلوكسمان في الانتخابات الرئاسية لعام 2027)",
+    "processed_at": "2026-12-23T08:39:07+00:00",
+    "title": "EN DIRECT Présidentielle 2027 : Amine Kessaci rejoint Glucksmann, Nuñez veut protéger la campagne et la liberté de réunion…",
+    "source_title": "EN DIRECT Présidentielle 2027 : Amine Kessaci rejoint Glucksmann, Nuñez veut protéger la campagne et la liberté de réunion…",
+    "category": "politique 2027",
+    "score": 67.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-je-continue-a-dire-qu-il-faut-un-candidat-de-la-droite-et-du-centre-indique-catherine-vautrin-ministre-des-armees_VN-202612230217.html",
+    "article_url": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-2027-je-continue-a-dire-qu-il-faut-un-candidat-de-la-droite-et-du-centre-indique-catherine-vautrin-ministre-des-armees_VN-202612230217.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-23T08:39:14+00:00",
+    "title": "Présidentielle 2027: \"Je continue à dire qu'il faut un candidat de la droite et du centre\", indique Catherine Vautrin, ministre des Armées",
+    "source_title": "Présidentielle 2027: \"Je continue à dire qu'il faut un candidat de la droite et du centre\", indique Catherine Vautrin, ministre des Armées",
+    "category": "politique 2027",
+    "score": 65.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "1976532 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/france/2026-12-23/presidentielle-2027-quest-ce-que-letat-jacobin-modele-dorganisation-combattu-par",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "published",
+    "published_at": "2026-12-23T08:39:48+00:00",
+    "fb_post_id": "111342185251791_1145791635150477",
+    "title": "الرئاسية 2027.. ديفيد ليزنار يواجه الدولة اليعقوبية ونموذجها المركزي",
+    "title_lines": [
+      "الرئاسية 2027.. ديفيد ليزنار يواجه",
+      "الدولة اليعقوبية ونموذجها المركزي"
+    ],
+    "source_title": "Présidentielle 2027 : qu'est-ce que l'«Etat jacobin», modèle d'organisation combattu par David Lisnard ?",
+    "category": "politique 2027",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "politique",
+    "themes": [
+      "politique"
+    ],
+    "event_key": "david-lisnard-etat-jacobin-2027",
+    "event_summary": "Présentation des prises de position de David Lisnard et de sa vision de l'État jacobin en vue de l'élection présidentielle de 2027.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Analyse de la ligne politique de David Lisnard, candidat en vue pour la présidentielle.",
+    "photo_top": "outputs/webphoto_20261223_083932_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_083932_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_083932.png"
   }
 ]
