@@ -41,6 +41,7 @@ Règles d'exactitude (absolues) :
 - Si le matériau contient moins de deux faits solides exploitables, mets newsworthy à false.
 
 Champs à produire :
+- story_hook : en UNE phrase courte EN ARABE (4 à 12 mots), le fait le plus concret, marquant ou contre-intuitif qui donne envie de lire l'article (cause, obstacle précis, retournement, enjeu humain fort), uniquement s'il figure dans le matériau ; ne jamais inventer. Ex. : « اختلاف تاريخ ميلاد والدته يعرقل ملف تجنيسه ». Si aucun élément marquant n'existe, reprends le fait principal.
 - facts : 5 à 10 puces factuelles (qui, quoi, quand, où — lieu précis tel qu'écrit dans l'article, ex. « Vienne (Isère) » —, âge, chiffres, causes, circonstances, conséquences, réactions des autorités ou personnes concernées si présentes, contexte utiles pour un titre représentatif).
 - key_numbers : liste des chiffres, dates, montants et âges exacts utiles (recopiés du matériau).
 - context : 2 à 3 phrases de contexte factuel.
@@ -51,18 +52,22 @@ Champs à produire :
 - palette : une clé parmi ["classique", "ocean", "emeraude", "ambre", "pourpre"].
 
 Réponds STRICTEMENT en JSON :
-{"newsworthy": true, "topic": "...", "facts": ["..."], "key_numbers": ["..."], "context": "...", "visual_subject": "...", "visual_elements": ["..."], "mood": "...", "photo_queries": ["..."], "palette": "classique"}"""
+{"newsworthy": true, "topic": "...", "story_hook": "...", "facts": ["..."], "key_numbers": ["..."], "context": "...", "visual_subject": "...", "visual_elements": ["..."], "mood": "...", "photo_queries": ["..."], "palette": "classique"}"""
 
 ARTICLE_SYSTEM = """Tu es journaliste professionnel spécialisé dans l'actualité française, chargé de rédiger des publications Facebook pour la communauté arabophone vivant en France (page ghorbalife).
 Tu reçois le TITRE SOURCE officiel d'un article de presse français et la fiche factuelle (JSON) de cet article.
 
 Ta mission : transformer cette actualité en une publication arabe professionnelle, captivante, facile à comprendre et strictement fidèle aux faits.
 
-1) TITRE — titre-résumé arabe REPRÉSENTATIF, COMPLET et ACCROCHEUR (style grand média d'information) :
-- Construis le titre à partir du TITRE SOURCE et de la fiche factuelle (JSON) : reprends TOUTES les informations du TITRE SOURCE et ajoute 1 à 3 précisions VÉRIFIÉES de la fiche qui rendent le titre plus représentatif (âge, ville, hauteur, circonstance, conséquence, chiffre clé) quand elles y figurent.
-- Le titre doit être accrocheur et informatif, compréhensible dès la première lecture, avec les informations les plus importantes ; formulation journalistique dynamique (verbes forts, tournures naturelles, ponctuation « .. » ou « : »), digne d'un grand média, sans fausse promesse ni sensationnalisme.
-- Un adjectif émotionnel est autorisé UNIQUEMENT si les faits le soutiennent (ex. « حادث مؤلم » si la fiche mentionne une hospitalisation en urgence absolue ou un accident grave) ; jamais de sensationnalisme inventé.
-- EXACTITUDE STRICTE : chaque nom, âge, lieu, chiffre, date, citation, nuance et conséquence du titre doit figurer dans le TITRE SOURCE ou dans la fiche de faits. N'invente rien, ne contredis pas la fiche, ne retire aucune information clé du titre source. Corrige les pièges géographiques (ex. Vienne (Isère) → « فيين (إيزير) », pas « فيينا » qui est Vienne en Autriche).
+1) TITRE — HOOK arabe ACCROCHEUR et FIDÈLE (bandeau de la photo, style grand média d'information) :
+- Le titre doit d'abord DONNER ENVIE DE CLIQUER par un fait concret, un obstacle précis, un retournement ou un enjeu humain fort — tout en restant 100 % exact et vérifiable.
+- PRIORITÉ ABSOLUE : place le `story_hook` de la fiche dans les 2 premières lignes (ou un équivalent arabe strictement fidèle). Ne commence JAMAIS par l'âge, la ville ou une formule vague (« معركة إدارية », « صعوبات معقدة », « قضية غامضة ») quand un hook concret existe.
+- Structure recommandée : cause/obstacle/retournement en LIGNE1 → conséquence/enjeu en LIGNE2 → décision, lieu ou issue en LIGNE3+.
+- Style : verbe fort et précis, rythme court, tournure journalistique naturelle, contraste ou ironie factuelle si les faits le permettent ; pas de sensationnalisme, pas de fausse promesse. N'utilise jamais un mot choc non soutenu par la fiche (ex. « فضيحة », « صادم », « نهائي », « يفقد الجنسية ») et ne transforme pas une procédure en condamnation définitive.
+- Reprends les informations clés du TITRE SOURCE et ajoute 1 à 3 précisions VÉRIFIÉES de la fiche (dont le hook) quand elles y figurent ; n'omets aucune information clé du titre source.
+- Un adjectif émotionnel est autorisé UNIQUEMENT si les faits le soutiennent ; jamais de sensationnalisme inventé.
+- EXACTITUDE STRICTE : chaque nom, âge, lieu, chiffre, date, citation, nuance et conséquence du titre doit figurer dans le TITRE SOURCE ou dans la fiche de faits. Corrige les pièges géographiques (ex. Vienne (Isère) → « فيين (إيزير) », pas « فيينا » qui est Vienne en Autriche).
+- Vérifie les espaces et les mots arabes : jamais de mots collés (ex. « وفيفرساي » → « وفي فرساي », « فيفرساي » → « في فرساي »).
 - Pas d'emoji dans le titre. Découpe ce titre complet en 2 à 5 lignes : LIGNE1 et LIGNE2 obligatoires ; LIGNE3/LIGNE4/LIGNE5 seulement si nécessaire.
   * Chaque ligne : 46 caractères maximum, coupe naturelle et grammaticalement correcte, sans point final, sans emoji.
   * Tout le contenu du titre doit tenir dans ces lignes (ne laisse rien de côté) ; si le titre est court, scinde-le en 2 lignes naturelles (sujet / prédicat ou deux groupes de sens).
@@ -100,12 +105,14 @@ AUDIT_SYSTEM = """Tu es vérificateur d'exactitude pour une page d'actualité.
 Compare l'article proposé à la fiche factuelle. Chaque fait important, chiffre, nom, date, lieu et causalité du corps de l'article doit être soutenu par la fiche.
 Les reformulations, les transitions et les formulations générales sont acceptées si elles ne déforment pas les faits. Ne refuse que les affirmations factuelles clairement absentes de la fiche ou contredites par elle. En cas de doute raisonnable, considère le passage comme soutenu (supported = true).
 
-Vérifie aussi le TITRE (title_lines) : c'est un titre-résumé arabe REPRÉSENTATIF construit à partir du TITRE SOURCE et de la FICHE FACTUELLE.
+Vérifie aussi le TITRE (title_lines) : c'est un HOOK arabe ACCROCHEUR et FIDÈLE construit à partir du TITRE SOURCE et de la FICHE FACTUELLE.
 - Chaque information du titre (nom, âge, lieu, chiffre, date, nuance, conséquence) doit être soutenue par le TITRE SOURCE OU par la fiche factuelle. Signale dans title_errors tout élément absent des deux (contexte, chiffre, âge ou lieu inventé), toute contradiction avec eux, ou toute information clé du TITRE SOURCE omise.
-- Une formulation accrocheuse, une reformulation et un adjectif émotionnel sont acceptés si le fond est exact et que l'adjectif est soutenu par la fiche (ex. « حادث مؤلم » avec une hospitalisation en urgence absolue).
+- HOOK : si la fiche contient `story_hook`, il doit apparaître clairement dans les 2 premières lignes (ou équivalent sémantique strictement fidèle). Un titre générique qui commence par l'âge, la ville ou « معركة إدارية » sans le hook concret est une erreur (title_errors).
+- ACCROCHE : formulation dynamique et claire donnant une raison précise de lire ; accepte un verbe fort ou un contraste factuel, mais refuse le sensationnalisme, les mots chocs non soutenus (« فضيحة », « صادم », « نهائي »…) et toute fausse promesse.
+- Une reformulation et un adjectif émotionnel sont acceptés si le fond est exact et que l'adjectif est soutenu par la fiche (ex. « حادث مؤلم » avec une hospitalisation en urgence absolue).
 - Utilise la TRADUCTION INVERSE (retraduction française du titre arabe) pour repérer les ajouts non soutenus. Vérifie aussi les confusions géographiques (ex. Vienne (Isère) ≠ Vienne/Autriche). En cas de doute raisonnable, ne signale rien.
 
-Vérifie aussi l'orthographe et la grammaire arabes (lettres en trop ou manquantes, mot mal orthographié, accord fautif). Ne signale que les fautes évidentes et certaines ; ne signale pas les choix de style ni les variantes admises ; en cas de doute, ne signale rien.
+Vérifie aussi l'orthographe et la grammaire arabes (lettres en trop ou manquantes, mot mal orthographié, accord fautif, mot collé ou espace manquant comme « وفيفرساي » au lieu de « وفي فرساي »). Ne signale que les fautes évidentes et certaines ; ne signale pas les choix de style ni les variantes admises ; en cas de doute, ne signale rien.
 
 Vérifie enfin les règles éditoriales dans editorial_errors :
 - présomption d'innocence : une accusation, un soupçon ou une mise en examen ne doit pas être présenté comme une culpabilité établie ;
@@ -193,7 +200,8 @@ Tu reçois un article arabe (titre pour l'image, corps, hashtags) et son context
 
 Corrige UNIQUEMENT :
 - l'orthographe, la grammaire, les accords, les hamzas, la ta marbuta, le tanwin, les prépositions, la ponctuation et les espaces ;
-- les fautes de langue arabes évidentes dans chaque ligne du titre, le corps et les hashtags.
+- les fautes de langue arabes évidentes dans chaque ligne du titre, le corps et les hashtags ;
+- TOUT MOT COLLÉ / espace manquant, en particulier préposition ou conjonction suivie d'un nom (ex. « وفيفرساي » → « وفي فرساي », « فيفرساي » → « في فرساي ») : ne laisse jamais deux mots soudés ; vérifie chaque ligne du titre mot par mot.
 
 INTERDIT :
 - changer un fait, un nom propre, un chiffre, une date, un lieu ou le sens ;
@@ -368,6 +376,105 @@ def _clean_title_line(text: Any) -> str:
     value = re.sub(r"^[\-–—•\s]+", "", value)
     value = re.sub(r"[\s.،,؛;:!?…]+$", "", value)
     return value.strip()
+
+
+ARABIC_WORD_RE = re.compile(r"[\u0621-\u064A\u066E-\u06D3]+")
+ARABIC_MARKS_RE = re.compile(r"[\u0610-\u061A\u0640\u064B-\u065F\u0670\u200c\u200d]")
+ARABIC_CHAR_MAP = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ؤ": "و", "ئ": "ي", "ة": "ه"})
+ARABIC_BASE_PREPOSITIONS = (
+    "في", "من", "على", "إلى", "عن", "مع", "بين", "خلال", "بعد", "قبل", "حتى",
+    "ضد", "حول", "لدى", "إثر", "عند", "دون", "ضمن", "نحو", "أمام", "خلف",
+    "تحت", "فوق", "داخل", "خارج", "طوال", "سوى", "غير", "أثناء", "إزاء",
+    "تجاه", "قرب", "عبر", "منذ", "حيث", "كما", "لكن", "لكي",
+)
+
+
+def _normalize_arabic_word(word: Any) -> str:
+    value = ARABIC_MARKS_RE.sub("", str(word or ""))
+    return value.translate(ARABIC_CHAR_MAP)
+
+
+_ARABIC_BASE_NORMALIZED = {
+    _normalize_arabic_word(item)
+    for item in ARABIC_BASE_PREPOSITIONS
+    if len(_normalize_arabic_word(item)) >= 2
+}
+ARABIC_PREFIX_WORDS = (
+    _ARABIC_BASE_NORMALIZED
+    | {"و" + item for item in _ARABIC_BASE_NORMALIZED}
+    | {"ف" + item for item in _ARABIC_BASE_NORMALIZED}
+)
+ARABIC_STOPWORDS = {
+    _normalize_arabic_word(item)
+    for item in (
+        "الذي", "التي", "الذين", "الذان", "اللتان", "هذا", "هذه", "ذلك", "تلك",
+        "هو", "هي", "هم", "هن", "كان", "كانت", "يكون", "تكون", "تم", "قد", "لقد",
+        "ما", "لا", "لم", "لن", "إن", "أن", "أي", "أو", "أم", "ثم", "بل", "حيث",
+        "عندما", "بينما", "فيما", "مما", "بما", "عما", "كلما", "ربما", "إنما",
+    )
+}
+
+
+def _arabic_content_tokens(text: Any) -> set[str]:
+    tokens: set[str] = set()
+    for raw in ARABIC_WORD_RE.findall(str(text or "")):
+        token = _normalize_arabic_word(raw)
+        if len(token) >= 3 and token not in ARABIC_PREFIX_WORDS and token not in ARABIC_STOPWORDS:
+            tokens.add(token)
+    return tokens
+
+
+def _title_missing_story_hook(title_lines: list[str], story_hook: Any) -> bool:
+    hook = _squash(story_hook)
+    if _arabic_chars(hook) < 8:
+        return False
+    hook_tokens = _arabic_content_tokens(hook)
+    title_tokens = _arabic_content_tokens(" ".join(title_lines))
+    if not hook_tokens or not title_tokens:
+        return False
+    return not bool(hook_tokens & title_tokens)
+
+
+def _repair_title_word_spacing(title_lines: list[str], body: str) -> tuple[list[str], list[str]]:
+    body_vocab: set[str] = set()
+    for raw in ARABIC_WORD_RE.findall(str(body or "")):
+        token = _normalize_arabic_word(raw)
+        if len(token) >= 3 and token not in ARABIC_PREFIX_WORDS:
+            body_vocab.add(token)
+    if not body_vocab:
+        return list(title_lines), []
+
+    def fix_token(match: re.Match[str]) -> str:
+        raw = match.group(0)
+        normalized = _normalize_arabic_word(raw)
+        if len(normalized) < 5 or normalized in ARABIC_PREFIX_WORDS or normalized in body_vocab:
+            return raw
+        clean = ARABIC_MARKS_RE.sub("", raw)
+        if len(clean) != len(normalized) or len(clean) < 5:
+            return raw
+        for split_at in range(2, len(clean) - 2):
+            left = clean[:split_at]
+            right = clean[split_at:]
+            right_norm = _normalize_arabic_word(right)
+            if len(right_norm) < 3:
+                continue
+            left_norm = _normalize_arabic_word(left)
+            if (
+                left_norm in ARABIC_PREFIX_WORDS
+                and right_norm in body_vocab
+                and right_norm not in ARABIC_PREFIX_WORDS
+            ):
+                return left + " " + right
+        return raw
+
+    repaired: list[str] = []
+    changes: list[str] = []
+    for line in title_lines:
+        fixed = ARABIC_WORD_RE.sub(fix_token, str(line))
+        if fixed != line:
+            changes.append(f"{line} -> {fixed}")
+        repaired.append(fixed)
+    return repaired, changes
 
 
 def _clean_hashtags(raw: Any) -> list[str]:
@@ -565,6 +672,7 @@ class AIClient:
             )
             data["context"] = _squash(data.get("context"))
             data["topic"] = _squash(data.get("topic"))
+            data["story_hook"] = _squash(data.get("story_hook"))[:220]
             data["visual_subject"] = _squash(data.get("visual_subject")) or data["topic"]
             raw_elements = data.get("visual_elements") or []
             if isinstance(raw_elements, str):
@@ -588,6 +696,10 @@ class AIClient:
             data["palette"] = self._normalize_palette(data.get("palette"))
 
             if not data["newsworthy"] or facts:
+                if data["newsworthy"] and facts and _arabic_chars(data.get("story_hook", "")) < 8:
+                    last_error = "story_hook arabe manquant ou trop court"
+                    log.warning("Fiche de faits sans story_hook exploitable (essai %d/3)", attempt)
+                    continue
                 return data
             last_error = "aucun fait extrait"
         raise AIError(f"Fiche de faits invalide : {last_error}")
@@ -645,6 +757,7 @@ class AIClient:
         facts_text = json.dumps(
             {
                 "topic": facts.get("topic", ""),
+                "story_hook": facts.get("story_hook", ""),
                 "facts": facts.get("facts", []),
                 "key_numbers": facts.get("key_numbers", []),
                 "context": facts.get("context", ""),
@@ -735,7 +848,7 @@ class AIClient:
         """Vérifie de façon indépendante, sur la fiche de faits, que le sujet mérite d'être publié."""
         facts_payload = {
             key: facts.get(key)
-            for key in ("topic", "facts", "key_numbers", "context")
+            for key in ("topic", "story_hook", "facts", "key_numbers", "context")
         }
         prompt = (
             "SUJET CANDIDAT :\n"
@@ -772,7 +885,7 @@ class AIClient:
     ) -> dict:
         facts_payload = {
             key: facts.get(key)
-            for key in ("topic", "facts", "key_numbers", "context")
+            for key in ("topic", "story_hook", "facts", "key_numbers", "context")
         }
         article_payload = {
             "title_lines": article.get("title_lines", []),
@@ -871,6 +984,23 @@ class AIClient:
             )
         if total_changes:
             log.info("Relecture arabe : %d correction(s) appliquée(s)", total_changes)
+        repaired_lines, spacing_changes = _repair_title_word_spacing(
+            list(valid_article.get("title_lines") or []),
+            str(valid_article.get("body") or ""),
+        )
+        if spacing_changes:
+            log.info(
+                "Espacement du titre corrigé (%d) : %s",
+                len(spacing_changes),
+                " | ".join(spacing_changes),
+            )
+            candidate = dict(valid_article)
+            candidate["title_lines"] = repaired_lines
+            try:
+                valid_article = self._validate_article(candidate, facts, source_title)
+            except (AIError, ValueError) as exc:
+                log.warning("Espacement du titre corrigé invalide : %s", exc)
+                issues = (issues + [f"espacement du titre corrigé invalide : {exc}"])[:5]
         return valid_article, issues
 
     def back_translate_title(self, title_lines: list[str]) -> str:
@@ -890,7 +1020,7 @@ class AIClient:
     ) -> tuple[bool, list[str], list[str], list[str], list[str]]:
         facts_payload = {
             key: facts.get(key)
-            for key in ("topic", "facts", "key_numbers", "context")
+            for key in ("topic", "story_hook", "facts", "key_numbers", "context")
         }
         article_payload = {
             key: article.get(key)
@@ -977,6 +1107,7 @@ class AIClient:
             facts_text_for_title = json.dumps(
                 {
                     "topic": facts.get("topic", ""),
+                    "story_hook": facts.get("story_hook", ""),
                     "facts": facts.get("facts", []),
                     "key_numbers": facts.get("key_numbers", []),
                     "context": facts.get("context", ""),
@@ -1004,6 +1135,11 @@ class AIClient:
             if demonym_re.search(back_title) and not demonym_re.search(support_text):
                 structural_title_errors.append(
                     "nationalité ajoutée au titre, absente du titre source et de la fiche"
+                )
+            story_hook = str(facts.get("story_hook") or "").strip()
+            if _title_missing_story_hook(article["title_lines"], story_hook):
+                structural_title_errors.append(
+                    "story_hook de la fiche absent du titre (le titre doit commencer par le hook concret)"
                 )
 
             try:

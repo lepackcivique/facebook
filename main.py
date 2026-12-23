@@ -387,6 +387,7 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 "reader_reason": final_editorial.get("reader_reason", selection.reader_reason),
                 "editorial_theme": selection.editorial_theme,
                 "themes": selection.themes,
+                "story_hook": facts.get("story_hook", ""),
                 "event_key": event_key,
                 "event_summary": event_summary,
                 "mentions": selection.mentions,
