@@ -2434,5 +2434,48 @@
     "photo_bottom": "outputs/webphoto_20261223_154823_3_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_154823.png"
+  },
+  {
+    "id": "https://www.bladi.net/devenir-francais-marocain-saisir-justice-casablanca-puis-versailles,125761.html",
+    "article_url": "https://www.bladi.net/devenir-francais-marocain-saisir-justice-casablanca-puis-versailles,125761.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "published",
+    "published_at": "2026-12-23T16:28:38+00:00",
+    "fb_post_id": "111342185251791_1146190395110601",
+    "title": "مغربي يبلغ 39 عاما يلتجئ للقضاء في الدار البيضاء وفيفرساي للحصول على الجنسية الفرنسية بعد معركة إدارية",
+    "title_lines": [
+      "مغربي يبلغ 39 عاما يلتجئ للقضاء",
+      "في الدار البيضاء وفيفرساي للحصول",
+      "على الجنسية الفرنسية بعد معركة إدارية"
+    ],
+    "source_title": "Pour devenir français, ce Marocain a dû saisir la justice à Casablanca puis à Versailles",
+    "category": "immigration et nationalité",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Ce type d'histoire résonne fortement avec les préoccupations des binationaux et candidats à la naturalisation confrontés aux blocages administratifs en préfecture et aux erreurs d'état civil entre le Maroc et la France.",
+    "editorial_theme": "immigration",
+    "themes": [
+      "immigration",
+      "lois_justice",
+      "maghreb"
+    ],
+    "event_key": "recours-justice-nationalite-francaise-marocain",
+    "event_summary": "Un Marocain de 39 ans a saisi la justice à Casablanca et en France pour rectifier son état civil dans le cadre de sa demande de naturalisation.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Illustration concrète des difficultés administratives des binationaux maghrébins face aux préfectures.",
+    "photo_top": "outputs/webphoto_20261223_162807_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_162807_4_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_162807.png"
   }
 ]
