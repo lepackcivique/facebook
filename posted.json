@@ -1875,5 +1875,40 @@
     "photo_bottom": "outputs/ai_20261223_031750.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261223_031750.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-amine-kessaci-quitte-le-parti-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8339774.html#xtor=RSS-3-%5Bfrance%5D",
+    "article_url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-amine-kessaci-quitte-le-parti-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8339774.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo France",
+    "status": "published",
+    "published_at": "2026-12-23T04:35:52+00:00",
+    "fb_post_id": "111342185251791_1145625645167076",
+    "title": "تعليمات صارمة من وزير الداخلية الفرنسي لضمان أمن وحرية تنقل مرشحي رئاسيات 2027 ومنع أي عرقلة لاجتماعاتهم السياسية",
+    "title_lines": [
+      "تعليمات صارمة من وزير الداخلية الفرنسي",
+      "لضمان أمن وحرية تنقل مرشحي رئاسيات 2027",
+      "ومنع أي عرقلة لاجتماعاتهم السياسية"
+    ],
+    "source_title": "Présidentielle 2027 : \"Aucun déplacement\" ni \"aucune réunion politique\" ne doivent être empêchés, demande le ministre de l'Intérieur aux préfets",
+    "category": "politique",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "politique",
+    "themes": [
+      "politique"
+    ],
+    "event_key": "consigne-securite-campagne-presidentielle-2027",
+    "event_summary": "Le ministre de l'Intérieur demande aux préfets de garantir la liberté de mouvement des candidats et de sécuriser les permanences électorales pour 2027.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Consigne du ministère de l'Intérieur aux préfets pour sécuriser les permanences et réunions de campagne en vue de la présidentielle 2027, enjeu institutionnel fort.",
+    "photo_top": "outputs/webphoto_20261223_043457_3_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_043457_1_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_043457.png"
   }
 ]
