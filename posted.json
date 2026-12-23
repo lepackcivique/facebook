@@ -2234,5 +2234,58 @@
     "photo_bottom": "outputs/webphoto_20261223_115734_4_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_115734.png"
+  },
+  {
+    "id": "https://www.bladi.net/invite-parler-immigration-television-espagnole-raconte-direct,125762.html",
+    "article_url": "https://www.bladi.net/invite-parler-immigration-television-espagnole-raconte-direct,125762.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : Espagne : un homme avoue à la télévision avoir volontairement renversé un Marocain)",
+    "processed_at": "2026-12-23T12:37:13+00:00",
+    "title": "Invité à parler d'immigration à la télévision espagnole, il raconte en direct avoir volontairement renversé un Marocain",
+    "source_title": "Invité à parler d'immigration à la télévision espagnole, il raconte en direct avoir volontairement renversé un Marocain",
+    "category": "faits divers",
+    "score": 66.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "https://www.bladi.net/go-maroc-facture-orange-grimpe-euros,125768.html",
+    "article_url": "https://www.bladi.net/go-maroc-facture-orange-grimpe-euros,125768.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "published",
+    "published_at": "2026-12-23T12:38:49+00:00",
+    "fb_post_id": "111342185251791_1145971311799176",
+    "title": "ثلاثة عشر جيغابايت إضافية بالمغرب ترفع فاتورة أورانج إلى 145011 يورو والقضاء يدين الشركة العقارية الفرنسية",
+    "title_lines": [
+      "ثلاثة عشر جيغابايت إضافية بالمغرب",
+      "ترفع فاتورة أورانج إلى 145011 يورو",
+      "والقضاء يدين الشركة العقارية الفرنسية"
+    ],
+    "source_title": "13 Go de trop au Maroc et la facture Orange grimpe à 145 011 euros",
+    "category": "consommation",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "faits_divers",
+      "lois_justice",
+      "maghreb"
+    ],
+    "event_key": "facture-roaming-maroc-orange",
+    "event_summary": "Une agence immobilière française perd son procès contre Orange après une facture de 145 011 euros suite à une utilisation de données au Maroc.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Litige important concernant une facture exorbitante de roaming lors d'un séjour au Maroc, un risque concret et très documenté pour les voyageurs et binationaux effectuant des déplacements entre la France et le Maghreb.",
+    "photo_top": "outputs/webphoto_20261223_123747_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_123747_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_123747.png"
   }
 ]
