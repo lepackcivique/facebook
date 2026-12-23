@@ -1732,5 +1732,56 @@
     "photo_bottom": "outputs/ai_20261223_003325.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261223_003325.png"
+  },
+  {
+    "id": "https://www.lemonde.fr/politique/article/2026/12/22/a-marseille-raphael-glucksmann-acte-le-ralliement-d-amine-kessaci-pour-lutter-contre-le-narcotrafic_6824570_823448.html",
+    "article_url": "https://www.lemonde.fr/politique/article/2026/12/22/a-marseille-raphael-glucksmann-acte-le-ralliement-d-amine-kessaci-pour-lutter-contre-le-narcotrafic_6824570_823448.html",
+    "source": "Le Monde",
+    "source_feed": "Le Monde",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : Présidentielle 2027 : Amine Kessaci quitte Les Écologistes et annonce son soutien à Raphaël Glucksma)",
+    "processed_at": "2026-12-23T01:12:01+00:00",
+    "title": "A Marseille, Raphaël Glucksmann acte le ralliement d’Amine Kessaci pour lutter contre le narcotrafic",
+    "source_title": "A Marseille, Raphaël Glucksmann acte le ralliement d’Amine Kessaci pour lutter contre le narcotrafic",
+    "category": "politique",
+    "score": 62.0,
+    "band": "pertinent",
+    "relevant": true,
+    "real_interest": true
+  },
+  {
+    "id": "b873cec015176879",
+    "article_url": "https://www.yabiladi.com/articles/details/211342/reprend-vols-vers-marrakech-ravive.html",
+    "source": "Yabiladi",
+    "source_feed": "Yabiladi",
+    "status": "published",
+    "published_at": "2026-12-23T01:12:38+00:00",
+    "fb_post_id": "111342185251791_1145489841847323",
+    "title": "استئناف الرحلات الجوية المباشرة بين تل أبيب ومراكش بعد توقف دام نحو ثلاثة أعوام كاملة",
+    "title_lines": [
+      "استئناف الرحلات الجوية المباشرة بين تل أبيب",
+      "ومراكش بعد توقف دام نحو ثلاثة أعوام كاملة"
+    ],
+    "source_title": "El Al reprend ses vols vers Marrakech et ravive l’intérêt des touristes israéliens",
+    "category": "maghreb / voyages",
+    "score": 58.0,
+    "band": "interet_reel",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "el-al-reprise-vols-marrakech",
+    "event_summary": "Reprise des vols directs de la compagnie El Al vers Marrakech et regain d'intérêt des touristes israéliens.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Reprise des liaisons aériennes vers le Maroc, intéressant la diaspora et les voyageurs.",
+    "photo_top": "outputs/webphoto_20261223_011222_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261223_011222_4_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261223_011222.png"
   }
 ]
