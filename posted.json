@@ -2477,5 +2477,48 @@
     "photo_bottom": "outputs/webphoto_20261223_162807_4_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_162807.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/faits-divers/terrorisme/attentat-raciste-a-trappes/apres-l-attentat-raciste-dans-les-yvelines-la-marche-marseille-trappes-est-un-moment-formidable-avec-beaucoup-de-fraternite-decrit-l-organisateur_8341523.html#xtor=RSS-3-%5Bfaits-divers%5D",
+    "article_url": "https://www.franceinfo.fr/faits-divers/terrorisme/attentat-raciste-a-trappes/apres-l-attentat-raciste-dans-les-yvelines-la-marche-marseille-trappes-est-un-moment-formidable-avec-beaucoup-de-fraternite-decrit-l-organisateur_8341523.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Faits divers",
+    "status": "published",
+    "published_at": "2026-12-23T17:12:39+00:00",
+    "fb_post_id": "111342185251791_1146225445107096",
+    "title": "بعد اعتداء إيفلين مسيرة مارسيليا نحو تراب لحظة تضامن كبرى لتعزيز الأخوة ونبذ العنصرية بمشاركة العشرات واستحضار لروح مسيرة 1983",
+    "title_lines": [
+      "بعد اعتداء إيفلين مسيرة مارسيليا نحو تراب",
+      "لحظة تضامن كبرى لتعزيز الأخوة ونبذ العنصرية",
+      "بمشاركة العشرات واستحضار لروح مسيرة 1983"
+    ],
+    "source_title": "Après l'attentat raciste dans les Yvelines, la marche Marseille-Trappes \"est un moment formidable avec beaucoup de fraternité\", décrit l'organisateur",
+    "category": "communauté et faits divers",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Ce sujet touche directement la sécurité, la lutte contre le racisme et l'islamophobie en France, et fait écho aux mobilisations historiques des minorités (comme la marche de 1983). Il suscite un fort sentiment de solidarité et d'appartenanc",
+    "editorial_theme": "communaute_musulmane",
+    "themes": [
+      "communaute_musulmane",
+      "faits_divers"
+    ],
+    "story_hook": "انطلاق مسيرة من مارسيليا نحو تراب إحياء لضحية اعتداء",
+    "event_key": "marche-marseille-trappes-contre-racisme",
+    "event_summary": "Une marche de soutien et contre le racisme reliant Marseille à Trappes est organisée pour commémorer un attentat raciste.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet de société très fort en lien direct avec la sécurité et la mémoire des victimes au sein de la communauté en France.",
+    "photo_top": "outputs/webphoto_20261223_171222_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261223_171222.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261223_171222.png"
   }
 ]
