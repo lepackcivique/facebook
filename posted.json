@@ -2125,5 +2125,41 @@
     "photo_bottom": "outputs/webphoto_20261223_095723_2_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261223_095723.png"
+  },
+  {
+    "id": "https://www.webdo.tn/fr/?p=410086",
+    "article_url": "https://www.webdo.tn/fr/actualite/national/tunisair-derniere-de-deux-classements-2026-tunis-carthage-egalement-epingle/410086/",
+    "source": "Webdo",
+    "source_feed": "Webdo",
+    "status": "published",
+    "published_at": "2026-12-23T10:37:37+00:00",
+    "fb_post_id": "111342185251791_1145876248475349",
+    "title": "الخطوط التونسية في ذيل الترتيب العالمي و3.31 من 10 بديسمبر 2026 وتراجع مطار تونس قرطاج للأخير",
+    "title_lines": [
+      "الخطوط التونسية في ذيل الترتيب",
+      "العالمي و3.31 من 10 بديسمبر 2026",
+      "وتراجع مطار تونس قرطاج للأخير"
+    ],
+    "source_title": "Tunisair, dernière au classement mondial et lanterne rouge au départ de France",
+    "category": "voyages & transport",
+    "score": 80.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "editorial_theme": "visas_voyages",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "event_key": "tunisair-dernier-classement-mondial",
+    "event_summary": "Tunisair et l'aéroport de Tunis-Carthage se classent derniers de classements internationaux en décembre 2026.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Classement international pointant les difficultés de Tunisair et de l'aéroport de Tunis-Carthage au départ de France, sujet très suivi par la communauté tunisienne.",
+    "photo_top": "outputs/webphoto_20261223_103722_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261223_103722.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261223_103722.png"
   }
 ]
