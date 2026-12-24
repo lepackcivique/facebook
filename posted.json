@@ -3592,5 +3592,52 @@
     "photo_bottom": "outputs/webphoto_20261224_110231_1_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261224_110231.png"
+  },
+  {
+    "id": "https://www.bladi.net/accompagnant-sorties-scolaires-filles-marocaine-contribue-sauver-famille,125777.html",
+    "article_url": "https://www.bladi.net/accompagnant-sorties-scolaires-filles-marocaine-contribue-sauver-famille,125777.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "published",
+    "published_at": "2026-12-24T11:44:27+00:00",
+    "fb_post_id": "1538575893093929_1818114706986934",
+    "title": "مشاركة أم مغربية في الرحلات المدرسية والعمل المستمر يلغيان قرار طرد عائلتها",
+    "title_lines": [
+      "مشاركة أم مغربية في الرحلات",
+      "المدرسية والعمل المستمر",
+      "يلغيان قرار طرد عائلتها"
+    ],
+    "source_title": "En accompagnant les sorties scolaires de ses filles, une Marocaine contribue à sauver sa famille de l'expulsion",
+    "category": "immigration",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 90,
+    "interest_level": 85,
+    "hook_score": 90,
+    "engagement_score": 90,
+    "engagement_reason": "Les lecteurs vont commenter la décision de justice face à l'OQTF et débattre de l'importance de l'intégration et de l'implication dans la vie scolaire.",
+    "editorial_value": "fort",
+    "must_know": true,
+    "reader_reason": "Comprendre comment un tribunal administratif a annulé une OQTF grâce à l'engagement associatif et professionnel d'une famille marocaine en France.",
+    "editorial_theme": "immigration",
+    "editorial_track": "coeur",
+    "themes": [
+      "immigration",
+      "maghreb"
+    ],
+    "story_hook": "مشاركة أم مغربية في الرحلات المدرسية تنقذ عائلتها من الطرد",
+    "engagement_angle": "كيف أنقذ الاندماج الاجتماعي والتطوع عائلة مغربية من قرار الإبعاد الفرنسي",
+    "event_key": "annulation-oqtf-marocains-calvados",
+    "event_summary": "Un couple de Marocains menacé d'expulsion dans le Calvados obtient finalement l'annulation de son OQTF et un titre de séjour.",
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Exemple concret et marquant d'annulation d'OQTF grâce à l'implication dans la vie scolaire.",
+    "photo_top": "outputs/webphoto_20261224_114347_1_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261224_114347_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261224_114347.png"
   }
 ]
