@@ -3261,5 +3261,53 @@
     "hook_score": 70.0,
     "engagement_score": 70.0,
     "engagement_reason": "Les lecteurs commentent les bouleversements du calendrier électoral de 2027 et les stratégies des différents partis."
+  },
+  {
+    "id": "https://www.ladepeche.fr/2026/12/24/decryptage-prix-des-carburants-une-bombe-a-retardement-faut-il-craindre-une-remontee-des-tarifs-a-la-pompe-13717065.php",
+    "article_url": "https://www.ladepeche.fr/2026/12/24/decryptage-prix-des-carburants-une-bombe-a-retardement-faut-il-craindre-une-remontee-des-tarifs-a-la-pompe-13717065.php",
+    "source": "La Dépêche",
+    "source_feed": "La Dépêche",
+    "status": "published",
+    "published_at": "2026-12-24T05:39:09+00:00",
+    "fb_post_id": "111342185251791_1146717331724574",
+    "title": "توقعات بارتفاع أسعار الوقود إلى 2.10 يورو للتر الواحد بحلول عام 2027 وسط تحذيرات من جمعية السائقين الفرنسية بشأن استنزاف المخزون الاستراتيجي للدولة",
+    "title_lines": [
+      "توقعات بارتفاع أسعار الوقود إلى",
+      "2.10 يورو للتر الواحد بحلول عام 2027",
+      "وسط تحذيرات من جمعية السائقين الفرنسية",
+      "بشأن استنزاف المخزون الاستراتيجي للدولة"
+    ],
+    "source_title": "DÉCRYPTAGE. Prix des carburants : \"Une bombe à retardement !\" Faut-il craindre une remontée des tarifs à la pompe ?",
+    "category": "transports & budget",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 80,
+    "engagement_reason": "Les automobilistes arabophones, souvent dépendants de leur véhicule pour le travail, partageront leur colère face à la hausse prévue du prix du litre à 2,10 euros.",
+    "editorial_value": "majeur",
+    "must_know": false,
+    "reader_reason": "Le lecteur a besoin de comprendre pourquoi les prix à la pompe vont augmenter malgré les mesures gouvernementales pour anticiper son budget transport en 2027.",
+    "editorial_theme": "transports_mobilite",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "transports_mobilite"
+    ],
+    "story_hook": "توقعات بارتفاع أسعار الوقود إلى 2.10 يورو للتر في 2027",
+    "engagement_angle": "هل تنجح الحكومة في إخفاء حقيقة ارتفاع أسعار الوقود عبر تمديد استخدام المخزون الاستراتيجي المحدود؟",
+    "event_key": "alerte-hausse-carburants-2027",
+    "event_summary": "L'association 40 millions d'automobilistes alerte sur une possible hausse des prix des carburants en 2027 malgré la gestion des stocks stratégiques.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "",
+    "photo_top": "outputs/webphoto_20261224_053755_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261224_053755.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261224_053755.png"
   }
 ]
