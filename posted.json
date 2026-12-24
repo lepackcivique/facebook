@@ -3448,5 +3448,52 @@
     "photo_bottom": "outputs/ai_20261224_090257.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261224_090257.png"
+  },
+  {
+    "id": "ecf4ba048838d184",
+    "article_url": "https://www.yabiladi.com/articles/details/211468/france-trois-enfants-pris-pour.html",
+    "source": "Yabiladi",
+    "source_feed": "Yabiladi",
+    "status": "published",
+    "published_at": "2026-12-24T09:43:30+00:00",
+    "fb_post_id": "111342185251791_1146888711707436",
+    "title": "محاولة دهس ثلاثة أطفال بمركبة في مدينة ليزيو وسط عبارات عنصرية وتهديدات بالقتل وجهت لعائلتهم",
+    "title_lines": [
+      "محاولة دهس ثلاثة أطفال بمركبة",
+      "في مدينة ليزيو وسط عبارات عنصرية",
+      "وتهديدات بالقتل وجهت لعائلتهم"
+    ],
+    "source_title": "France : trois enfants pris pour cible dans une agression raciste à Lisieux",
+    "category": "immigration et justice",
+    "score": 85.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 70,
+    "hook_score": 80,
+    "engagement_score": 85,
+    "engagement_reason": "Les lecteurs réagiront fortement face à la violence de cette agression ciblant des enfants et au racisme quotidien en France.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre les détails de cette agression raciste envers des enfants et l'évolution de la procédure judiciaire contre le suspect.",
+    "editorial_theme": "faits_divers_communaute",
+    "editorial_track": "coeur",
+    "themes": [
+      "faits_divers",
+      "immigration"
+    ],
+    "story_hook": "رجل يحاول دهس ثلاثة أطفال بمدينة ليزيو بعبارات عنصرية",
+    "engagement_angle": "صدمة في ليزيو بعد محاولة دهس أطفال بمركبة وتوجيه تهديدات بالقتل لهم ولعائلتهم",
+    "event_key": "agression-raciste-enfants-lisieux",
+    "event_summary": "Un homme soupçonné d'avoir tenté de renverser trois frères à Lisieux lors d'une agression à caractère raciste.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet fort de la Piste Cœur touchant directement la sécurité et les agressions ciblées en France, fort potentiel d'engagement.",
+    "photo_top": "outputs/webphoto_20261224_094303_1_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261224_094303_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261224_094303.png"
   }
 ]
