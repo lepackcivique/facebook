@@ -3400,5 +3400,53 @@
     "photo_bottom": "outputs/webphoto_20261224_082300_4_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261224_082300.png"
+  },
+  {
+    "id": "1977780 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/france/2026-12-24/prix-du-gaz-transports-accidents-du-travail-voici-tout-ce-qui-change-au-1er",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "published",
+    "published_at": "2026-12-24T09:04:03+00:00",
+    "fb_post_id": "111342185251791_1146859235043717",
+    "title": "أسعار الغاز والنقل وحوادث العمل كل ما يتغير في الحياة اليومية بفرنسا اعتباراً من 1 يناير 2027",
+    "title_lines": [
+      "أسعار الغاز والنقل وحوادث العمل",
+      "كل ما يتغير في الحياة اليومية",
+      "بفرنسا اعتباراً من 1 يناير 2027"
+    ],
+    "source_title": "Prix du gaz, transports, accidents du travail… Voici tout ce qui change au 1er janvier 2027",
+    "category": "économie & quotidien",
+    "score": 86.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 80,
+    "engagement_score": 80,
+    "engagement_reason": "السكان في فرنسا سيتأثرون مباشرة بزيادة أسعار الغاز وتذاكر النقل، مما يدفعهم لمشاركة آرائهم حول تدهور القدرة الشرائية.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "معرفة التغييرات والزيادات الجديدة التي ستطرأ على الفواتير والنقل في فرنسا مع بداية العام للتحضير مسبقاً للميزانية.",
+    "editorial_theme": "economie_quotidien",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "consommation_arnaques",
+      "economie_quotidien",
+      "transports_mobilite"
+    ],
+    "story_hook": "زيادة أسعار الغاز ووسائل النقل في فرنسا مطلع 2027",
+    "engagement_angle": "زيادات جديدة تثقل كاهل المستهلكين والمستفيدين من النقل والمساعدات في فرنسا مع بداية العام الجديد.",
+    "event_key": "changements-1er-janvier-2027-france",
+    "event_summary": "Synthèse des principaux changements administratifs, de prix et de transports prévus en France au 1er janvier 2027.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Sujet de pouvoir d'achat incontournable pour tous les habitants en France au passage de la nouvelle année.",
+    "photo_top": "outputs/webphoto_20261224_090257_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261224_090257.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261224_090257.png"
   }
 ]
