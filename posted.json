@@ -4106,5 +4106,53 @@
     "hook_score": 80.0,
     "engagement_score": 85.0,
     "engagement_reason": "Les membres de la diaspora algérienne en France réagissent toujours massivement à l'ouverture de nouvelles lignes aériennes directes facilitant les voyages au pays."
+  },
+  {
+    "id": "https://www.bfmtv.com/economie/entreprises/livraison-transport-de-personnes-service-a-domicile-a-partir-de-2027-les-plateformes-preleveront-directement-les-cotisations-sociales-des-micro-entrepreneurs-pour-le-compte-de-l-urssaf_AD-202612240426.html",
+    "article_url": "https://www.bfmtv.com/economie/entreprises/livraison-transport-de-personnes-service-a-domicile-a-partir-de-2027-les-plateformes-preleveront-directement-les-cotisations-sociales-des-micro-entrepreneurs-pour-le-compte-de-l-urssaf_AD-202612240426.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "published",
+    "published_at": "2026-12-24T16:43:25+00:00",
+    "fb_post_id": "1538575893093929_1818487586949646",
+    "title": "اقتطاع مباشر لاشتراكات العمال المستقلين عبر المنصات الرقمية بداية من 2027 لتحصيل المستحقات ومواجهة التهرب الضريبي",
+    "title_lines": [
+      "اقتطاع مباشر لاشتراكات العمال المستقلين",
+      "عبر المنصات الرقمية بداية من 2027",
+      "لتحصيل المستحقات ومواجهة التهرب الضريبي"
+    ],
+    "source_title": "Livraison, transport de personnes, service à domicile... À partir de 2027, les plateformes prélèveront directement les cotisations sociales des micro-entrepreneurs pour le compte de l'Urssaf",
+    "category": "cotisations micro-entrepreneurs",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 75,
+    "engagement_score": 80,
+    "engagement_reason": "Les nombreux travailleurs indépendants et livreurs concernés vont réagir sur l'impact de cet prélèvement direct sur leur revenu net.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre comment le prélèvement direct des cotisations par les plateformes à partir de 2027 va modifier la gestion financière des auto-entrepreneurs.",
+    "editorial_theme": "economie_quotidien",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "consommation_arnaques",
+      "lois_justice",
+      "transports_mobilite"
+    ],
+    "story_hook": "اقتطاع مباشر لاشتراكات العمال المستقلين عبر المنصات الرقمية بداية من 2027",
+    "engagement_angle": "كيف سيؤثر الاقتطاع المباشر لاشتراكات الأورساس من المنصات الرقمية على دخل العمال المستقلين في فرنسا؟",
+    "event_key": "prelevement-cotisations-sociales-plateformes-2027",
+    "event_summary": "À partir de 2027, les plateformes de services préélèveront directement les cotisations sociales des micro-entrepreneurs pour l'Urssaf.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "",
+    "photo_top": "outputs/webphoto_20261224_164241_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261224_164241.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261224_164241.png"
   }
 ]
