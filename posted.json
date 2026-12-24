@@ -3495,5 +3495,53 @@
     "photo_bottom": "outputs/webphoto_20261224_094303_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261224_094303.png"
+  },
+  {
+    "id": "1263419 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/police-justice/bebes-defenestres-a-pantin-une-des-jumelles-est-decedee-le-mis-en-cause-place-en-garde-a-vue-1263419",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-24T10:22:55+00:00",
+    "fb_post_id": "111342185251791_1146915918371382",
+    "title": "وفاة رضيعة وتواجد توأمها في العناية المركزة بعد رميهما من النافذة في مدينة بانتان وتوقيف المشتبه فيه البالغ 48 عاما",
+    "title_lines": [
+      "وفاة رضيعة وتواجد توأمها في العناية المركزة",
+      "بعد رميهما من النافذة في مدينة بانتان",
+      "وتوقيف المشتبه فيه البالغ 48 عاما"
+    ],
+    "source_title": "Bébés défenestrés à Pantin : une des jumelles est décédée, le mis en cause placé en garde à vue",
+    "category": "faits divers",
+    "score": 81.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 55,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 75,
+    "engagement_reason": "Ce drame bouleversant concernant des nourrissons suscite une forte indignation et une réaction émotionnelle immédiate face à la violence intrafamiliale.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Pour connaître les derniers développements judiciaires et l'état de santé du second nourrisson après ce drame inqualifiable.",
+    "editorial_theme": "faits_divers_communaute",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "lois_justice",
+      "sante"
+    ],
+    "story_hook": "وفاة رضيعة وتواجد توأمها في العناية المركزة بعد رميهما من نافذة",
+    "engagement_angle": "مأساة هزت مدينة بantin بعد اعتداء خطير من الأب على رضيعتيه التوأم",
+    "event_key": "bebes-defenestres-pantin",
+    "event_summary": "Décès d'un des bébés défenestrés à Pantin par leur père et placement en garde à vue du suspect.",
+    "mentions": 7.0,
+    "google_matches": 0,
+    "reason": "Actualité criminelle majeure avec un fort retentissement national.",
+    "photo_top": "outputs/webphoto_20261224_102239_1_cluster.jpg",
+    "photo_bottom": "outputs/webphoto_20261224_102239_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261224_102239.png"
   }
 ]
