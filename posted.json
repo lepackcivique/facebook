@@ -4203,5 +4203,53 @@
     "photo_bottom": "outputs/webphoto_20261224_172324_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261224_172324.png"
+  },
+  {
+    "id": "1263560 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/police-justice/periscolaire-un-animateur-poursuivi-pour-viol-sur-mineur-remis-en-liberte-sous-bracelet-1263560",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-24T18:09:38+00:00",
+    "fb_post_id": "1538575893093929_1818566303608441",
+    "title": "إطلاق سراح منشط أنشطة لا صفية متهم باغتصاب قاصرين في باريس تحت المراقبة بالسوار الإلكتروني",
+    "title_lines": [
+      "إطلاق سراح منشط أنشطة لا صفية",
+      "متهم باغتصاب قاصرين في باريس",
+      "تحت المراقبة بالسوار الإلكتروني"
+    ],
+    "source_title": "Périscolaire : un animateur poursuivi pour viol sur mineur remis en liberté sous bracelet",
+    "category": "justice & société",
+    "score": 83.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 80.0,
+    "interest_level": 85.0,
+    "hook_score": 85.0,
+    "engagement_score": 85.0,
+    "engagement_reason": "Forte indignation des lecteurs et parents d'élèves face à la remise en liberté sous bracelet d'un animateur mis en examen pour viols sur mineurs.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Connaître les motifs de la cour d'appel confirmant la libération sous bracelet électronique de l'animateur périscolaire.",
+    "editorial_theme": "lois_justice",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "lois_justice",
+      "societe_justice_france"
+    ],
+    "story_hook": "إطلاق سراح معصورة لمتهم باغتصاب قاصرين بباريس",
+    "engagement_angle": "غضب عارم بين عائلات الضحايا بعد إطلاق سراح مشتبه به في اعتداءات جنسية تحت الإقامة الجبرية والسوار الإلكتروني عشية العطلة.",
+    "event_key": "animateur-periscolaire-poursuivi-viol-liberte-bracelet",
+    "event_summary": "La cour d'appel de Paris confirme la remise en liberté sous bracelet électronique d'un animateur du périscolaire mis en examen pour viols.",
+    "mentions": 2.0,
+    "google_matches": 0,
+    "reason": "Fait de société marquant et judiciaire à fort impact émotionnel et national en France.",
+    "photo_top": "outputs/ai_20261224_180730.jpg",
+    "photo_bottom": "outputs/ai_20261224_180730_2.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261224_180730.png"
   }
 ]
