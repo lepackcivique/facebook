@@ -3171,5 +3171,53 @@
     "photo_bottom": "outputs/webphoto_20261224_004951_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261224_004951.png"
+  },
+  {
+    "id": "https://www.lefigaro.fr/conjoncture/quatre-nouvelles-lignes-prix-en-hausse-nouveaux-trains-a-quelles-nouveautes-s-attendre-en-2027-dans-les-transports-en-ile-de-france-20261223",
+    "article_url": "https://www.lefigaro.fr/conjoncture/quatre-nouvelles-lignes-prix-en-hausse-nouveaux-trains-a-quelles-nouveautes-s-attendre-en-2027-dans-les-transports-en-ile-de-france-20261223",
+    "source": "Le Figaro",
+    "source_feed": "Le Figaro Économie",
+    "status": "published",
+    "published_at": "2026-12-24T01:36:04+00:00",
+    "fb_post_id": "111342185251791_1146529338410040",
+    "title": "عام 2027 مفصلي لنقل باريس وضواحيها أربع خطوط مترو جديدة وقطارات متطورة مع توقعات بارتفاع أسعار التذاكر لمواجهة تحديات التمويل وتطوير الشبكة",
+    "title_lines": [
+      "عام 2027 مفصلي لنقل باريس وضواحيها",
+      "أربع خطوط مترو جديدة وقطارات متطورة",
+      "مع توقعات بارتفاع أسعار التذاكر",
+      "لمواجهة تحديات التمويل وتطوير الشبكة"
+    ],
+    "source_title": "Quatre nouvelles lignes, prix en hausse, nouveaux trains… À quelles nouveautés s’attendre en 2027 dans les transports en Île-de-France ?",
+    "category": "transports île-de-france",
+    "score": 74.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 80,
+    "engagement_reason": "Les usagers franciliens sont directement concernés par la hausse des tarifs et les changements de trajets quotidiens, ce qui suscite des réactions sur le coût de la vie.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "Anticiper les changements majeurs de mobilité en Île-de-France pour mieux organiser ses déplacements et son budget transport en 2027.",
+    "editorial_theme": "transports_mobilite",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "transports_mobilite"
+    ],
+    "story_hook": "2027 عام حاسم لمشاريع النقل الكبرى في باريس",
+    "engagement_angle": "توقعات بزيادة أسعار تذاكر النقل في باريس تزامناً مع إطلاق خطوط المترو الجديدة",
+    "event_key": "nouveautes-transports-idf-2027",
+    "event_summary": "Le Figaro détaille les évolutions prévues pour les transports en Île-de-France en 2027, incluant de nouvelles lignes de métro et le déploiement des trains MF19.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "",
+    "photo_top": "outputs/webphoto_20261224_013534_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261224_013534_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261224_013534.png"
   }
 ]
