@@ -3702,5 +3702,53 @@
     "hook_score": 75.0,
     "engagement_score": 70.0,
     "engagement_reason": "Les lecteurs réagissent sur l'état de la démocratie française et les risques d'une campagne polarisée ou mal comprise."
+  },
+  {
+    "id": "https://www.20minutes.fr/politique/4271991-20261224-presidentielle-2027-david-lisnard-confirme-veut-expulser-hlm-familles-delinquants?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/politique/4271991-20261224-presidentielle-2027-david-lisnard-confirme-veut-expulser-hlm-familles-delinquants",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-24T12:37:41+00:00",
+    "fb_post_id": "1538575893093929_1818179456980459",
+    "title": "دافيد لينار يؤكد عزمه على طرد عائلات المجرمين من المساكن الاجتماعية",
+    "title_lines": [
+      "دافيد لينار يؤكد عزمه على",
+      "طرد عائلات المجرمين",
+      "من المساكن الاجتماعية"
+    ],
+    "source_title": "Lisnard confirme vouloir expulser de leur HLM les familles de délinquants",
+    "category": "logement social et expulsion",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 85,
+    "hook_score": 90,
+    "engagement_score": 95,
+    "engagement_reason": "السكن الاجتماعي وقضايا الأمن والعدالة تمس مباشرة حياة العديد من العائلات في فرنسا وتثير جدلا واسعا حول العقوبات الجماعية ومسؤولية الأسر.",
+    "editorial_value": "majeur",
+    "must_know": true,
+    "reader_reason": "معرفة تفاصيل هذا المقترح السياسي المثير للجدل وتأثيره المحتمل على السكن الاجتماعي وعائلات الأحياء الشعبية في أفق رئاسيات 2027.",
+    "editorial_theme": "logement",
+    "editorial_track": "coeur",
+    "themes": [
+      "economie_quotidien",
+      "logement",
+      "politique"
+    ],
+    "story_hook": "طرد عائلات المجرمين من مساكنهم الاجتماعية",
+    "engagement_angle": "هل يجب معاقبة عائلات المجرمين بحرمانهم من السكن الاجتماعي في فرنسا؟",
+    "event_key": "david-lisnard-expulsion-hlm-delinquants",
+    "event_summary": "David Lisnard confirme sa proposition de retirer les logements sociaux aux familles hébergeant des délinquants.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Sujet politique et de société très clivant en France avec un impact direct sur le logement social et les familles.",
+    "photo_top": "outputs/webphoto_20261224_123722_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261224_123722_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261224_123722.png"
   }
 ]
