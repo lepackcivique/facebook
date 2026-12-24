@@ -3821,5 +3821,53 @@
     "photo_bottom": "outputs/webphoto_20261224_131720_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261224_131720.png"
+  },
+  {
+    "id": "https://www.bladi.net/marocain-dirige-entreprise-strasbourg-france-refuse-visa-jours,125764.html",
+    "article_url": "https://www.bladi.net/marocain-dirige-entreprise-strasbourg-france-refuse-visa-jours,125764.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "published",
+    "published_at": "2026-12-24T14:05:41+00:00",
+    "fb_post_id": "1538575893093929_1818281786970226",
+    "title": "مدير شركة مغربي يُحرم من تأشيرة رغم إدارته لشركة في ستراسبورغ الفرنسية والسلطات ترفض زيارة مدتها أحد عشر يوماً",
+    "title_lines": [
+      "مدير شركة مغربي يُحرم من تأشيرة",
+      "رغم إدارته لشركة في ستراسبورغ الفرنسية",
+      "والسلطات ترفض زيارة مدتها أحد عشر يوماً"
+    ],
+    "source_title": "Un Marocain dirige une entreprise à Strasbourg, la France lui refuse un visa de 11 jours",
+    "category": "visas & refus",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 85,
+    "engagement_reason": "السجال المستمر حول صعوبة الحصول على التأشيرات الفرنسية لرجال الأعمال والمهنيين المغاربة يثير الكثير من النقاش والتفاعل.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "معرفة أسباب رفض التأشيرات حتى للأشخاص الذين يديرون شركات مسجلة قانونياً في فرنسا وكيف تتعامل المحاكم مع الوثائق.",
+    "editorial_theme": "visas_voyages",
+    "editorial_track": "coeur",
+    "themes": [
+      "lois_justice",
+      "maghreb",
+      "visas_voyages"
+    ],
+    "story_hook": "مدير شركة مغربي يُحرم من تأشيرة دخول فرنسا رغم إدارته لشركة في ستراسبورغ",
+    "engagement_angle": "كيف ترفض السلطات الفرنسية منح تأشيرة لمدة 11 يوماً لمدير شرعي لديه أعمال واستثمارات في فرنسا؟",
+    "event_key": "refus-visa-court-sejour-dirigeant-marocain-strasbourg",
+    "event_summary": "Refus d'un visa de 11 jours par la justice française à un chef d'entreprise marocain basé à Strasbourg en raison d'un justificatif bancaire.",
+    "mentions": 2.8,
+    "google_matches": 3,
+    "reason": "Sujet parfaitement ancré dans la Piste Cœur touchant directement les tracasseries consulaires et administratives des entrepreneurs maghrébins en France.",
+    "photo_top": "outputs/webphoto_20261224_140451_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261224_140451_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261224_140451.png"
   }
 ]
