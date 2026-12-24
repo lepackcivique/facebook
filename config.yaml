@@ -156,7 +156,7 @@ editorial:
   duplicate_event_history_limit: 30
 
 publish:
-  min_gap_minutes: 36         # garde-fou anti-doublon (ticks Worker toutes les 5 min -> ~40 min)
+  min_gap_minutes: 56         # cadence ~1 post/heure (56 min + ~4 min de run/ticks Worker 5 min)
   retry_after_failed_minutes: 10  # délai minimal avant de retenter après un run sans publication
 
 title:

@@ -44,7 +44,7 @@ def decide(now: datetime | None = None, root: Path = ROOT) -> tuple[bool, str]:
 
     entries = load_state(root / "posted.json")
     last_pub = last_published_at(entries)
-    min_gap = _read_int_setting("min_gap_minutes", 36, root)
+    min_gap = _read_int_setting("min_gap_minutes", 56, root)
     if last_pub is not None:
         elapsed = (now - last_pub).total_seconds() / 60.0
         if elapsed < min_gap:

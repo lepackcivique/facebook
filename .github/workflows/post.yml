@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       force:
-        description: "Forcer la publication (ignorer le garde-fou de 36 min)"
+        description: "Forcer la publication (ignorer le garde-fou horaire ~1 h)"
         type: boolean
         default: false
 

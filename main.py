@@ -72,7 +72,7 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
     # Garde-fou anti-doublon : pas deux publications à moins de min_gap_minutes (sauf dry-run / force)
     if not dry_run and not force:
         last = state.last_published_at(entries)
-        min_gap = int(cfg.get("publish", {}).get("min_gap_minutes", 36))
+        min_gap = int(cfg.get("publish", {}).get("min_gap_minutes", 56))
         if last is not None:
             elapsed = (now - last).total_seconds() / 60.0
             if elapsed < min_gap:
@@ -451,7 +451,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Ignore le garde-fou de 36 min entre deux publications (tests manuels)",
+        help="Ignore le garde-fou horaire (~60 min) entre deux publications (tests manuels)",
     )
     parser.add_argument("--config", default=None, help="Chemin vers config.yaml")
     args = parser.parse_args(argv)
