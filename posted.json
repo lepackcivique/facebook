@@ -5074,5 +5074,26 @@
     "hook_score": 70.0,
     "engagement_score": 75.0,
     "engagement_reason": "Partager une astuce concrète pour économiser des frais d'avocat est très utile et valorisant pour la communauté."
+  },
+  {
+    "id": "https://www.bladi.net/canada-plainte-quatre-vols-royal-air-maroc,125794.html",
+    "article_url": "https://www.bladi.net/canada-plainte-quatre-vols-royal-air-maroc,125794.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "skipped",
+    "reason": "vérification éditoriale avant rédaction : relevant=false ; audience_relevant=false ; france_impact 30 < 60 ; interest_level 40 < 60 ; hook_score 60 < 65 ; engagement_score 50 < 65 ; editorial_value 'local_hors_cible' non autorisée pour coeur",
+    "processed_at": "2026-12-25T05:15:23+00:00",
+    "title": "Au Canada, une plainte pour quatre vols de Royal Air Maroc",
+    "source_title": "Au Canada, une plainte pour quatre vols de Royal Air Maroc",
+    "category": "voyages",
+    "score": 70.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "visas_voyages",
+    "editorial_track": "coeur",
+    "hook_score": 70.0,
+    "engagement_score": 70.0,
+    "engagement_reason": "Les membres de la diaspora partagent souvent leurs mésaventures avec les compagnies aériennes et cherchent des alternatives fiables pour leurs voyages au pays."
   }
 ]
