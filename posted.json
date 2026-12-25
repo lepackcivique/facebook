@@ -6091,5 +6091,53 @@
     "hook_score": 75.0,
     "engagement_score": 70.0,
     "engagement_reason": "Ce drame familial et psychiatrique suscite des réactions sur la prise en charge des personnes souffrant de troubles mentaux."
+  },
+  {
+    "id": "https://www.franceinfo.fr/societe/avoir-30-ans-il-y-a-30-ans-et-aujourd-hui_8343221.html#xtor=RSS-3-%5Bsociete%5D",
+    "article_url": "https://www.franceinfo.fr/societe/avoir-30-ans-il-y-a-30-ans-et-aujourd-hui_8343221.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Société",
+    "status": "published",
+    "published_at": "2026-12-25T23:43:00+00:00",
+    "fb_post_id": "1538575893093929_1820086993456372",
+    "title": "تغير حياة الثلاثينيين بين الأمس واليوم بسبب أزمة السكن وارتفاع أسعار العقار مقارنة شاملة بين ظروف جيل اليوم ووضع أقرانهم قبل ثلاثين عاماً كاملة",
+    "title_lines": [
+      "تغير حياة الثلاثينيين بين الأمس واليوم",
+      "بسبب أزمة السكن وارتفاع أسعار العقار",
+      "مقارنة شاملة بين ظروف جيل اليوم",
+      "ووضع أقرانهم قبل ثلاثين عاماً كاملة"
+    ],
+    "source_title": "Avoir 30 ans il y a 30 ans et aujourd'hui",
+    "category": "société",
+    "score": 78.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 75,
+    "hook_score": 70,
+    "engagement_score": 75,
+    "engagement_reason": "Les lecteurs, particulièrement les jeunes actifs et les familles, se reconnaissent dans la difficulté d'accéder à la propriété malgré une meilleure insertion professionnelle, ce qui génère un fort besoin de partager leur frustration.",
+    "editorial_value": "interessant",
+    "must_know": false,
+    "reader_reason": "Comprendre pourquoi, malgré une meilleure situation professionnelle, l'accès au logement est devenu un frein majeur à l'ascension sociale en France aujourd'hui.",
+    "editorial_theme": "logement",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "logement"
+    ],
+    "story_hook": "تغير حياة الثلاثينيين بين الأمس واليوم بسبب أزمة السكن",
+    "engagement_angle": "كيف أثرت أزمة أسعار العقار على فرص الصعود الاجتماعي للجيل الحالي مقارنة بالماضي؟",
+    "event_key": "comparaison-trentenaires-france-generation",
+    "event_summary": "Analyse de l'évolution de la situation des trentenaires en France entre les années 1990 et aujourd'hui.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Analyse sociétale forte sur le pouvoir d'achat et la crise du logement en France.",
+    "photo_top": "outputs/webphoto_20261225_234246_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261225_234246.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261225_234246.png"
   }
 ]
