@@ -5865,5 +5865,53 @@
     "photo_bottom": "outputs/ai_20261225_185811.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261225_185811.png"
+  },
+  {
+    "id": "373cb10c32ddf190",
+    "article_url": "https://www.yabiladi.com/articles/details/211628/rappeur-maes-nouveau-arrete-maroc.html",
+    "source": "Yabiladi",
+    "source_feed": "Yabiladi",
+    "status": "published",
+    "published_at": "2026-12-25T19:58:58+00:00",
+    "fb_post_id": "1538575893093929_1819945733470498",
+    "title": "توقيف الرابور مايس في المغرب بموجب مذكرة بحث فرنسية جديدة على خلفية تحقيق في هجمات دامية",
+    "title_lines": [
+      "توقيف الرابور مايس في المغرب",
+      "بموجب مذكرة بحث فرنسية جديدة",
+      "على خلفية تحقيق في هجمات دامية"
+    ],
+    "source_title": "Le rappeur Maes de nouveau arrêté au Maroc à la demande de la justice française",
+    "category": "justice et diaspora",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 85,
+    "engagement_reason": "Les fans et la communauté vont commenter sur le sort judiciaire du rappeur et la question complexe de son extradition en tant que binationaux.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre les accusations graves pesant sur le rappeur Maes et les suites de son arrestation au Maroc à la demande de la justice française.",
+    "editorial_theme": "lois_justice",
+    "editorial_track": "coeur",
+    "themes": [
+      "faits_divers",
+      "lois_justice",
+      "maghreb"
+    ],
+    "story_hook": "توقيف الرابور مايس في المغرب بموجب مذكرة بحث فرنسية",
+    "engagement_angle": "توقيف الفنان المغربي الفرنسي مايس بالمغرب يثير جدلا حول إمكانية تسليمه للقضاء الفرنسي",
+    "event_key": "arrestation-rappeur-maes-maroc",
+    "event_summary": "Le rappeur Maes a été interpellé à Marrakech en vertu d'un mandat d'arrêt français dans une affaire d'attaques en Seine-Saint-Denis.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Sujet fort de la Piste Cœur touchant directement les binationaux et la justice française.",
+    "photo_top": "outputs/ai_20261225_195759.jpg",
+    "photo_bottom": "outputs/webphoto_20261225_195759_1_article.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261225_195759.png"
   }
 ]
