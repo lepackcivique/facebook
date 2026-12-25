@@ -4965,5 +4965,51 @@
     "photo_bottom": "outputs/ai_20261225_015520.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261225_015520.png"
+  },
+  {
+    "id": "1978402 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/france/2026-12-24/lacces-au-site-de-telepaiement-des-contraventions-suspendu-en-raison-dune",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "published",
+    "published_at": "2026-12-25T02:58:55+00:00",
+    "fb_post_id": "1538575893093929_1819008716897533",
+    "title": "تعليق موقع دفع المخالفات المرورية عشية عيد الميلاد بسبب شبهة هجوم سيبراني ووزارة الداخلية تؤكد سلامة البيانات",
+    "title_lines": [
+      "تعليق موقع دفع المخالفات المرورية",
+      "عشية عيد الميلاد بسبب شبهة هجوم سيبراني",
+      "ووزارة الداخلية تؤكد سلامة البيانات"
+    ],
+    "source_title": "L'accès au site de télépaiement des contraventions suspendu en raison d'une cyberattaque suspectée",
+    "category": "cyberattaque antai",
+    "score": 85.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 65,
+    "interest_level": 65,
+    "hook_score": 70,
+    "engagement_score": 65,
+    "engagement_reason": "Les lecteurs vont partager l'information pour prévenir leurs proches de ne pas s'inquiéter s'ils n'arrivent pas à payer leurs amendes et pour discuter des alternatives de paiement.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "Il est crucial pour les automobilistes de savoir que le site est hors service pour éviter des tentatives de phishing ou des erreurs de paiement, et de connaître les méthodes alternatives pour régler leurs amendes.",
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "societe_justice_france"
+    ],
+    "story_hook": "تعليق موقع دفع المخالفات المرورية بسبب شبهة هجوم سيبراني",
+    "engagement_angle": "تعليق موقع دفع المخالفات المرورية عشية عيد الميلاد يثير تساؤلات حول أمن البيانات",
+    "event_key": "suspension-site-antai-cyberattaque",
+    "event_summary": "Suspension temporaire du site de télépaiement des contraventions (Antai) en raison d'une suspicion de cyberattaque, sans fuite de données personnelles.",
+    "mentions": 3.0,
+    "google_matches": 0,
+    "reason": "Sujet utile et surprenant touchant directement les conducteurs en France la veille de Noël.",
+    "photo_top": "outputs/webphoto_20261225_025837_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261225_025837_3_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261225_025837.png"
   }
 ]
