@@ -5163,5 +5163,52 @@
     "photo_bottom": "outputs/ai_20261225_081247.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261225_081247.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/replay-radio/le-tour-de-la-question/lyon-instaure-une-taxe-jusqu-a-60-pour-remettre-les-logements-vacants-sur-le-marche_8343986.html#xtor=RSS-3-%5Beconomie%5D",
+    "article_url": "https://www.franceinfo.fr/replay-radio/le-tour-de-la-question/lyon-instaure-une-taxe-jusqu-a-60-pour-remettre-les-logements-vacants-sur-le-marche_8343986.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Économie",
+    "status": "published",
+    "published_at": "2026-12-25T09:14:41+00:00",
+    "fb_post_id": "1538575893093929_1819323823532689",
+    "title": "فرض ضريبة تصل إلى 60% على الشقق الشاغرة بليون لمواجهة أزمة السكن وتحرير السوق اعتبارا من عام 2027 القادم",
+    "title_lines": [
+      "فرض ضريبة تصل إلى 60% على الشقق الشاغرة",
+      "بليون لمواجهة أزمة السكن وتحرير السوق",
+      "اعتبارا من عام 2027 القادم"
+    ],
+    "source_title": "Lyon instaure une taxe jusqu’à 60% pour remettre les logements vacants sur le marché",
+    "category": "logement et fiscalité",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 75,
+    "hook_score": 70,
+    "engagement_score": 75,
+    "engagement_reason": "Les propriétaires et locataires vont débattre de cette mesure radicale face à la crise du logement.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "Comprendre l'impact de cette nouvelle taxe importante sur le marché immobilier et les loyers.",
+    "editorial_theme": "logement",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "logement"
+    ],
+    "story_hook": "فرض ضريبة تصل إلى 60% على الشقق الشاغرة بليون",
+    "engagement_angle": "بلدية ليون تفرض ضريبة باهظة على أصحاب الشقق الشاغرة لمواجهة أزمة السكن",
+    "event_key": "taxe-logements-vacants-lyon",
+    "event_summary": "La ville de Lyon instaure une taxe pouvant aller jusqu'à 60 % sur les logements vacants pour favoriser leur retour sur le marché.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Actualité économique et immobilière concrète et utile pour le quotidien en France.",
+    "photo_top": "outputs/webphoto_20261225_091330_3_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261225_091330_1_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261225_091330.png"
   }
 ]
