@@ -5913,5 +5913,52 @@
     "photo_bottom": "outputs/webphoto_20261225_195759_1_article.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261225_195759.png"
+  },
+  {
+    "id": "https://www.20minutes.fr/faits_divers/4272114-20261225-bebes-defenestres-pantin-suspect-nie-faits-presente-juge-instruction-samedi?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/faits_divers/4272114-20261225-bebes-defenestres-pantin-suspect-nie-faits-presente-juge-instruction-samedi",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-25T20:58:03+00:00",
+    "fb_post_id": "1538575893093929_1819984666799938",
+    "title": "مشتبه به ينكر دفع توأم رضيعين من النافذة بمدينة بانتان رغم الشهادات ووفاة إحدى الطفلتين",
+    "title_lines": [
+      "مشتبه به ينكر دفع توأم رضيعين",
+      "من النافذة بمدينة بانتان رغم",
+      "الشهادات ووفاة إحدى الطفلتين"
+    ],
+    "source_title": "Bébés défenestrés à Pantin : Le suspect nie les faits et sera présenté à un…",
+    "category": "fait divers",
+    "score": 85.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 80,
+    "interest_level": 85,
+    "hook_score": 90,
+    "engagement_score": 85,
+    "engagement_reason": "L'horreur de cette affaire criminelle et le déni du suspect malgré les témoignages et la mort d'un bébé suscitent une vive indignation et un fort besoin de réagir.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre l'évolution de cette affaire criminelle dramatique survenue en Île-de-France et les suites judiciaires pour le suspect.",
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "lois_justice",
+      "societe_justice_france"
+    ],
+    "story_hook": "مشتبه به ينكر دَفْع توأم رضيعين من النافذة في بانتان",
+    "engagement_angle": "رجل يرفض الاعتراف بجريمة رمي رضيعتين من الطابق رغم الشهادات المتطابقة وضحيّة توفيت والأخرى تصارع الموت.",
+    "event_key": "bebes-defenestres-pantin",
+    "event_summary": "Un homme soupçonné d'avoir défenestré deux bébés à Pantin doit être présenté à un juge d'instruction pour une mise en examen.",
+    "mentions": 6.0,
+    "google_matches": 0,
+    "reason": "Fait divers national d'une extrême gravité avec un fort impact émotionnel et judiciaire en France.",
+    "photo_top": "outputs/webphoto_20261225_205734_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261225_205734_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261225_205734.png"
   }
 ]
