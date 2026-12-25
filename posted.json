@@ -5347,5 +5347,53 @@
     "photo_bottom": "outputs/webphoto_20261225_111301_1_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261225_111301.png"
+  },
+  {
+    "id": "https://www.bladi.net/marocain-avait-allume-cigarette-flamme-soldat-inconnu-quitter-france,125793.html",
+    "article_url": "https://www.bladi.net/marocain-avait-allume-cigarette-flamme-soldat-inconnu-quitter-france,125793.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "published",
+    "published_at": "2026-12-25T12:14:06+00:00",
+    "fb_post_id": "1538575893093929_1819490810182657",
+    "title": "إلغاء قرار إعادة بطاقة الإقامة لمغربي أشعل سيجارته من شعلة الجندي المجهول بباريس ومحكمة الاستئناف تؤكد التهديد للنظام العام",
+    "title_lines": [
+      "إلغاء قرار إعادة بطاقة الإقامة لمغربي",
+      "أشعل سيجارته من شعلة الجندي المجهول بباريس",
+      "ومحكمة الاستئناف تؤكد التهديد للنظام العام"
+    ],
+    "source_title": "Le Marocain qui avait allumé sa cigarette à la flamme du Soldat inconnu doit quitter la France",
+    "category": "immigration et justice",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 90,
+    "interest_level": 85,
+    "hook_score": 90,
+    "engagement_score": 88,
+    "engagement_reason": "Le sujet combine une affaire hautement symbolique et polémique (la profanation de la flamme du Soldat inconnu) et une décision de justice sur une OQTF concernant un résident de longue date, ce qui suscite de vives réactions sur l'immigratio",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre comment la justice administrative tranche un dossier d'OQTF impliquant un ressortissant marocain solidement ancré en France mais au lourd passif judiciaire.",
+    "editorial_theme": "immigration",
+    "editorial_track": "coeur",
+    "themes": [
+      "immigration",
+      "lois_justice",
+      "maghreb"
+    ],
+    "story_hook": "إلغاء قرار إعادة بطاقة الإقامة لمغربي أشعل سيجارته من شعلة الجندي المجهول",
+    "engagement_angle": "كيف تقرأ محكمة الاستئناف الإدارية بـدواي ملف مقيم منذ الطفولة بناء على سجله الجنائي؟",
+    "event_key": "expulsion-marocain-flamme-soldat-inconnu",
+    "event_summary": "La cour administrative d'appel de Douai annule le jugement qui ordonnait la restitution de la carte de séjour d'un Marocain condamné pour avoir allumé sa cigare",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Sujet fort de la piste cœur touchant directement aux décisions d'expulsion et au contentieux des titres de séjour.",
+    "photo_top": "outputs/webphoto_20261225_121302_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261225_121302.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261225_121302.png"
   }
 ]
