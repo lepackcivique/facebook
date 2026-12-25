@@ -5753,5 +5753,26 @@
     "photo_bottom": "outputs/webphoto_20261225_171320_2_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261225_171320.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/25/immigration/apres-27-ans-en-france-un-algerien-pere-de-trois-enfants-francais-reste-bloque-en-algerie-a-la-suite-d-un-refus-de-visa-92/",
+    "article_url": "https://observalgerie.com/2026/12/25/immigration/apres-27-ans-en-france-un-algerien-pere-de-trois-enfants-francais-reste-bloque-en-algerie-a-la-suite-d-un-refus-de-visa-92/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : مقيم جزائري عاش 27 عاماً في فرنسا عالق بالخارج بعيداً عن أطفاله الثلاثة وقرار قضائي يرفض عودته نهائي)",
+    "processed_at": "2026-12-25T18:12:16+00:00",
+    "title": "Après 27 ans en France, un Algérien père de trois enfants français reste bloqué en Algérie à la suite d’un refus de visa",
+    "source_title": "Après 27 ans en France, un Algérien père de trois enfants français reste bloqué en Algérie à la suite d’un refus de visa",
+    "category": "visa et consulat",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "visas_voyages",
+    "editorial_track": "coeur",
+    "hook_score": 80.0,
+    "engagement_score": 80.0,
+    "engagement_reason": "Les binationaux et familles séparées par les refus de visa vont partager massivement cette situation jugée injuste pour un père de famille installé."
   }
 ]
