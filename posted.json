@@ -5705,5 +5705,53 @@
     "photo_bottom": "outputs/webphoto_20261225_161258_4_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261225_161258.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/25/autres/air-algerie-ce-qui-freine-l-ouverture-de-nouvelles-lignes-vers-la-france-90/",
+    "article_url": "https://observalgerie.com/2026/12/25/autres/air-algerie-ce-qui-freine-l-ouverture-de-nouvelles-lignes-vers-la-france-90/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-25T17:14:42+00:00",
+    "fb_post_id": "1538575893093929_1819800126818392",
+    "title": "شروط صارمة تؤخر فتح خطوط جوية جديدة نحو فرنسا رغم توسيع أسطول طيران الجزائر والنائب جمعاي نجاة يطالب بخطوط شرقي فرنسا",
+    "title_lines": [
+      "شروط صارمة تؤخر فتح خطوط جوية جديدة",
+      "نحو فرنسا رغم توسيع أسطول طيران الجزائر",
+      "والنائب جمعاي نجاة يطالب بخطوط شرقي فرنسا"
+    ],
+    "source_title": "Air AlgÃ©rie : ce qui freine lâouverture de nouvelles lignes vers la France",
+    "category": "transport aérien",
+    "score": 80.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 80,
+    "engagement_reason": "السفر نحو الوطن ومصاريف التذاكر ومعاناة الجالية في التنقل لمسافات طويلة للمطارات يمس مباشرة الحياة اليومية للجزائريين في فرنسا",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "معرفة أسباب تأخر فتح الخطوط الجوية وتفاصيل الرحلات الجديدة التي تهم المقيمين في شرق فرنسا ومستقبل أسطول طيران الجزائر",
+    "editorial_theme": "transports_mobilite",
+    "editorial_track": "coeur",
+    "themes": [
+      "maghreb",
+      "transports_mobilite",
+      "visas_voyages"
+    ],
+    "story_hook": "شروط صارمة تؤخر فتح خطوط جوية جديدة نحو فرنسا",
+    "engagement_angle": "الجارية الجزائرية بفرansa تطالب بخطوط جديدة ومسؤولي النقل يشترطون الربحية وتوفر الطائرات",
+    "event_key": "air-algerie-conditions-nouvelles-lignes-france",
+    "event_summary": "Le ministre des Transports algérien détaille les conditions requises pour qu'Air Algérie puisse ouvrir de nouvelles liaisons vers la France.",
+    "mentions": 3.4,
+    "google_matches": 4,
+    "reason": "",
+    "photo_top": "outputs/webphoto_20261225_171320_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261225_171320_2_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261225_171320.png"
   }
 ]
