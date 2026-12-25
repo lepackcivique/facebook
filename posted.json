@@ -4866,5 +4866,52 @@
     "photo_bottom": "outputs/ai_20261224_234926.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261224_234926.png"
+  },
+  {
+    "id": "https://www.20minutes.fr/faits_divers/4272051-20261224-grenoble-tirs-policiers-blessent-homme-recherche-apres-refus-obtemperer?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/faits_divers/4272051-20261224-grenoble-tirs-policiers-blessent-homme-recherche-apres-refus-obtemperer",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-25T00:54:38+00:00",
+    "fb_post_id": "1538575893093929_1818903710241367",
+    "title": "إصابة مطلوب للعدالة برصاص الشرطة إثر مطاردة أمنية في شوارع غرونوبل أسفرت عن جرحى في صفوف الأمن والمدنيين",
+    "title_lines": [
+      "إصابة مطلوب للعدالة برصاص الشرطة",
+      "إثر مطاردة أمنية في شوارع غرونوبل",
+      "أسفرت عن جرحى في صفوف الأمن والمدنيين"
+    ],
+    "source_title": "Grenoble : Des tirs de policiers blessent un homme recherché après un refus…",
+    "category": "faits divers et sécurité",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 75,
+    "hook_score": 85,
+    "engagement_score": 80,
+    "engagement_reason": "Le sujet soulève des débats intenses sur l'usage des armes par la police et les procédures de refus d'obtempérer, des thématiques qui suscitent de fortes réactions au sein de la communauté.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Les lecteurs sont informés d'un fait divers majeur impliquant une intervention policière musclée et une enquête de l'IGPN, ce qui est crucial pour comprendre le climat sécuritaire actuel en France.",
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "lois_justice"
+    ],
+    "story_hook": "إصابة مطلوب للعدالة برصاص الشرطة إثر مطاردة في غرونوبل",
+    "engagement_angle": "مطاردة أمنية خطيرة في شوارع غرونوبل تنتهي بإطلاق نار وإصابات في صفوف الشرطة والمدنيين",
+    "event_key": "tirs-policiers-grenoble-refus-obtemperer",
+    "event_summary": "Un homme recherché a été blessé par des tirs de policiers lors d'une course-poursuite à Grenoble après un refus d'obtempérer.",
+    "mentions": 2.0,
+    "google_matches": 0,
+    "reason": "Actualité sécuritaire nationale forte en France.",
+    "photo_top": "outputs/webphoto_20261225_005420_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261225_005420_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261225_005420.png"
   }
 ]
