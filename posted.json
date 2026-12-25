@@ -5960,5 +5960,52 @@
     "photo_bottom": "outputs/webphoto_20261225_205734_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261225_205734.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/25/immigration/regularisation-en-france-le-conseil-d-etat-rappelle-les-prefectures-a-l-ordre-97/",
+    "article_url": "https://observalgerie.com/2026/12/25/immigration/regularisation-en-france-le-conseil-d-etat-rappelle-les-prefectures-a-l-ordre-97/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-25T21:58:18+00:00",
+    "fb_post_id": "1538575893093929_1820022200129518",
+    "title": "مجلس الدولة يلغي رفض إقامة و قرار طرد بسبب خطأ إداري فادح في حق مقيم قديم ومحافظة سين سان دوني مطالبة بإعادة الملف",
+    "title_lines": [
+      "مجلس الدولة يلغي رفض إقامة و قرار طرد",
+      "بسبب خطأ إداري فادح في حق مقيم قديم",
+      "ومحافظة سين سان دوني مطالبة بإعادة الملف"
+    ],
+    "source_title": "RÃ©gularisation en France : le Conseil d'Ãtat rappelle les prÃ©fectures Ã l'ordre",
+    "category": "immigration et justice",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 95,
+    "interest_level": 85,
+    "hook_score": 80,
+    "engagement_score": 85,
+    "engagement_reason": "Les lecteurs concernés par les procédures en préfecture et les risques d'OQTF vont partager cette décision majeure du Conseil d'État qui offre un recours juridique contre les abus.",
+    "editorial_value": "majeur",
+    "must_know": true,
+    "reader_reason": "Comprendre comment contester un refus de régularisation ou une OQTF si la préfecture n'a pas respecté les règles de convocation devant la commission.",
+    "editorial_theme": "immigration",
+    "editorial_track": "coeur",
+    "themes": [
+      "immigration",
+      "lois_justice"
+    ],
+    "story_hook": "مجلس الدولة يلغي قرار رفض إقامة بسبب خطأ إداري فادح",
+    "engagement_angle": "إلغاء قرار طرد ورفض إقامة لمخالفة الإدارة قواعد الاستدعاء القانونية للجان.",
+    "event_key": "conseil-etat-regularisation-garanties-procedurales",
+    "event_summary": "Le Conseil d'État rappelle l'obligation pour les préfectures de respecter les garanties procédurales et de convoquer la commission du titre de séjour.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Décision importante du Conseil d'État concernant la régularisation et les garanties procédurales en préfecture.",
+    "photo_top": "outputs/webphoto_20261225_215723_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261225_215723_2_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261225_215723.png"
   }
 ]
