@@ -5595,5 +5595,26 @@
     "photo_bottom": "outputs/webphoto_20261225_144313_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261225_144313.png"
+  },
+  {
+    "id": "tag:https://www.saphirnews.com,2026:rss-99169315",
+    "article_url": "https://www.saphirnews.com/Creil-la-fermeture-de-l-ecole-Al-Ghazali-confirmee-par-la-justice-administrative_a31434.html",
+    "source": "SaphirNews",
+    "source_feed": "SaphirNews",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : إغلاق مدرسة الغزالي في كريل يمتد حتى فبراير 2027 بقرار إداري المحكمة ترفض طعن المؤسسة الخاصة وتؤكد ا)",
+    "processed_at": "2026-12-25T15:42:27+00:00",
+    "title": "Creil : la fermeture de l'école Al-Ghazali confirmée par la justice administrative",
+    "source_title": "Creil : la fermeture de l'école Al-Ghazali confirmée par la justice administrative",
+    "category": "communauté musulmane",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "communaute_musulmane",
+    "editorial_track": "coeur",
+    "hook_score": 80.0,
+    "engagement_score": 85.0,
+    "engagement_reason": "Les lecteurs vont réagir fortement face à la décision judiciaire confirmant la fermeture d'une école musulmane, touchant directement la communauté et la scolarisation."
   }
 ]
