@@ -5774,5 +5774,26 @@
     "hook_score": 80.0,
     "engagement_score": 80.0,
     "engagement_reason": "Les binationaux et familles séparées par les refus de visa vont partager massivement cette situation jugée injuste pour un père de famille installé."
+  },
+  {
+    "id": "1263823 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/international/aop-les-etats-unis-accuses-de-voler-la-france-aux-mille-fromages-appel-a-surtaxer-les-produits-americains-1263823",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : محاولة أمريكية لسرقة التراث الغذائي الفرنسي وأسماء الأجبان المحمية ذات الأصول التقليدية واتهامات بمس)",
+    "processed_at": "2026-12-25T18:27:38+00:00",
+    "title": "AOP : les États-Unis accusés de «voler» la France aux «mille fromages», appel à «surtaxer» les produits américains",
+    "source_title": "AOP : les États-Unis accusés de «voler» la France aux «mille fromages», appel à «surtaxer» les produits américains",
+    "category": "consommation et économie",
+    "score": 78.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "consommation_arnaques",
+    "editorial_track": "france_quotidienne",
+    "hook_score": 78.0,
+    "engagement_score": 80.0,
+    "engagement_reason": "Le sujet touche directement la protection du patrimoine culinaire et suscite de vives réactions parmi les consommateurs attachés aux produits du terroir français."
   }
 ]
