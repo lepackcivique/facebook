@@ -6983,5 +6983,53 @@
     "photo_bottom": "outputs/webphoto_20261226_160326_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261226_160326.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/faits-divers/l-homme-suspecte-d-avoir-defenestre-deux-bebes-a-pantin-mis-en-examen-pour-meurtre-et-tentatives-de-meurtre_8345135.html#xtor=RSS-3-%5Bfrance%5D",
+    "article_url": "https://www.franceinfo.fr/faits-divers/l-homme-suspecte-d-avoir-defenestre-deux-bebes-a-pantin-mis-en-examen-pour-meurtre-et-tentatives-de-meurtre_8345135.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo France",
+    "status": "published",
+    "published_at": "2026-12-26T17:18:48+00:00",
+    "fb_post_id": "1538575893093929_1820928030038935",
+    "title": "متهم بإلقاء رضيعين من النافذة في باندين يمثل أمام القضاء بتهمة القتل ومحاولة القتل",
+    "title_lines": [
+      "متهم بإلقاء رضيعين من النافذة",
+      "في باندين يمثل أمام القضاء",
+      "بتهمة القتل ومحاولة القتل"
+    ],
+    "source_title": "L'homme suspecté d'avoir défenestré deux bébés à Pantin mis en examen et écroué pour meurtre et tentatives de meurtre",
+    "category": "société et justice",
+    "score": 81.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 80,
+    "interest_level": 85,
+    "hook_score": 90,
+    "engagement_score": 85,
+    "engagement_reason": "Ce drame familial bouleversant et l'horreur des faits commis sur des nourrissons vont susciter une immense indignation et de nombreuses réactions d'empathie et de choc parmi les lecteurs.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre les circonstances de ce drame effroyable survenu à Pantin et suivre les développements de l'enquête judiciaire et la mise en examen du suspect.",
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "lois_justice",
+      "societe_justice_france"
+    ],
+    "story_hook": "متهم بإلقاء رضيعين من النافذة يمثل أمام القضاء",
+    "engagement_angle": "توقيف رجل متهم بإلقاء طفلتين رضيعتين من النافذة في باندين وسط صدمة السكان",
+    "event_key": "bebes-defenestres-pantin",
+    "event_summary": "Mise en examen du suspect pour meurtre et tentatives de meurtre suite à la défenestration de deux bébés à Pantin.",
+    "mentions": 11.0,
+    "google_matches": 0,
+    "reason": "Mise en examen du suspect après le drame des bébés défenestrés à Pantin.",
+    "photo_top": "outputs/webphoto_20261226_171831_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261226_171831_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261226_171831.png"
   }
 ]
