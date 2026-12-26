@@ -6839,5 +6839,52 @@
     "photo_bottom": "outputs/webphoto_20261226_125721_1_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261226_125721.png"
+  },
+  {
+    "id": "gnews:f09b852744ce4a2f",
+    "article_url": "https://diasporas.tsa-algerie.com/evisa-et-visa-a-larrivee-pour-larabie-saoudite-du-nouveau-pour-les-algeriens-et-les-binationaux/",
+    "source": "TSA Algérie",
+    "source_feed": "TSA Algérie (Google Actualités)",
+    "status": "published",
+    "published_at": "2026-12-26T14:00:34+00:00",
+    "fb_post_id": "1538575893093929_1820742256724179",
+    "title": "تسهيلات سعودية جديدة للجزائريين المقيمين في أوروبا للحصول على التأشيرة دون اشتراط الإقامة الدائمة",
+    "title_lines": [
+      "تسهيلات سعودية جديدة للجزائريين",
+      "المقيمين في أوروبا للحصول على التأشيرة",
+      "دون اشتراط الإقامة الدائمة"
+    ],
+    "source_title": "eVisa et visa à l’arrivée pour l'Arabie saoudite : du nouveau pour les Algériens et les binationaux en Europe",
+    "category": "voyages / diaspora",
+    "score": 76.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 75,
+    "hook_score": 80,
+    "engagement_score": 80,
+    "engagement_reason": "Les Algériens et binationaux résidant en France vont partager l'information concernant les facilités d'obtention du visa saoudien pour leurs projets de voyage ou de pèlerinage.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Connaître les nouvelles conditions et facilités d'obtention du visa saoudien pour les Algériens et binationaux résidant en France.",
+    "editorial_theme": "visas_voyages",
+    "editorial_track": "coeur",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "story_hook": "تيسير الحصول على التأشيرة السعودية للجزائريين المقيمين بأوروبا بشروط أبسط",
+    "engagement_angle": "تغييرات إدارية تمنح الجزائريين في أوروبا وباقي الدول تسهيلات واسعة لدخول السعودية",
+    "event_key": "evisa-arabie-saoudite-algeriens-europe",
+    "event_summary": "Modalités d'obtention de l'eVisa et du visa à l'arrivée pour l'Arabie saoudite concernant les Algériens et les binationaux en Europe.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "",
+    "photo_top": "outputs/webphoto_20261226_140014_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261226_140014_4_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261226_140014.png"
   }
 ]
