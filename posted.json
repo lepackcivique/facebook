@@ -6467,5 +6467,53 @@
     "photo_bottom": "outputs/ai_20261226_045736.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261226_045736.png"
+  },
+  {
+    "id": "https://www.bladi.net/prendre-avion-maroc-photographiez-valise-etiquette,125813.html",
+    "article_url": "https://www.bladi.net/prendre-avion-maroc-photographiez-valise-etiquette,125813.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "published",
+    "published_at": "2026-12-26T06:58:49+00:00",
+    "fb_post_id": "1538575893093929_1820397333425338",
+    "title": "صور حقيبتك في المطار قد تنقذك من السجن بتهمة تهريب المخدرات نتيجة تلاعب خفي بملصقات الأمتعة خلال رحلاتكم للمغرب",
+    "title_lines": [
+      "صور حقيبتك في المطار قد تنقذك من السجن",
+      "بتهمة تهريب المخدرات نتيجة تلاعب خفي",
+      "بملصقات الأمتعة خلال رحلاتكم للمغرب"
+    ],
+    "source_title": "Avant de prendre l'avion pour le Maroc, photographiez votre valise avec son étiquette",
+    "category": "voyage maroc",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 90,
+    "hook_score": 95,
+    "engagement_score": 90,
+    "engagement_reason": "Le risque de se retrouver impliqué dans un trafic de drogue à son insu est une peur profonde pour les voyageurs maghrébins, poussant au partage massif pour prévenir les proches.",
+    "editorial_value": "majeur",
+    "must_know": false,
+    "reader_reason": "Ce conseil pratique et vital permet aux voyageurs de se protéger contre une manipulation criminelle grave pouvant mener à l'emprisonnement.",
+    "editorial_theme": "visas_voyages",
+    "editorial_track": "coeur",
+    "themes": [
+      "faits_divers",
+      "maghreb",
+      "visas_voyages"
+    ],
+    "story_hook": "صور حقيبتك في المطار قد تنقذك من السجن بتهمة المخدرات",
+    "engagement_angle": "خطر استبدال ملصقات الأمتعة يهدد المسافرين إلى المغرب بالسجن بتهم تهريب المخدرات دون علمهم",
+    "event_key": "conseil-bagages-aeroport-maroc-trafic-drogue",
+    "event_summary": "Conseils aux voyageurs aériens vers le Maroc pour photographier leur valise et son étiquette afin d'éviter le trafic de stupéfiants.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Conseil de sécurité pratique très utile pour la diaspora voyageant au pays.",
+    "photo_top": "outputs/webphoto_20261226_065748_1_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261226_065748_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261226_065748.png"
   }
 ]
