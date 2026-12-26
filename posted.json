@@ -7259,5 +7259,53 @@
     "photo_bottom": "outputs/webphoto_20261226_203238_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261226_203238.png"
+  },
+  {
+    "id": "gnews:36012880367b32a4",
+    "article_url": "https://diasporas.tsa-algerie.com/visa-refuse-a-un-couple-algerien-ayant-trois-enfants-en-france-ce-qui-a-joue-en-sa-faveur-devant-le-juge/",
+    "source": "TSA Algérie",
+    "source_feed": "TSA Algérie (Google Actualités)",
+    "status": "published",
+    "published_at": "2026-12-26T21:32:39+00:00",
+    "fb_post_id": "1538575893093929_1821118843353187",
+    "title": "القضاء ينصف زوجين جزائريين رغم رفض منحهم تأشيرة لزيارة أطفالهم الثلاثة المقيمين في فرنسا",
+    "title_lines": [
+      "القضاء ينصف زوجين جزائريين",
+      "رغم رفض منحهم تأشيرة لزيارة",
+      "أطفالهم الثلاثة المقيمين في فرنسا"
+    ],
+    "source_title": "Trois enfants en France, mais un refus de visa : la justice donne raison à un couple algérien",
+    "category": "visa refusé à un couple algérien",
+    "score": 86.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 90,
+    "engagement_reason": "Les lecteurs vont commenter et partager car les refus de visa français pour les Algériens et les recours en justice touchent directement de nombreuses familles.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Découvrir comment la justice administrative française a donné tort au consulat et forcé la délivrance du visa malgré le motif de refus initial.",
+    "editorial_theme": "visas_voyages",
+    "editorial_track": "coeur",
+    "themes": [
+      "lois_justice",
+      "maghreb",
+      "visas_voyages"
+    ],
+    "story_hook": "القضاء ينصف زوجين جزائريين بعد رفض سفارة فرنسا منحهم تأشيرة لزيارة أطفالهم.",
+    "engagement_angle": "كيف أبطل القضاء الإداري قرار القنصلية الفرنسية وألزمها بمنح التأشيرة لوالدين رغم مخاوف الهجرة غير النظامية؟",
+    "event_key": "visa-refuse-couple-algerien-enfants-france-juge",
+    "event_summary": "Un couple algérien avec trois enfants en France obtient gain de cause devant le juge après un refus de visa.",
+    "mentions": 3.4,
+    "google_matches": 4,
+    "reason": "Sujet utile et concret pour la diaspora concernant les recours et l'obtention de visas familiaux.",
+    "photo_top": "outputs/webphoto_20261226_213220_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261226_213220_4_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261226_213220.png"
   }
 ]
