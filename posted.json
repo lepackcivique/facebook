@@ -6515,5 +6515,53 @@
     "photo_bottom": "outputs/webphoto_20261226_065748_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261226_065748.png"
+  },
+  {
+    "id": "1977769 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/france/2026-12-26/noel-voici-la-date-respecter-pour-retirer-son-sapin-1977769",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "published",
+    "published_at": "2026-12-26T08:43:29+00:00",
+    "fb_post_id": "1538575893093929_1820474890084249",
+    "title": "غرامات مالية تصل إلى 1500 يورو بسبب رمي شجرة عيد الميلاد في الشارع التواريخ الرسمية لتجنب المخالفات بفرنسا",
+    "title_lines": [
+      "غرامات مالية تصل إلى 1500 يورو",
+      "بسبب رمي شجرة عيد الميلاد في الشارع",
+      "التواريخ الرسمية لتجنب المخالفات بفرنسا"
+    ],
+    "source_title": "Noël : voici la date à respecter pour retirer son sapin",
+    "category": "cadre de vie",
+    "score": 74.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 70,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 70,
+    "engagement_reason": "التحذير من غرامات مالية مرتفعة يدفع الكثير من السكان لمشاركة المواعيد الخاصة بمدنهم لتجنب المخالفات",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "معرفة المواعيد الصحيحة لجمع أشجار الميلاد وتجنب غرامات مالية قد تصل إلى 1500 يورو",
+    "editorial_theme": "economie_quotidien",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "societe_justice_france",
+      "transports_mobilite"
+    ],
+    "story_hook": "غرامات مالية تصل إلى 1500 يورو بسبب رمي شجرة عيد الميلاد",
+    "engagement_angle": "تجنب الغرامات المالية الباهظة ومعرفة المواعيد الدقيقة لجمع أشجار عيد الميلاد حسب كل مدينة فرنسية",
+    "event_key": "reglementation-collecte-sapins-noel-france",
+    "event_summary": "Rappel des règles et des sanctions concernant l'élimination et le recyclage des sapins de Noël en France après les fêtes.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Conseil pratique très utile au quotidien pour les ménages en France en fin d'année.",
+    "photo_top": "outputs/webphoto_20261226_084210_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261226_084210_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261226_084210.png"
   }
 ]
