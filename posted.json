@@ -7349,5 +7349,26 @@
     "hook_score": 80.0,
     "engagement_score": 80.0,
     "engagement_reason": "Suscite de nombreux débats sur la double nationalité, la délinquance et la coopération judiciaire entre la France et le Maroc."
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/26/economie/marche-noir-des-devises-en-algerie-l-euro-repart-a-la-hausse-ce-26-decembre-106/",
+    "article_url": "https://observalgerie.com/2026/12/26/economie/marche-noir-des-devises-en-algerie-l-euro-repart-a-la-hausse-ce-26-decembre-106/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "skipped",
+    "reason": "vérification éditoriale avant rédaction : relevant=false ; audience_relevant=false ; france_impact 20 < 60 ; interest_level 30 < 60 ; hook_score 50 < 65 ; engagement_score 40 < 65 ; editorial_value 'local_hors_cible' non autorisée pour coeur",
+    "processed_at": "2026-12-26T23:17:11+00:00",
+    "title": "Marché noir des devises en Algérie : l’euro repart à la hausse ce 26 décembre",
+    "source_title": "Marché noir des devises en Algérie : l’euro repart à la hausse ce 26 décembre",
+    "category": "économie quotidien",
+    "score": 72.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "maghreb",
+    "editorial_track": "coeur",
+    "hook_score": 75.0,
+    "engagement_score": 75.0,
+    "engagement_reason": "Les binationaux et membres de la diaspora voyageant régulièrement au pays commenteront l'évolution des taux sur le marché parallèle."
   }
 ]
