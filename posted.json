@@ -6265,5 +6265,51 @@
     "hook_score": 75.0,
     "engagement_score": 70.0,
     "engagement_reason": "Les MRE et voyageurs fréquents entre l'Europe et le Maghreb partageront leur expérience sur les temps de trajet et le coût des traversées."
+  },
+  {
+    "id": "1263835 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/politique/presidentielle-2027-a-moins-de-quatre-mois-du-scrutin-les-candidats-ont-mise-sur-noel-1263835",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-26T02:24:08+00:00",
+    "fb_post_id": "1538575893093929_1820194546778950",
+    "title": "مرشحو الرئاسة يستغلون عشاء عيد الميلاد للتأثير على الناخبين قبل 4 أشهر من موعد الاقتراع في عام 2027",
+    "title_lines": [
+      "مرشحو الرئاسة يستغلون عشاء عيد الميلاد",
+      "للتأثير على الناخبين قبل 4 أشهر",
+      "من موعد الاقتراع في عام 2027"
+    ],
+    "source_title": "Présidentielle 2027 : à moins de quatre mois du scrutin, les candidats ont misé sur Noël",
+    "category": "politique française",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 65,
+    "interest_level": 60,
+    "hook_score": 70,
+    "engagement_score": 75,
+    "engagement_reason": "Les lecteurs arabophones, souvent attachés aux valeurs familiales, réagiront vivement à l'instrumentalisation politique des repas de famille et aux discours sur l'identité chrétienne.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre comment les candidats à la présidentielle tentent d'influencer l'opinion publique au sein même des foyers français à l'approche du scrutin.",
+    "editorial_theme": "politique",
+    "editorial_track": "coeur",
+    "themes": [
+      "politique"
+    ],
+    "story_hook": "مرشحو الرئاسة يستغلون عشاء عيد الميلاد للتأثير على الناخبين",
+    "engagement_angle": "هل تتحول مائدة العشاء العائلية إلى ساحة معركة سياسية بين المرشحين للانتخابات الرئاسية المقبلة؟",
+    "event_key": "campagne-presidentielle-noel-2026",
+    "event_summary": "Analyse de la stratégie de communication des candidats à la présidentielle 2027 durant la période des fêtes de fin d'année.",
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Sujet politique pertinent sur l'approche de la présidentielle et le comportement électoral.",
+    "photo_top": "outputs/webphoto_20261226_022350_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261226_022350_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261226_022350.png"
   }
 ]
