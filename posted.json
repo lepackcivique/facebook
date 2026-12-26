@@ -6223,5 +6223,26 @@
     "hook_score": 72.0,
     "engagement_score": 75.0,
     "engagement_reason": "Échanges de conseils sur la gestion du patrimoine et l'anticipation des changements économiques de l'année à venir."
+  },
+  {
+    "id": "https://www.bfmtv.com/societe/video-cyberattaques-en-france-donnees-volees-comment-bien-se-proteger_VN-202612250260.html",
+    "article_url": "https://www.bfmtv.com/societe/video-cyberattaques-en-france-donnees-volees-comment-bien-se-proteger_VN-202612250260.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "skipped",
+    "reason": "doublon événement (déjà publié : تعليق موقع دفع المخالفات المرورية عشية عيد الميلاد بسبب شبهة هجوم سيبراني ووزارة الداخلية تؤكد سلامة)",
+    "processed_at": "2026-12-26T01:12:20+00:00",
+    "title": "Cyberattaques en France, données volées: comment bien se protéger ?",
+    "source_title": "Cyberattaques en France, données volées: comment bien se protéger ?",
+    "category": "sécurité informatique",
+    "score": 78.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "economie_quotidien",
+    "editorial_track": "france_quotidienne",
+    "hook_score": 75.0,
+    "engagement_score": 80.0,
+    "engagement_reason": "Les questions de cyberattaques et de protection des données personnelles concernent directement le quotidien de tous les résidents."
   }
 ]
