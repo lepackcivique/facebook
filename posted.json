@@ -7370,5 +7370,26 @@
     "hook_score": 75.0,
     "engagement_score": 75.0,
     "engagement_reason": "Les binationaux et membres de la diaspora voyageant régulièrement au pays commenteront l'évolution des taux sur le marché parallèle."
+  },
+  {
+    "id": "https://www.bladi.net/hotel-retrouve-reservation-disent-paye-euros-cinq-nuits-marrakech,125830.html",
+    "article_url": "https://www.bladi.net/hotel-retrouve-reservation-disent-paye-euros-cinq-nuits-marrakech,125830.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "skipped",
+    "reason": "vérification éditoriale avant rédaction : relevant=false ; audience_relevant=false ; france_impact 30 < 60 ; interest_level 40 < 60 ; hook_score 60 < 65 ; engagement_score 50 < 65 ; editorial_value 'local_hors_cible' non autorisée pour coeur",
+    "processed_at": "2026-12-26T23:47:51+00:00",
+    "title": "« L'hôtel ne retrouve pas notre réservation »… Ils disent avoir payé 7 000 euros pour cinq nuits à Marrakech",
+    "source_title": "« L'hôtel ne retrouve pas notre réservation »… Ils disent avoir payé 7 000 euros pour cinq nuits à Marrakech",
+    "category": "voyage",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "visas_voyages",
+    "editorial_track": "coeur",
+    "hook_score": 80.0,
+    "engagement_score": 80.0,
+    "engagement_reason": "Les voyageurs partageront cette mésaventure pour mettre en garde contre les arnaques aux réservations en ligne lors de séjours au pays."
   }
 ]
