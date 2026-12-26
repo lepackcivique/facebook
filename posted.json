@@ -7211,5 +7211,53 @@
     "photo_bottom": "outputs/ai_20261226_193233.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261226_193233.png"
+  },
+  {
+    "id": "https://www.20minutes.fr/societe/4272158-20261226-paris-grand-cabinet-avocats-compte-sarkozy-parmi-clients-victime-cyberattaque?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/societe/4272158-20261226-paris-grand-cabinet-avocats-compte-sarkozy-parmi-clients-victime-cyberattaque",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-26T20:33:05+00:00",
+    "fb_post_id": "1538575893093929_1821080620023676",
+    "title": "استهداف مكتب محاماة بارز في باريس بقرصنة إلكترونية وسرقة بيانات حساسة لشخصيات بارزة بينها نيكولا ساركوزي",
+    "title_lines": [
+      "استهداف مكتب محاماة بارز في باريس",
+      "بقرصنة إلكترونية وسرقة بيانات حساسة",
+      "لشخصيات بارزة بينها نيكولا ساركوزي"
+    ],
+    "source_title": "Un cabinet d’avocat qui défend notamment Sarkozy, visé par une cyberattaque",
+    "category": "cyberattaque et sécurité",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 65,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 70,
+    "engagement_reason": "سيثير اهتمام القراء بسبب تورط شخصيات سياسية ورقمية بارزة وحجم البيانات الحساسة المسروقة وتهديد القراصنة بنشرها.",
+    "editorial_value": "interessant",
+    "must_know": false,
+    "reader_reason": "لمعرفة تفاصيل الاختراق السيبراني الذي استهدف مكتب محاماة شهيرا في فرنسا يحمي بيانات شخصيات كبرى مثل ساركوزي ومؤسس تيليغرام.",
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "insolite_viral_france",
+      "societe_justice_france",
+      "transports_mobilite"
+    ],
+    "story_hook": "استهداف مكتب محاماة شهير بقرصنة إلكترونية ضخمة",
+    "engagement_angle": "قراصنة يسرقون تيرابايت من البيانات الحساسة لشخصيات بارزة ويهددون بنشرها",
+    "event_key": "cyberattaque-cabinet-avocats-paris-darrois",
+    "event_summary": "Le cabinet d'avocats parisien Darrois Villey Maillot Brochier a été victime d'une cyberattaque et a déposé plainte.",
+    "mentions": 2.0,
+    "google_matches": 0,
+    "reason": "Affaire importante de cybercriminalité touchant un cabinet de renom en France.",
+    "photo_top": "outputs/webphoto_20261226_203238_1_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261226_203238_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261226_203238.png"
   }
 ]
