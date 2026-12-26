@@ -7163,5 +7163,53 @@
     "hook_score": 85.0,
     "engagement_score": 80.0,
     "engagement_reason": "L'arrestation d'une figure publique liée à la double nationalité pour des faits criminels graves en Île-de-France suscite de nombreux débats."
+  },
+  {
+    "id": "https://www.20minutes.fr/societe/4272159-20261226-date-reprise-trafic-rer-b-sud-paris-encore-incertaine?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/societe/4272159-20261226-date-reprise-trafic-rer-b-sud-paris-encore-incertaine",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-26T19:33:07+00:00",
+    "fb_post_id": "1538575893093929_1821038480027890",
+    "title": "استمرار توقف قطارات RER B جنوب باريس بعد حريق تقني وموعد استئناف الحركة ما زال غامضاً",
+    "title_lines": [
+      "استمرار توقف قطارات RER B",
+      "جنوب باريس بعد حريق تقني",
+      "وموعد استئناف الحركة ما زال غامضاً"
+    ],
+    "source_title": "La date de reprise du trafic du RER B encore incertaine",
+    "category": "transports et mobilité",
+    "score": 79.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 55,
+    "interest_level": 65,
+    "hook_score": 65,
+    "engagement_score": 65,
+    "engagement_reason": "Les usagers quotidiens de cette ligne majeure de transport partagent leur galère et les difficultés pour aller travailler.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "Savoir si la ligne de transport va rouvrir pour anticiper ses trajets professionnels en Île-de-France.",
+    "editorial_theme": "transports_mobilite",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "societe_justice_france",
+      "transports_mobilite"
+    ],
+    "story_hook": "استمرار توقف حركة خط RER B جنوب باريس وسط غموض موعد العودة",
+    "engagement_angle": "تعطيل حركة تنقل المسافرين عبر خط RER B بين أنتوني والغيشت بسبب حريق تقني دون تحديد موعد دقيق للعودة.",
+    "event_key": "perturbation-rer-b-sud-paris-decembre",
+    "event_summary": "Incertitude sur la date de reprise du trafic du RER B entre Antony et Le Guichet suite à un incendie.",
+    "mentions": 3.0,
+    "google_matches": 0,
+    "reason": "",
+    "photo_top": "outputs/webphoto_20261226_193233_1_cluster.jpg",
+    "photo_bottom": "outputs/ai_20261226_193233.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261226_193233.png"
   }
 ]
