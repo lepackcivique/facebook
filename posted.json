@@ -6311,5 +6311,52 @@
     "photo_bottom": "outputs/webphoto_20261226_022350_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261226_022350.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/environnement/meteo/grandes-marees/une-grosse-vague-est-arrivee-qui-nous-a-tous-surpris-des-grandes-marees-a-haut-risque_8344637.html#xtor=RSS-3-%5Bfrance%5D",
+    "article_url": "https://www.franceinfo.fr/environnement/meteo/grandes-marees/une-grosse-vague-est-arrivee-qui-nous-a-tous-surpris-des-grandes-marees-a-haut-risque_8344637.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo France",
+    "status": "published",
+    "published_at": "2026-12-26T03:38:45+00:00",
+    "fb_post_id": "1538575893093929_1820247833440288",
+    "title": "موجة عملاقة تباغت المتنزهين في أنغليه وتصيب 17 شخصاً خلال ظاهرة المد والجزر السلطات تغلق الممر البحري للسلامة العامة",
+    "title_lines": [
+      "موجة عملاقة تباغت المتنزهين في أنغليه",
+      "وتصيب 17 شخصاً خلال ظاهرة المد والجزر",
+      "السلطات تغلق الممر البحري للسلامة العامة"
+    ],
+    "source_title": "Une grosse vague est arrivée, qui nous a tous surpris\" : des grandes marées à haut risque",
+    "category": "sécurité et météo",
+    "score": 70.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 65,
+    "interest_level": 70,
+    "hook_score": 85,
+    "engagement_score": 75,
+    "engagement_reason": "Le caractère choquant de l'accident impliquant des familles et un nourrisson pousse les lecteurs à partager pour alerter sur les dangers imprévus des sorties en bord de mer.",
+    "editorial_value": "interessant",
+    "must_know": false,
+    "reader_reason": "Comprendre pourquoi une zone considérée comme sûre est devenue dangereuse et connaître les nouvelles mesures de sécurité prises par les autorités locales.",
+    "editorial_theme": "insolite_viral_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "insolite_viral_france"
+    ],
+    "story_hook": "موجة عملاقة تباغت المتنزهين في أنغليه وتصيب 17 شخصاً",
+    "engagement_angle": "خطر غير متوقع يهدد سلامة العائلات خلال ظاهرة المد والجزر التي اعتبرت آمنة سابقاً",
+    "event_key": "grandes-marees-anglet-decembre-2026",
+    "event_summary": "Des vagues violentes provoquées par des grandes marées ont balayé les plages d'Anglet et blessé des promeneurs.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Actualité utile et surprenante sur la sécurité quotidienne en France.",
+    "photo_top": "outputs/webphoto_20261226_033750_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261226_033750_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261226_033750.png"
   }
 ]
