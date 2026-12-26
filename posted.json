@@ -6886,5 +6886,52 @@
     "photo_bottom": "outputs/webphoto_20261226_140014_4_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261226_140014.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/societe/racisme/la-justice-demande-le-blocage-du-site-ou-va-ma-france-en-raison-de-son-contenu-provoquant-a-la-haine-et-a-la-discrimination-raciale_8345162.html#xtor=RSS-3-%5Bsociete%5D",
+    "article_url": "https://www.franceinfo.fr/societe/racisme/la-justice-demande-le-blocage-du-site-ou-va-ma-france-en-raison-de-son-contenu-provoquant-a-la-haine-et-a-la-discrimination-raciale_8345162.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Société",
+    "status": "published",
+    "published_at": "2026-12-26T15:02:42+00:00",
+    "fb_post_id": "1538575893093929_1820801450051593",
+    "title": "القضاء يأمر بحظر موقع إلكتروني يزعم رسم خريطة للإسلام والهجرة ومحكمة باريس تقضي بوقف المنصة",
+    "title_lines": [
+      "القضاء يأمر بحظر موقع إلكتروني",
+      "يزعم رسم خريطة للإسلام والهجرة",
+      "ومحكمة باريس تقضي بوقف المنصة"
+    ],
+    "source_title": "La justice demande le blocage du site \"Où va ma France ?\" en raison de son contenu provoquant \"à la haine et à la discrimination raciale",
+    "category": "société et justice",
+    "score": 90.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 85,
+    "hook_score": 90,
+    "engagement_score": 85,
+    "engagement_reason": "السجناء الرقميون وخطاب الكراهية ضد الأجانب والمسلمين يثيران نقاشاً حاداً حول حدود حرية التعبير والعنصرية الموجهة للجالية.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "معرفة قرار القضاء الفرنسي بحظر موقع يستهدف مباشرة المساجد ومراكز المهاجرين والأجانب والمسلمين ببيانات مسيئة.",
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "lois_justice",
+      "societe_justice_france"
+    ],
+    "story_hook": "القضاء يأمر بحظر موقع إلكتروني يحرض على الكراهية والعنصرية",
+    "engagement_angle": "المجلس القضائي يقرر حجب منصة رقمية تستهدف الأجانب والمسلمين بمؤشرات مسيئة",
+    "event_key": "justice-demande-blocage-site-ou-va-ma-france",
+    "event_summary": "La justice demande le blocage du site \"Où va ma France ?\" pour provocation à la haine et à la discrimination raciale.",
+    "mentions": 4.0,
+    "google_matches": 5,
+    "reason": "Sujet national majeur très relayé dans l'actualité judiciaire et médiatique française sur la régulation des contenus en ligne.",
+    "photo_top": "outputs/webphoto_20261226_150221_2_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261226_150221_1_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261226_150221.png"
   }
 ]
