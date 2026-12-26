@@ -6244,5 +6244,26 @@
     "hook_score": 75.0,
     "engagement_score": 80.0,
     "engagement_reason": "Les questions de cyberattaques et de protection des données personnelles concernent directement le quotidien de tous les résidents."
+  },
+  {
+    "id": "https://www.bladi.net/maroc-espagne-train-serait-forcement-rapide-ferry,125808.html",
+    "article_url": "https://www.bladi.net/maroc-espagne-train-serait-forcement-rapide-ferry,125808.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "skipped",
+    "reason": "vérification éditoriale avant rédaction : relevant=false ; france_impact 30 < 60 ; interest_level 40 < 60 ; hook_score 60 < 65 ; engagement_score 50 < 65 ; editorial_value 'local_hors_cible' non autorisée pour coeur",
+    "processed_at": "2026-12-26T02:06:17+00:00",
+    "title": "Entre le Maroc et l'Espagne, le train ne serait pas forcément plus rapide que le ferry",
+    "source_title": "Entre le Maroc et l'Espagne, le train ne serait pas forcément plus rapide que le ferry",
+    "category": "transports",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "visas_voyages",
+    "editorial_track": "coeur",
+    "hook_score": 75.0,
+    "engagement_score": 70.0,
+    "engagement_reason": "Les MRE et voyageurs fréquents entre l'Europe et le Maghreb partageront leur expérience sur les temps de trajet et le coût des traversées."
   }
 ]
