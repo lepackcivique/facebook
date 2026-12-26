@@ -6563,5 +6563,53 @@
     "photo_bottom": "outputs/webphoto_20261226_084210_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261226_084210.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/26/voyage/algeriens-de-france-air-algerie-etudie-le-retour-d-une-ligne-tres-attendue-101/",
+    "article_url": "https://observalgerie.com/2026/12/26/voyage/algeriens-de-france-air-algerie-etudie-le-retour-d-une-ligne-tres-attendue-101/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-26T09:43:07+00:00",
+    "fb_post_id": "1538575893093929_1820517623413309",
+    "title": "إمكانية عودة الخط الجوي المباشر بين ميلوز وستيف تثير آمال الجالية وطيران الجزائر تدرس الطلب رسمياً",
+    "title_lines": [
+      "إمكانية عودة الخط الجوي المباشر",
+      "بين ميلوز وستيف تثير آمال الجالية",
+      "وطيران الجزائر تدرس الطلب رسمياً"
+    ],
+    "source_title": "AlgÃ©riens de France : Air AlgÃ©rie Ã©tudie le retour d'une ligne trÃ¨s attendue",
+    "category": "transport et diaspora",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 80,
+    "engagement_reason": "Les Algériens de l'est de la France et de la région frontalière commenteront pour partager leur galère de transport et exprimer leur besoin urgent de liaisons directes vers Sétif.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Savoir si le vol direct entre Mulhouse et Sétif va enfin rouvrir pour simplifier les déplacements vers le pays.",
+    "editorial_theme": "transports_mobilite",
+    "editorial_track": "coeur",
+    "themes": [
+      "maghreb",
+      "transports_mobilite",
+      "visas_voyages"
+    ],
+    "story_hook": "دراسة إعادة فتح خط جوي بين ميلوز وستيف",
+    "engagement_angle": "إمكانية استعادة خط جوي مباشر بين ميلوز وستيف تثير آمال الجالية في شرق فرنسا",
+    "event_key": "air-algerie-etudie-ligne-mulhouse-setif",
+    "event_summary": "Le ministre des Transports algérien indique que la demande d'ouverture d'une ligne aérienne entre Mulhouse et Sétif sera étudiée par Air Algérie.",
+    "mentions": 5.2,
+    "google_matches": 7,
+    "reason": "Sujet direct sur une ligne aérienne très attendue par la diaspora algérienne en France.",
+    "photo_top": "outputs/webphoto_20261226_094245_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261226_094245_2_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261226_094245.png"
   }
 ]
