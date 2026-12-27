@@ -7501,5 +7501,26 @@
     "hook_score": 75.0,
     "engagement_score": 76.0,
     "engagement_reason": "Appel à la solidarité et partage massif pour retrouver l'adolescente disparue dans le cadre d'un élan citoyen."
+  },
+  {
+    "id": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/champagne-foie-gras-chocolat-les-commercants-renforcent-la-surveillance-face-aux-vols-durant-les-fetes_8345468.html#xtor=RSS-3-%5Beconomie%5D",
+    "article_url": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/champagne-foie-gras-chocolat-les-commercants-renforcent-la-surveillance-face-aux-vols-durant-les-fetes_8345468.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Économie",
+    "status": "skipped",
+    "reason": "vérification éditoriale avant rédaction : editorial_value 'interessant' non autorisée pour coeur",
+    "processed_at": "2026-12-27T05:02:30+00:00",
+    "title": "Champagne, foie gras, chocolat… Les commerçants renforcent la surveillance face aux vols durant les fêtes",
+    "source_title": "Champagne, foie gras, chocolat… Les commerçants renforcent la surveillance face aux vols durant les fêtes",
+    "category": "consommation",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "consommation_arnaques",
+    "editorial_track": "coeur",
+    "hook_score": 70.0,
+    "engagement_score": 75.0,
+    "engagement_reason": "Les lecteurs vont réagir sur la hausse de la délinquance et le renforcement des mesures de sécurité dans les commerces français pendant les fêtes."
   }
 ]
