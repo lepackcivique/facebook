@@ -7412,5 +7412,26 @@
     "hook_score": 85.0,
     "engagement_score": 85.0,
     "engagement_reason": "Les tensions dans les rues de Paris et les interpellations massives font réagir la communauté sur la sécurité en France."
+  },
+  {
+    "id": "https://www.bfmtv.com/politique/elections/presidentielle/video-campagne-presidentielle-teddy-riner-est-arrive-en-guadeloupe-ou-il-doit-tenir-son-premier-meeting_VN-202612260222.html",
+    "article_url": "https://www.bfmtv.com/politique/elections/presidentielle/video-campagne-presidentielle-teddy-riner-est-arrive-en-guadeloupe-ou-il-doit-tenir-son-premier-meeting_VN-202612260222.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-27T01:02:18+00:00",
+    "title": "Campagne présidentielle: Teddy Riner est arrivé en Guadeloupe, où il doit tenir son premier meeting",
+    "source_title": "Campagne présidentielle: Teddy Riner est arrivé en Guadeloupe, où il doit tenir son premier meeting",
+    "category": "politique",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "politique",
+    "editorial_track": "coeur",
+    "hook_score": 75.0,
+    "engagement_score": 75.0,
+    "engagement_reason": "Les lecteurs vont réagir massivement sur cette candidature inattendue et débattre de la crédibilité de ce profil pour la présidentielle 2027."
   }
 ]
