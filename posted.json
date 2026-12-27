@@ -8282,5 +8282,53 @@
     "photo_bottom": "outputs/webphoto_20261227_175816_2_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261227_175816.png"
+  },
+  {
+    "id": "https://www.bfmtv.com/immobilier/jamais-l-immobilier-n-avait-connu-une-chute-aussi-longue-les-prix-des-logements-ont-chute-pour-la-quatrieme-annee-consecutive-au-niveau-mondial-en-france-aussi-sans-que-cela-ne-relance-les-ventes_AV-202612270196.html",
+    "article_url": "https://www.bfmtv.com/immobilier/jamais-l-immobilier-n-avait-connu-une-chute-aussi-longue-les-prix-des-logements-ont-chute-pour-la-quatrieme-annee-consecutive-au-niveau-mondial-en-france-aussi-sans-que-cela-ne-relance-les-ventes_AV-202612270196.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "published",
+    "published_at": "2026-12-27T18:59:36+00:00",
+    "fb_post_id": "1538575893093929_1822346686563736",
+    "title": "أسعار العقارات العالمية تسجل أطول موجة هبوط مستمرة للعام الرابع على التوالي دون أن ينجح التراجع في إنعاش المبيعات في فرنسا",
+    "title_lines": [
+      "أسعار العقارات العالمية تسجل أطول موجة هبوط",
+      "مستمرة للعام الرابع على التوالي",
+      "دون أن ينجح التراجع في إنعاش المبيعات في فرنسا"
+    ],
+    "source_title": "Jamais l'immobilier n'avait connu une chute aussi longue: les prix des logements ont chuté pour la quatrième année consécutive au niveau mondial (en France aussi, sans que cela ne relance les ventes)",
+    "category": "immobilier france",
+    "score": 86.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 75,
+    "hook_score": 75,
+    "engagement_score": 75,
+    "engagement_reason": "السؤال المتعلق بصعوبة التملك رغم انخفاض الأسعار يمس آلاف الأسر العربية في فرنسا التي تبحث عن الاستقرار السكني",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "لأن أزمة العقارات وتراجع المبيعات تؤثر بشكل مباشر على خطط الشراء والاستثمار للأسر المقيمة في فرنسا",
+    "editorial_theme": "logement",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "faits_divers",
+      "logement"
+    ],
+    "story_hook": "أطول موجة هبوط لأسعار العقارات عالمياً وسط استمرار الأزمة",
+    "engagement_angle": "تراجع أسعار العقارات لا يسهل الشراء في فرنسا ويترك الأسر أمام أزمات تمويل غير مسبوقة",
+    "event_key": "chute-prix-immobilier-mondial-bri",
+    "event_summary": "La Banque des règlements internationaux signale une baisse continue des prix mondiaux de l'immobilier sur quatre ans, touchant aussi la France.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet économique et de société majeur touchant directement le pouvoir d'achat et le projet d'accès à la propriété en France.",
+    "photo_top": "outputs/ai_20261227_185840.jpg",
+    "photo_bottom": "outputs/ai_20261227_185840_2.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261227_185840.png"
   }
 ]
