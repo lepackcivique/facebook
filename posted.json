@@ -7911,5 +7911,52 @@
     "photo_bottom": "outputs/webphoto_20261227_112205_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261227_112205.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/27/immigration/titre-de-sejour-en-france-ce-que-risquent-les-etudiants-qui-ne-trouvent-pas-d-alternance-104/",
+    "article_url": "https://observalgerie.com/2026/12/27/immigration/titre-de-sejour-en-france-ce-que-risquent-les-etudiants-qui-ne-trouvent-pas-d-alternance-104/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-27T12:23:40+00:00",
+    "fb_post_id": "1538575893093929_1821840316614373",
+    "title": "غياب عقد التناوب يهدد إقامات الطلاب الأجانب في فرنسا بالرفض والعدالة الإدارية تحسم في مصيرهم",
+    "title_lines": [
+      "غياب عقد التناوب يهدد إقامات",
+      "الطلاب الأجانب في فرنسا بالرفض",
+      "والعدالة الإدارية تحسم في مصيرهم"
+    ],
+    "source_title": "Titre de sÃ©jour en France : ce que risquent les Ã©tudiants qui ne trouvent pas d'alternance",
+    "category": "immigration et études",
+    "score": 84.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 90,
+    "interest_level": 85,
+    "hook_score": 88,
+    "engagement_score": 90,
+    "engagement_reason": "السماح للطلاب الأجانب بمشاركة تجاربهم الشخصية والصعوبات التي تواجههم في سوق العمل الفرنسي للحصول على عقود تناوب وتفادي قرارات الترحيل (OQTF).",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "معرفة المخاطر القانونية الحقيقية لعدم العثور على عقد تناوب وطرق الدفاع أمام المحاكم الإدارية الفرنسية لحماية الإقامة الطلابية.",
+    "editorial_theme": "immigration",
+    "editorial_track": "coeur",
+    "themes": [
+      "immigration",
+      "lois_justice"
+    ],
+    "story_hook": "غیاب عقد التناوب يهدد إقامات الطلاب الأجانب في فرنسا",
+    "engagement_angle": "كيف يواجه الطلاب الأجانب خطر الطرد من فرنسا بسبب تعثرهم في إيجاد عقد تناوب؟",
+    "event_key": "titre-sejour-alternance-etudiants-france",
+    "event_summary": "Les risques de non-renouvellement du titre de séjour étudiant en France en l'absence de contrat d'alternance.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet crucial touchant directement le renouvellement des titres de séjour des étudiants étrangers.",
+    "photo_top": "outputs/webphoto_20261227_122224_4_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261227_122224_1_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261227_122224.png"
   }
 ]
