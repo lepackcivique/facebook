@@ -7958,5 +7958,26 @@
     "photo_bottom": "outputs/webphoto_20261227_122224_1_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261227_122224.png"
+  },
+  {
+    "id": "1979383 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/france/2026-12-27/paris-au-moins-28-interpellations-ce-samedi-apres-des-manifestations-sauvages",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "skipped",
+    "reason": "vérification éditoriale avant rédaction : editorial_value 'interessant' non autorisée pour coeur",
+    "processed_at": "2026-12-27T13:22:25+00:00",
+    "title": "Paris : au moins 28 interpellations ce samedi après des «manifestations sauvages» relayées sur les réseaux sociaux (vidéo)",
+    "source_title": "Paris : au moins 28 interpellations ce samedi après des «manifestations sauvages» relayées sur les réseaux sociaux (vidéo)",
+    "category": "sécurité et faits divers",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "faits_divers_communaute",
+    "editorial_track": "coeur",
+    "hook_score": 75.0,
+    "engagement_score": 75.0,
+    "engagement_reason": "Les lecteurs réagiront sur l'insécurité grandissante et les méthodes de gestion de ces rassemblements sauvages à Paris."
   }
 ]
