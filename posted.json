@@ -8139,5 +8139,51 @@
     "photo_bottom": "outputs/ai_20261227_145238.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261227_145238.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/replay-jt/france-2/13-heures/un-concierge-legue-deux-millions-d-euros-a-sa-ville_8346074.html#xtor=RSS-3-%5Bfrance%5D",
+    "article_url": "https://www.franceinfo.fr/replay-jt/france-2/13-heures/un-concierge-legue-deux-millions-d-euros-a-sa-ville_8346074.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo France",
+    "status": "published",
+    "published_at": "2026-12-27T15:55:41+00:00",
+    "fb_post_id": "1538575893093929_1822125829919155",
+    "title": "عامل نظافة سابق يتبرع بمليوني أورو لمدينته الراحل دومينيك مانا ترك ثروته للبلدية دون ورثة",
+    "title_lines": [
+      "عامل نظافة سابق يتبرع بمليوني أورو لمدينته",
+      "الراحل دومينيك مانا ترك ثروته للبلدية دون ورثة"
+    ],
+    "source_title": "Un concierge lègue deux millions d'euros à sa ville",
+    "category": "insolite / société",
+    "score": 74.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 58,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 70,
+    "engagement_reason": "Les lecteurs vont réagir sur la générosité extraordinaire de cet ancien travailleur modeste et le contraste avec les fortunes cachées",
+    "editorial_value": "interessant",
+    "must_know": false,
+    "reader_reason": "Découvrir cette belle histoire humaine et inspirante d'un ancien concierge modeste en France qui lègue sa fortune",
+    "editorial_theme": "insolite_viral_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "education_famille"
+    ],
+    "story_hook": "عامل نظافة سابق يتبرع بمليوني أورو لمدينته",
+    "engagement_angle": "عامل نظافة سابق يترك ثروته بأكملها لمدينته بعد وفاته دون ورثة",
+    "event_key": "concierge-legue-deux-millions-martigues",
+    "event_summary": "Un ancien concierge d'école lègue une fortune de deux millions d'euros à la ville de Martigues faute d'héritier.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Histoire inspirante et insolite à forte résonance positive en France.",
+    "photo_top": "outputs/webphoto_20261227_155453_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261227_155453.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261227_155453.png"
   }
 ]
