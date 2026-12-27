@@ -8185,5 +8185,53 @@
     "photo_bottom": "outputs/ai_20261227_155453.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261227_155453.png"
+  },
+  {
+    "id": "https://www.20minutes.fr/societe/4272210-20261227-partie-marseille-plus-mois-marche-contre-racisme-doit-arriver-trappes-dimanche?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/societe/4272210-20261227-partie-marseille-plus-mois-marche-contre-racisme-doit-arriver-trappes-dimanche",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-27T16:58:46+00:00",
+    "fb_post_id": "1538575893093929_1822203669911371",
+    "title": "مسيرة 800 كيلومتر تصل نهايتها في إيفلين انطلاق المسيرة من أجل العيش المشترك احتجاجاً على جريمة قتل عنصرية هزت البلاد",
+    "title_lines": [
+      "مسيرة 800 كيلومتر تصل نهايتها في إيفلين",
+      "انطلاق المسيرة من أجل العيش المشترك",
+      "احتجاجاً على جريمة قتل عنصرية هزت البلاد"
+    ],
+    "source_title": "La « Marche pour le vivre-ensemble » arrive à Trappes ce dimanche",
+    "category": "arrivée de la marche contre le racisme à",
+    "score": 80.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 65,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 80,
+    "engagement_reason": "سيثير النقاش حتماً حول تصاعد العنصرية والتمييز في فرنسا، مما يدفع الكثيرين للتفاعل ومشاركة تجاربهم الشخصية.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "لمتابعة تطورات هذه المسيرة الرمزية التي قطعت 800 كيلومتر عبر فرنسا احتجاجاً على العنصرية بعد جريمة قتل هزت الشارع.",
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "logement",
+      "societe_justice_france"
+    ],
+    "story_hook": "مسيرة 800 كيلومتر تصل نهايتها في إيفلين",
+    "engagement_angle": "مشاركون يقطعون فرنسا نهاراً لتوحيد الصفوف بعد جريمة قتل عنصرية هزت البلاد.",
+    "event_key": "marche-contre-le-racisme-marseille-trappes",
+    "event_summary": "Arrivée prévue ce dimanche à Trappes de la Marche pour le vivre-ensemble partie de Marseille le 23 novembre.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet de société à fort retentissement national concernant les questions de discrimination et de cohésion sociale.",
+    "photo_top": "outputs/webphoto_20261227_165825_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261227_165825_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261227_165825.png"
   }
 ]
