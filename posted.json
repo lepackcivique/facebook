@@ -8380,5 +8380,52 @@
     "photo_bottom": "outputs/webphoto_20261227_195736_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261227_195736.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/27/immigration/passeport-algerien-en-france-huit-permanences-consulaires-annoncees-dans-quatre-villes-des-le-3-janvier-2027-118/",
+    "article_url": "https://observalgerie.com/2026/12/27/immigration/passeport-algerien-en-france-huit-permanences-consulaires-annoncees-dans-quatre-villes-des-le-3-janvier-2027-118/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-27T20:58:46+00:00",
+    "fb_post_id": "1538575893093929_1822482109883527",
+    "title": "ثماني زيارات قنصلية لتسهيل إجراءات الجالية الجزائرية بغرب فرنسا في أربع مدن بداية من الثالث من يناير 2027",
+    "title_lines": [
+      "ثماني زيارات قنصلية لتسهيل إجراءات الجالية",
+      "الجزائرية بغرب فرنسا في أربع مدن بداية من",
+      "الثالث من يناير 2027"
+    ],
+    "source_title": "Passeport algÃ©rien en France : huit permanences consulaires annoncÃ©es dans quatre villes dÃ¨s le 3 janvier 2027",
+    "category": "passeport algérien",
+    "score": 90.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 90,
+    "interest_level": 85,
+    "hook_score": 80,
+    "engagement_score": 85,
+    "engagement_reason": "سيتفاعل أفراد الجالية الجزائرية المقيمون في غرب فرنسا لمشاركة المواعيد والمدن المعنية لتفادي التنقل الطويل نحو نانت.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "معرفة تواريخ وأماكن المحطات القنصلية المتنقلة الجديدة وكيفية التسجيل المسبق لتجديد جوازات السفر والمعاملات الإدارية بسهولة.",
+    "editorial_theme": "visas_voyages",
+    "editorial_track": "coeur",
+    "themes": [
+      "maghreb",
+      "visas_voyages"
+    ],
+    "story_hook": "ثماني زيارات قنصلية لتسهيل إجراءات الجالية الجزائرية بغرب فرنسا",
+    "engagement_angle": "إعلان عن مواعيد وأماكن المحطات القنصلية المتنقلة لتوفير التنقل نحو نانت",
+    "event_key": "permanences-consulaires-algerie-nantes-janvier-2027",
+    "event_summary": "Annonce de huit permanences consulaires itinérantes par le consulat d'Algérie à Nantes en janvier et février 2027.",
+    "mentions": 5.8,
+    "google_matches": 8,
+    "reason": "Information ultra-pratique et indispensable pour la diaspora algérienne en France concernant les démarches consulaires.",
+    "photo_top": "outputs/webphoto_20261227_205715_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261227_205715_2_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261227_205715.png"
   }
 ]
