@@ -8475,5 +8475,52 @@
     "photo_bottom": "outputs/webphoto_20261227_215724_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261227_215724.png"
+  },
+  {
+    "id": "https://www.bladi.net/defendre-pension-francaise-adresse-maroc-suffit,125843.html",
+    "article_url": "https://www.bladi.net/defendre-pension-francaise-adresse-maroc-suffit,125843.html",
+    "source": "Bladi.net",
+    "source_feed": "Bladi.net",
+    "status": "published",
+    "published_at": "2026-12-27T22:57:52+00:00",
+    "fb_post_id": "1538575893093929_1822589343206137",
+    "title": "استبعاد متقاعدة مقيمة في المغرب من معاش فرنسي بسبب شروط الإقامة وإجراءات المحكمة الإدارية",
+    "title_lines": [
+      "استبعاد متقاعدة مقيمة في المغرب من معاش فرنسي",
+      "بسبب شروط الإقامة وإجراءات المحكمة الإدارية"
+    ],
+    "source_title": "Pour défendre sa pension française, son adresse au Maroc ne suffit pas",
+    "category": "retraite et diaspora",
+    "score": 86.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 80,
+    "interest_level": 75,
+    "hook_score": 80,
+    "engagement_score": 85,
+    "engagement_reason": "Les retraités et binationaux vivant au Maghreb partageront cette injustice administrative et les difficultés d'accès aux droits en France.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre comment contester une décision de l'administration française sur une pension depuis l'étranger et éviter les pièges de procédure.",
+    "editorial_theme": "economie_quotidien",
+    "editorial_track": "coeur",
+    "themes": [
+      "economie_quotidien",
+      "lois_justice",
+      "maghreb"
+    ],
+    "story_hook": "استبعاد معتمدة على معاش فرنسي في المغررب بسبب شروط الإقامة",
+    "engagement_angle": "كيف تحرم الإدارة الفرنسية متقاعدة في المغرب من مكمل مالي بسبح شروط إدارية صعبة؟",
+    "event_key": "pension-reversion-maroc-justice",
+    "event_summary": "Une retraitée vivant au Maroc conteste en justice le retrait d'un complément de pension de réversion français pour faibles ressources.",
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Sujet crucial touchant directement les retraités de la diaspora au Maghreb et leurs droits face aux caisses françaises.",
+    "photo_top": "outputs/webphoto_20261227_225724_1_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261227_225724_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261227_225724.png"
   }
 ]
