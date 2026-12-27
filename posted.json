@@ -7391,5 +7391,26 @@
     "hook_score": 80.0,
     "engagement_score": 80.0,
     "engagement_reason": "Les voyageurs partageront cette mésaventure pour mettre en garde contre les arnaques aux réservations en ligne lors de séjours au pays."
+  },
+  {
+    "id": "https://www.lemonde.fr/societe/article/2026/12/26/a-paris-28-personnes-interpellees-apres-des-degradations-lors-de-manifestations-sauvages-annonce-la-prefecture-de-police_6825520_3224.html",
+    "article_url": "https://www.lemonde.fr/societe/article/2026/12/26/a-paris-28-personnes-interpellees-apres-des-degradations-lors-de-manifestations-sauvages-annonce-la-prefecture-de-police_6825520_3224.html",
+    "source": "Le Monde",
+    "source_feed": "Le Monde",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-27T00:33:15+00:00",
+    "title": "A Paris, 28 personnes interpellées après des dégradations lors de « manifestations sauvages », annonce la Préfecture de police",
+    "source_title": "A Paris, 28 personnes interpellées après des dégradations lors de « manifestations sauvages », annonce la Préfecture de police",
+    "category": "sécurité et ordre public",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "faits_divers_communaute",
+    "editorial_track": "coeur",
+    "hook_score": 85.0,
+    "engagement_score": 85.0,
+    "engagement_reason": "Les tensions dans les rues de Paris et les interpellations massives font réagir la communauté sur la sécurité en France."
   }
 ]
