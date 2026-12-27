@@ -8427,5 +8427,53 @@
     "photo_bottom": "outputs/webphoto_20261227_205715_2_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261227_205715.png"
+  },
+  {
+    "id": "https://www.ladepeche.fr/2026/12/27/affaire-lyhanna-je-garderai-le-silence-face-aux-questions-de-la-juge-jerome-barella-refuse-toujours-de-sexpliquer-13721918.php",
+    "article_url": "https://www.ladepeche.fr/2026/12/27/affaire-lyhanna-je-garderai-le-silence-face-aux-questions-de-la-juge-jerome-barella-refuse-toujours-de-sexpliquer-13721918.php",
+    "source": "La Dépêche",
+    "source_feed": "La Dépêche",
+    "status": "published",
+    "published_at": "2026-12-27T21:57:52+00:00",
+    "fb_post_id": "1538575893093929_1822540143211057",
+    "title": "المتهم بقتل الطفلة ليانا يلتزم الصمت أمام قاضية التحقيق ويرفض الإجابة عن ثلاثة وخمسين سؤالاً رغم الأدلة المادية",
+    "title_lines": [
+      "المتهم بقتل الطفلة ليانا يلتزم الصمت",
+      "أمام قاضية التحقيق ويرفض الإجابة عن",
+      "ثلاثة وخمسين سؤالاً رغم الأدلة المادية"
+    ],
+    "source_title": "Affaire Lyhanna : \"Je garderai le silence\"... Face aux questions de la juge, Jérôme Barella refuse toujours de s'expliquer",
+    "category": "affaire criminelle",
+    "score": 79.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 85,
+    "engagement_reason": "Les lecteurs réagiront fortement face à l'attitude du suspect qui refuse de répondre aux questions des juges malgré les preuves ADN et l'horreur du crime commis sur une enfant de 11 ans.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre l'évolution de l'enquête et les contradictions du suspect dans cette affaire criminelle très médiatisée en France.",
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "lois_justice",
+      "societe_justice_france"
+    ],
+    "story_hook": "المتهم بقتل الطفلة ليانا يلتزم الصمت أمام 53 سؤالاً للتحقيق",
+    "engagement_angle": "متهم يرفض الرد على أسئلة القاضية بشأن مقتل طفلة رغم الأدلة الدامغة.",
+    "event_key": "affaire-lyhanna-audition-jerome-barella",
+    "event_summary": "Jérôme Barella, mis en examen pour le viol et le meurtre de Lyhanna, refuse de répondre aux questions de la juge d'instruction.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "",
+    "photo_top": "outputs/webphoto_20261227_215724_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261227_215724_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261227_215724.png"
   }
 ]
