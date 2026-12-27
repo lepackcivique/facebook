@@ -8522,5 +8522,53 @@
     "photo_bottom": "outputs/webphoto_20261227_225724_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261227_225724.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/la-grande-motte-une-fillette-de-7-ans-meurt-apres-avoir-ete-projetee-d-un-manege_8346293.html#xtor=RSS-3-%5Bfrance%5D",
+    "article_url": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/la-grande-motte-une-fillette-de-7-ans-meurt-apres-avoir-ete-projetee-d-un-manege_8346293.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo France",
+    "status": "published",
+    "published_at": "2026-12-27T23:58:55+00:00",
+    "fb_post_id": "1538575893093929_1822629803202091",
+    "title": "وفاة طفلة بعمر 7 سنوات إثر سقوطها من لعبة ملاهٍ في لا غراند موت بسبب إهمال محتمل في تدابير السلامة والأمان",
+    "title_lines": [
+      "وفاة طفلة بعمر 7 سنوات إثر سقوطها",
+      "من لعبة ملاهٍ في لا غراند موت بسبب",
+      "إهمال محتمل في تدابير السلامة والأمان"
+    ],
+    "source_title": "La Grande-Motte : une fillette de 7 ans meurt après avoir été projetée d'un manège",
+    "category": "faits divers",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 65,
+    "interest_level": 70,
+    "hook_score": 80,
+    "engagement_score": 75,
+    "engagement_reason": "Les parents exprimeront leur indignation face à la négligence et partageront leur inquiétude pour la sécurité des enfants dans les fêtes foraines.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "Comprendre les circonstances de ce drame tragique et les responsabilités pénales engagées pour manquement aux règles de sécurité.",
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "logement",
+      "lois_justice"
+    ],
+    "story_hook": "مصرع طفلة سقطت من لعبة ملاهٍ بسبب غياب مراقبة الأمان",
+    "engagement_angle": "إهمال جسيم في ملاهٍ للأطفال ينتهي بكارثة وسط مطالبات بمحاسبة المسؤولين",
+    "event_key": "accident-manege-la-grande-motte",
+    "event_summary": "Décès d'une fillette de 7 ans après une chute de manège à La Grande-Motte, gardes à vue du propriétaire et du responsable de la sécurité.",
+    "mentions": 8.0,
+    "google_matches": 0,
+    "reason": "Fait divers tragique à fort retentissant national sur la sécurité des attractions.",
+    "photo_top": "outputs/webphoto_20261227_235814_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261227_235814_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261227_235814.png"
   }
 ]
