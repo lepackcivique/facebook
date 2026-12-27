@@ -7480,5 +7480,26 @@
     "photo_bottom": "outputs/webphoto_20261227_014712_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261227_014712.png"
+  },
+  {
+    "id": "https://www.bfmtv.com/police-justice/video-disparition-de-joy-la-battue-citoyenne-a-rassemble-plus-de-250-personnes_VN-202612260251.html",
+    "article_url": "https://www.bfmtv.com/police-justice/video-disparition-de-joy-la-battue-citoyenne-a-rassemble-plus-de-250-personnes_VN-202612260251.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "skipped",
+    "reason": "vérification éditoriale avant rédaction : relevant=false ; france_impact 45 < 55 ; interest_level 50 < 65 ; hook_score 60 < 65 ; engagement_score 60 < 65 ; editorial_value 'local_hors_cible' non autorisée pour france_quotidienne",
+    "processed_at": "2026-12-27T03:32:35+00:00",
+    "title": "Disparition de Joy: la battue citoyenne a rassemblé plus de 250 personnes",
+    "source_title": "Disparition de Joy: la battue citoyenne a rassemblé plus de 250 personnes",
+    "category": "faits divers",
+    "score": 74.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "hook_score": 75.0,
+    "engagement_score": 76.0,
+    "engagement_reason": "Appel à la solidarité et partage massif pour retrouver l'adolescente disparue dans le cadre d'un élan citoyen."
   }
 ]
