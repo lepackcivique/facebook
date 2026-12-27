@@ -7433,5 +7433,52 @@
     "hook_score": 75.0,
     "engagement_score": 75.0,
     "engagement_reason": "Les lecteurs vont réagir massivement sur cette candidature inattendue et débattre de la crédibilité de ce profil pour la présidentielle 2027."
+  },
+  {
+    "id": "https://www.franceinfo.fr/replay-jt/france-2/13-heures/une-mere-et-son-fils-de-6-ans-percutes-par-deux-trains-le-jour-de-noel-dans-l-eure_8345456.html#xtor=RSS-3-%5Bfrance%5D",
+    "article_url": "https://www.franceinfo.fr/replay-jt/france-2/13-heures/une-mere-et-son-fils-de-6-ans-percutes-par-deux-trains-le-jour-de-noel-dans-l-eure_8345456.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo France",
+    "status": "published",
+    "published_at": "2026-12-27T01:47:47+00:00",
+    "fb_post_id": "1538575893093929_1821306546667750",
+    "title": "دهس طفل في السادسة ووالدته بقطارين مختلفين يوم عيد الميلاد قرب محطة برني في إقليم الأور",
+    "title_lines": [
+      "دهس طفل في السادسة ووالدته",
+      "بقطارين مختلفين يوم عيد الميلاد",
+      "قرب محطة برني في إقليم الأور"
+    ],
+    "source_title": "Une mère et son fils de 6 ans percutés par deux trains le jour de Noël dans l’Eure",
+    "category": "faits divers",
+    "score": 80.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 58,
+    "interest_level": 70,
+    "hook_score": 85,
+    "engagement_score": 80,
+    "engagement_reason": "Les lecteurs réagiront fortement face à la tragédie de cette mère et de son enfant le jour de Noël.",
+    "editorial_value": "interessant",
+    "must_know": false,
+    "reader_reason": "Pour comprendre les circonstances exceptionnelles de ce double accident ferroviaire tragique dans l'Eure.",
+    "editorial_theme": "faits_divers_communaute",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "transports_mobilite"
+    ],
+    "story_hook": "دهس طفل ووالدته بقطارين مختلفين يوم عيد الميلاد في الأور",
+    "engagement_angle": "حادث مأساوي يثير تساؤلات صادمة بعد دهس أم وابنها بقطارين مختلفين في يوم عيد الميلاد",
+    "event_key": "accident-train-bernay-eure-noel",
+    "event_summary": "Un enfant de 6 ans et sa mère ont été percutés par des trains le jour de Noël à Bernay, dans l'Eure.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Drame national marquant survenu pendant les fêtes.",
+    "photo_top": "outputs/webphoto_20261227_014712_3_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261227_014712_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261227_014712.png"
   }
 ]
