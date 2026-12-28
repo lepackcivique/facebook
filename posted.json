@@ -9311,5 +9311,53 @@
     "photo_bottom": "outputs/webphoto_20261228_141851_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261228_141851.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/28/societe/algeriens-en-france-les-nouveaux-plafonds-pour-obtenir-un-logement-social-en-2027-126/",
+    "article_url": "https://observalgerie.com/2026/12/28/societe/algeriens-en-france-les-nouveaux-plafonds-pour-obtenir-un-logement-social-en-2027-126/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-28T15:19:09+00:00",
+    "fb_post_id": "1538575893093929_1823417886456616",
+    "title": "تحديد سقوف جديدة لمداخيل السكن الاجتماعي في فرنسا لعام 2027 مع اشتراطات دقيقة للملفات والمداخيل",
+    "title_lines": [
+      "تحديد سقوف جديدة لمداخيل السكن",
+      "الاجتماعي في فرنسا لعام 2027",
+      "مع اشتراطات دقيقة للملفات والمداخيل"
+    ],
+    "source_title": "AlgÃ©riens en France : les nouveaux plafonds pour obtenir un logement social en 2027",
+    "category": "logement social en france",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 85,
+    "engagement_reason": "الكثير من العائلات الجزائرية والمغاربية المقيمة في فرنسا تنتظر هذه التحديثات لمعرفة ما إذا كانت مؤهلة لتقديم طلبات السكن الاجتماعي HLM بناءً على سقف المداخيل الجديد.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "لمعرفة الشروط والأرقام الجديدة لمداخيل السكن الاجتماعي لعام 2027 وكيفية تقديم الطلب بصفة قانونية.",
+    "editorial_theme": "immigration",
+    "editorial_track": "coeur",
+    "themes": [
+      "immigration",
+      "logement",
+      "maghreb"
+    ],
+    "story_hook": "تحديد سقف جديد لمداخيل السكن الاجتماعي في فرنسا لعام 2027",
+    "engagement_angle": "تطور شروط ومداخيل الحصول على السكن الاجتماعي في فرنسا وتأثيرها على العائلات ومستحقي الدعم",
+    "event_key": "plafonds-logement-social-2027",
+    "event_summary": "Revalorisation des plafonds de ressources pour l'accès aux logements sociaux en France à compter du 1er janvier 2027.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Sujet utile et concret concernant les conditions de logement des étrangers en France pour l'année 2027.",
+    "photo_top": "outputs/webphoto_20261228_151756_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261228_151756_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261228_151756.png"
   }
 ]
