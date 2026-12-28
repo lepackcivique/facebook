@@ -9359,5 +9359,53 @@
     "photo_bottom": "outputs/webphoto_20261228_151756_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261228_151756.png"
+  },
+  {
+    "id": "https://www.bfmtv.com/economie/economie-social/finances-publiques/fiscalite-sur-les-indemnites-de-licenciements-taxe-lapin-face-a-un-nombre-record-de-11-saisines-le-conseil-constitutionnel-rendra-son-verdict-mercredi_AD-202612280367.html",
+    "article_url": "https://www.bfmtv.com/economie/economie-social/finances-publiques/fiscalite-sur-les-indemnites-de-licenciements-taxe-lapin-face-a-un-nombre-record-de-11-saisines-le-conseil-constitutionnel-rendra-son-verdict-mercredi_AD-202612280367.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "published",
+    "published_at": "2026-12-28T16:18:17+00:00",
+    "fb_post_id": "1538575893093929_1823482696450135",
+    "title": "رقم قياسي غير مسبوق من أحد عشر طعناً يضع ميزانية الدولة والضمان الاجتماعي على طاولة المجلس الدستوري يوم الأربعاء",
+    "title_lines": [
+      "رقم قياسي غير مسبوق من أحد عشر طعناً",
+      "يضع ميزانية الدولة والضمان الاجتماعي",
+      "على طاولة المجلس الدستوري يوم الأربعاء"
+    ],
+    "source_title": "Fiscalité sur les indemnités de licenciements, \"taxe lapin\"... Face à un nombre record de 11 saisines, le Conseil constitutionnel rendra son verdict mercredi",
+    "category": "budget et fiscalité",
+    "score": 84.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 75,
+    "engagement_score": 80,
+    "engagement_reason": "Les lecteurs vont commenter car le sujet touche directement le pouvoir d'achat, la fiscalité sur les indemnités de licenciement et les sanctions médicales.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre si les mesures fiscales et les taxes controversées de la nouvelle loi de finances vont être validées par le Conseil constitutionnel.",
+    "editorial_theme": "economie_quotidien",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "lois_justice",
+      "sante"
+    ],
+    "story_hook": "المجلس الدستوري يبت في رقم قياسي من الطعون الميزانياتية",
+    "engagement_angle": "رقم قياسي من الطعون البرلمانية والحكومية يضع ميزانية الدولة والضمان الاجتماعي تحت محك الدستور.",
+    "event_key": "conseil-constitutionnel-verdict-budgets-2027",
+    "event_summary": "Le Conseil constitutionnel doit rendre son verdict sur les budgets de l'État et de la Sécurité sociale suite à onze saisines.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet majeur de la Piste 2 touchant directement le pouvoir d'achat et la fiscalité en France.",
+    "photo_top": "outputs/webphoto_20261228_161757_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261228_161757.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261228_161757.png"
   }
 ]
