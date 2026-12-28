@@ -9056,5 +9056,53 @@
     "photo_bottom": "outputs/webphoto_20261228_094754_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261228_094754.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/28/immigration/en-france-depuis-42-ans-un-algerien-echappe-a-l-expulsion-malgre-10-condamnations-121/",
+    "article_url": "https://observalgerie.com/2026/12/28/immigration/en-france-depuis-42-ans-un-algerien-echappe-a-l-expulsion-malgre-10-condamnations-121/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-28T10:48:29+00:00",
+    "fb_post_id": "1538575893093929_1823118729819865",
+    "title": "إلغاء قرار إبعاد مقيم في فرنسا منذ 42 عاما رغم سجله الجنائي الحافل بعشر إدانات قضائية نهائية",
+    "title_lines": [
+      "إلغاء قرار إبعاد مقيم في فرنسا",
+      "منذ 42 عاما رغم سجله الجنائي الحافل",
+      "بعشر إدانات قضائية نهائية"
+    ],
+    "source_title": "En France depuis 42 ans : un AlgÃ©rien Ã©chappe Ã lâexpulsion malgrÃ© 10 condamnations",
+    "category": "immigration et justice",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 85,
+    "hook_score": 90,
+    "engagement_score": 90,
+    "engagement_reason": "Le sujet touche directement aux décisions de justice concernant l'immigration et la double peine, ce qui suscite de fortes réactions sur l'équilibre entre ancrage familial et condamnations pénales en France.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre comment la justice administrative applique les textes sur la protection de la vie privée et familiale face à des mesures d'expulsion en France.",
+    "editorial_theme": "immigration",
+    "editorial_track": "coeur",
+    "themes": [
+      "immigration",
+      "lois_justice",
+      "maghreb"
+    ],
+    "story_hook": "إلغاء قرار إبعاد جزائري في فرنسا رغم سجله الحافل بعشر إدانات",
+    "engagement_angle": "المحكمة تلغي قرار طرد مقيم في فرنسا منذ عقود رغم تورطه في عشر قضايا",
+    "event_key": "expulsion-algerien-lille-tribunal-administratif",
+    "event_summary": "Annulation d'une mesure d'expulsion par le tribunal administratif de Lille concernant un Algérien installé en France depuis 42 ans.",
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Sujet fort de la piste cœur touchant directement aux décisions de justice concernant les titres de séjour et l'immigration en France.",
+    "photo_top": "outputs/webphoto_20261228_104747_2_bing.jpg",
+    "photo_bottom": "outputs/webphoto_20261228_104747_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261228_104747.png"
   }
 ]
