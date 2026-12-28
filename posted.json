@@ -8912,5 +8912,53 @@
     "photo_bottom": "outputs/webphoto_20261228_064441_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261228_064441.png"
+  },
+  {
+    "id": "1979524 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/monde/2026-12-28/algerie-abdelmadjid-tebboune-sadresse-au-parlement-ce-lundi-paris-scrute-les",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "published",
+    "published_at": "2026-12-28T07:49:02+00:00",
+    "fb_post_id": "1538575893093929_1822969123168159",
+    "title": "الرئيس الجزائري يخاطب البرلمان وسط توترات دبلوماسية حساسة مع فرنسا قبل أربعة أشهر من موعد الانتخابات الرئاسية المرتقبة",
+    "title_lines": [
+      "الرئيس الجزائري يخاطب البرلمان وسط توترات",
+      "دبلوماسية حساسة مع فرنسا قبل أربعة أشهر",
+      "من موعد الانتخابات الرئاسية المرتقبة"
+    ],
+    "source_title": "Algérie : Abdelmadjid Tebboune s'adresse au Parlement ce lundi, Paris scrute les signaux à quatre mois de la présidentielle",
+    "category": "politique et relations bilatérales",
+    "score": 80.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 75,
+    "hook_score": 75,
+    "engagement_score": 75,
+    "engagement_reason": "Les relations tendues entre la France et l'Algérie, les dossiers diplomatiques et les enjeux politiques impactent directement les binationaux et la diaspora algérienne en France qui réagiront sur l'avenir de ces tensions.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Comprendre les signaux politiques et diplomatiques envoyés par Alger et leur impact direct sur les relations bilatérales avec la France à l'approche des échéances électorales.",
+    "editorial_theme": "politique",
+    "editorial_track": "coeur",
+    "themes": [
+      "lois_justice",
+      "maghreb",
+      "politique"
+    ],
+    "story_hook": "عبد المجيد تبون يخاطب البرلمان وسط توترات دبلوماسية حساسة مع فرنسا",
+    "engagement_angle": "كيف تؤثر التوترات الدبلوماسية وملفات المعتقلين والتعاون الأمني على مستقبل العلاقات بين باريس والجزائر قبل الانتخابات الرئاسية؟",
+    "event_key": "discours-tebboune-parlement-algerie-2026",
+    "event_summary": "Le président algérien Abdelmadjid Tebboune s'adresse au Parlement réuni en congrès pour présenter son bilan et ses perspectives.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Le discours de Tebboune devant le Parlement algérien intéresse directement les binationaux et observateurs des relations France-Algérie.",
+    "photo_top": "outputs/webphoto_20261228_074814_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261228_074814_4_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261228_074814.png"
   }
 ]
