@@ -8816,5 +8816,53 @@
     "hook_score": 75.0,
     "engagement_score": 75.0,
     "engagement_reason": "Les conditions de détention et la sécurité dans les prisons françaises font régulièrement l'objet de vives réactions et de débats sur la responsabilité de l'administration pénitentiaire."
+  },
+  {
+    "id": "1264336 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/police-justice/violences-urbaines-couvre-feu-corteges-les-autorites-mobilisees-pour-eviter-les-debordements-la-nuit-de-la-saint-sylvestre-1264336",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-28T05:27:41+00:00",
+    "fb_post_id": "1538575893093929_1822867673178304",
+    "title": "نشر وحدات مكافحة الشغب وحظر التجول للمينورز بستراسبورغ في ليلة رأس السنة وسط إجراءات أمنية مشددة بكل أنحاء فرنسا",
+    "title_lines": [
+      "نشر وحدات مكافحة الشغب وحظر التجول",
+      "للمينورز بستراسبورغ في ليلة رأس السنة",
+      "وسط إجراءات أمنية مشددة بكل أنحاء فرنسا"
+    ],
+    "source_title": "Violences urbaines, couvre-feu, cortèges... Les autorités mobilisées pour éviter les débordements la nuit de la Saint-Sylvestre",
+    "category": "sécurité et nouvel an",
+    "score": 85.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 70,
+    "hook_score": 80,
+    "engagement_score": 75,
+    "engagement_reason": "يثير النقاش حول إجراءات حظر التجول وتأثير الأمن في الأحياء الشعبية ليلة رأس السنة",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "معرفة الإجراءات الأمنية وحظر التجول في المدن الفرنسية ليلة رأس السنة لتجنب المشاكل",
+    "editorial_theme": "transports_mobilite",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "faits_divers",
+      "insolite_viral_france",
+      "transports_mobilite"
+    ],
+    "story_hook": "نشر وحدة مكافحة الشغب وفحض حظر تجول للمینورز بستراسبورغ",
+    "engagement_angle": "إجراءات أمنية مشددة وحظر تجول للأطفال في ليلة رأس السنة وسط مخاوف من أعمال شغب وتخريب",
+    "event_key": "securite-nuit-saint-sylvestre-france",
+    "event_summary": "Dispositif de sécurité et craintes des forces de l'ordre face aux violences urbaines prévues pour la nuit de la Saint-Sylvestre en France.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet d'actualité nationale fort sur la sécurité du Nouvel An en France.",
+    "photo_top": "outputs/webphoto_20261228_052722_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261228_052722_3_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261228_052722.png"
   }
 ]
