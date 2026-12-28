@@ -9264,5 +9264,52 @@
     "hook_score": 80.0,
     "engagement_score": 75.0,
     "engagement_reason": "Les lecteurs commenteront sur la recrudescence des trafics et des tentatives d'exportation illégale de véhicules vers l'Algérie depuis les ports français."
+  },
+  {
+    "id": "https://www.franceinfo.fr/economie/impots/une-cellule-de-regularisation-ouverte-sur-le-site-des-impots-des-le-1er-janvier-pour-les-repentis-fiscaux_8346797.html#xtor=RSS-3-%5Beconomie%5D",
+    "article_url": "https://www.franceinfo.fr/economie/impots/une-cellule-de-regularisation-ouverte-sur-le-site-des-impots-des-le-1er-janvier-pour-les-repentis-fiscaux_8346797.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Économie",
+    "status": "published",
+    "published_at": "2026-12-28T14:19:11+00:00",
+    "fb_post_id": "1538575893093929_1823348513130220",
+    "title": "فتح خلية لتسوية الضرائب المتأخرة مع عقوبات مخفضة عبر موقع الضرائب اعتباراً من الأول من يناير 2027",
+    "title_lines": [
+      "فتح خلية لتسوية الضرائب المتأخرة",
+      "مع عقوبات مخفضة عبر موقع الضرائب",
+      "اعتباراً من الأول من يناير 2027"
+    ],
+    "source_title": "Une cellule de régularisation ouverte sur le site des impôts dès le 1er janvier pour les repentis fiscaux",
+    "category": "économie & impôts",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 80,
+    "interest_level": 82,
+    "hook_score": 85,
+    "engagement_score": 78,
+    "engagement_reason": "Les contribuables en France, qu'ils soient binationaux ou résidents, se sentent directement concernés par les questions fiscales et les risques liés aux avoirs à l'étranger ou aux erreurs de déclaration.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "Comprendre les nouvelles conditions et les risques de contrôle fiscal automatisé pour régulariser sa situation en toute légalité.",
+    "editorial_theme": "economie_quotidien",
+    "editorial_track": "coeur",
+    "themes": [
+      "economie_quotidien",
+      "immigration"
+    ],
+    "story_hook": "فتح خلية لتسوية الضرائب المتأخرة مع عقوبات مخفضة",
+    "engagement_angle": "إطلاق خلية رقمية لتسوية الأوضاع الضريبية بشروط مخفضة للراغبين في الاعتراف الطوعي",
+    "event_key": "cellule-regularisation-fiscale-impots-janvier",
+    "event_summary": "Ouverture d'une cellule de régularisation fiscale sur le site des impôts dès le 1er janvier pour inciter les contribuables à corriger leurs déclarations.",
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Sujet utile sur la fiscalité et la régularisation en France.",
+    "photo_top": "outputs/webphoto_20261228_141851_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261228_141851_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261228_141851.png"
   }
 ]
