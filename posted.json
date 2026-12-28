@@ -9616,5 +9616,52 @@
     "photo_bottom": "outputs/ai_20261228_192233.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261228_192233.png"
+  },
+  {
+    "id": "https://www.lacimade.org/?p=51943",
+    "article_url": "https://www.lacimade.org/le-tribunal-administratif-de-grenoble-suspend-le-refus-de-scolariser-les-jeunes-dont-la-minorite-est-contestee-dans-la-drome/",
+    "source": "La Cimade",
+    "source_feed": "La Cimade",
+    "status": "published",
+    "published_at": "2026-12-28T20:23:08+00:00",
+    "fb_post_id": "1538575893093929_1823745259757212",
+    "title": "القضاء الإداري بگرونوبل يوقف قرار حرمان المراهقين من التمدرس بسبب الطعن في سنهم في إقليم الدروم بناء على دعوى جمعيات حقوقية",
+    "title_lines": [
+      "القضاء الإداري بگرونوبل يوقف قرار حرمان",
+      "المراهقين من التمدرس بسبب الطعن في سنهم",
+      "في إقليم الدروم بناء على دعوى جمعيات حقوقية"
+    ],
+    "source_title": "Le Tribunal administratif de Grenoble suspend le refus de scolariser les jeunes dont la minorité est contestée dans la Drôme",
+    "category": "scolarisation des mineurs non accompagné",
+    "score": 72.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 75,
+    "engagement_reason": "السماح بتمدرس القصر غير المصحوبين يثير نقاشاً حول حقوق الطفل وتطبيق القوانين الفرنسية",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "معرفة قرار القضاء الإداري بخصوص حق تمدرس القصر غير المصحوبين في انتظار البت في وضعيتهم القانونية",
+    "editorial_theme": "lois_justice",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "education_famille",
+      "lois_justice"
+    ],
+    "story_hook": "القضاء الإداري بگرونوبل يوقف قرار حرمان المراهقين من التمدرس",
+    "engagement_angle": "تعليق دراسة القصر غير acompañados قبل قرار القاضي يثير الجدل الإداري والقضائي",
+    "event_key": "suspension-refus-scolarisation-mineurs-grenoble",
+    "event_summary": "Le tribunal administratif de Grenoble suspend le refus de scolarisation des jeunes se déclarant mineurs non accompagnés dans la Drôme.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Décision de justice importante concernant l'accès à l'éducation.",
+    "photo_top": "outputs/ai_20261228_202223.jpg",
+    "photo_bottom": "outputs/webphoto_20261228_202223_1_article.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261228_202223.png"
   }
 ]
