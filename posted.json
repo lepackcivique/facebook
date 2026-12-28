@@ -9009,5 +9009,52 @@
     "photo_bottom": "outputs/webphoto_20261228_084745_2_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261228_084745.png"
+  },
+  {
+    "id": "https://www.bfmtv.com/economie/economie-social/le-prix-du-paracetamol-made-in-france-sera-revalorise-de-6-centimes-le-gouvernement-annonce-que-les-premieres-boites-de-medicaments-arriveront-des-juillet-dans-les-pharmacies_AD-202612280184.html",
+    "article_url": "https://www.bfmtv.com/economie/economie-social/le-prix-du-paracetamol-made-in-france-sera-revalorise-de-6-centimes-le-gouvernement-annonce-que-les-premieres-boites-de-medicaments-arriveront-des-juillet-dans-les-pharmacies_AD-202612280184.html",
+    "source": "BFMTV",
+    "source_feed": "BFMTV",
+    "status": "published",
+    "published_at": "2026-12-28T09:48:25+00:00",
+    "fb_post_id": "1538575893093929_1823066283158443",
+    "title": "ارتفاع سعر الباراسيتامول المصنوع محلياً بستة سنتيمات ووصول أولى العلب في يوليو",
+    "title_lines": [
+      "ارتفاع سعر الباراسيتامول",
+      "المصنوع محلياً بستة سنتيمات",
+      "ووصول أولى العلب في يوليو"
+    ],
+    "source_title": "Le prix du paracétamol \"Made in France\" sera revalorisé de 6 centimes: le gouvernement annonce que les premières boîtes de médicaments arriveront dès juillet dans les pharmacies",
+    "category": "santé et pouvoir d'achat",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 75,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 70,
+    "engagement_reason": "يثير الموضوع نقاشاً حول استقلالية فرنسا الدوائية وأسعار الأدوية الأساسية التي يستهلكها الجميع.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "لمعرفة تطورات أسعار الأدوية الأكثر استهلاكاً في فرنسا وتأثير الإنتاج المحلي على المستهلكين.",
+    "editorial_theme": "sante",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "sante"
+    ],
+    "story_hook": "ارتفاع سعر الباراسيتامول المصنوع في فرنسا بستة سنتيمات في الصيدليات",
+    "engagement_angle": "تعديل سعر الباراسيتامول الفرنسي مع التزام المعامل بالشراء وضمان عدم تأثر سعر المستهلك",
+    "event_key": "revalorisation-prix-paracetamol-france",
+    "event_summary": "Accord entre l'État, Seqens, Opella et Upsa pour revaloriser le prix du paracétamol fabriqué en France de 6 centimes dès juillet.",
+    "mentions": 3.0,
+    "google_matches": 0,
+    "reason": "Sujet utile et concret sur la santé et les prix des médicaments en France.",
+    "photo_top": "outputs/webphoto_20261228_094754_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261228_094754_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261228_094754.png"
   }
 ]
