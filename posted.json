@@ -8864,5 +8864,53 @@
     "photo_bottom": "outputs/webphoto_20261228_052722_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261228_052722.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/societe/si-on-ne-peut-donner-que-5-euros-la-tradition-des-etrennes-est-elle-en-train-de-se-perdre_8346068.html#xtor=RSS-3-%5Bsociete%5D",
+    "article_url": "https://www.franceinfo.fr/societe/si-on-ne-peut-donner-que-5-euros-la-tradition-des-etrennes-est-elle-en-train-de-se-perdre_8346068.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Société",
+    "status": "published",
+    "published_at": "2026-12-28T06:45:32+00:00",
+    "fb_post_id": "1538575893093929_1822925793172492",
+    "title": "هل تختفي تقاليد الهدايا المالية في فرنسا حين لا يتبقى سوى خمسة يورو",
+    "title_lines": [
+      "هل تختفي تقاليد الهدايا",
+      "المالية في فرنسا حين لا",
+      "يتبقى سوى خمسة يورو"
+    ],
+    "source_title": "Si on ne peut donner que 5 euros…\" : la tradition des étrennes est-elle en train de se perdre ?",
+    "category": "économie et pouvoir d'achat",
+    "score": 74.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 65,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 70,
+    "engagement_reason": "Les lecteurs vont partager leur avis sur la baisse du pouvoir d'achat et la difficulté de maintenir les traditions de fin d'année face à l'inflation.",
+    "editorial_value": "interessant",
+    "must_know": false,
+    "reader_reason": "Comprendre comment l'inflation et la baisse du pouvoir d'achat modifient les traditions solidaires et les relations de voisinage en France.",
+    "editorial_theme": "economie_quotidien",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "culture_patrimoine",
+      "economie_quotidien",
+      "transports_mobilite"
+    ],
+    "story_hook": "انخفاض قيمة الإطراءات المالية للموظفين بأكثر من النصف بسبب الأزمة",
+    "engagement_angle": "تراجع القدرة الشرائية يغير تقليد تقديم الإطراءات المالية للموظفين والخدم في فرنسا",
+    "event_key": "tradition-etrennes-pouvoir-achat",
+    "event_summary": "Analyse de l'évolution de la tradition des étrennes en France, marquée par une baisse des montants offerts en raison de l'inflation et du pouvoir d'achat.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Sujet concret sur le pouvoir d'achat et la vie quotidienne en France.",
+    "photo_top": "outputs/webphoto_20261228_064441_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261228_064441_2_bing.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261228_064441.png"
   }
 ]
