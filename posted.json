@@ -9663,5 +9663,52 @@
     "photo_bottom": "outputs/webphoto_20261228_202223_1_article.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261228_202223.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/economie/pouvoir-achat/logement/logement-social-le-gouvernement-allege-les-sanctions-contre-les-communes-hors-des-quotas_8347628.html#xtor=RSS-3-%5Beconomie%5D",
+    "article_url": "https://www.franceinfo.fr/economie/pouvoir-achat/logement/logement-social-le-gouvernement-allege-les-sanctions-contre-les-communes-hors-des-quotas_8347628.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Économie",
+    "status": "published",
+    "published_at": "2026-12-28T21:23:20+00:00",
+    "fb_post_id": "1538575893093929_1823789846419420",
+    "title": "تخفيف الغرامات المالية عن البلديات المخالفة لحصص السكن الاجتماعي يثير جدلاً واسعاً وسط أزمة الإسكان",
+    "title_lines": [
+      "تخفيف الغرامات المالية عن البلديات",
+      "المخالفة لحصص السكن الاجتماعي",
+      "يثير جدلاً واسعاً وسط أزمة الإسكان"
+    ],
+    "source_title": "Logement social : le gouvernement allège les sanctions contre les communes hors des quotas",
+    "category": "logement social et sanctions",
+    "score": 77.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 80,
+    "interest_level": 75,
+    "hook_score": 75,
+    "engagement_score": 75,
+    "engagement_reason": "السكن الاجتماعي أزمة كبرى في فرنسا، والتخفيف عن البلديات المخالفة بينما ينتظر ملايين المواطنين سيراغز النقاش حول العدالة الاجتماعية.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "معرفة تراجع الحكومة عن معاقبة البلديات غير الملتزمة بحصص السكن الاجتماعي في وقت ينتظر فيه الملايين سكناً.",
+    "editorial_theme": "logement",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "logement",
+      "lois_justice"
+    ],
+    "story_hook": "تخفيض العقوبات المالية عن البلديات المخالفة لقوانين الإسكان الاجتماعي",
+    "engagement_angle": "تخفيض الغرامات المالية للبلديات غير الالتزمة بحصص السكن الاجتماعي يثير استياء المائم الملتزمة ويهدد التضامن الوطني.",
+    "event_key": "allegement-sanctions-logement-social-sru",
+    "event_summary": "Le gouvernement allège les pénalités financières contre les communes ne respectant pas les quotas de logements sociaux de la loi SRU.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Décision gouvernementale concrète modifiant la pression financière sur les communes ne respectant pas les quotas de logements sociaux.",
+    "photo_top": "outputs/ai_20261228_212300.jpg",
+    "photo_bottom": "outputs/ai_20261228_212300_2.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261228_212300.png"
   }
 ]
