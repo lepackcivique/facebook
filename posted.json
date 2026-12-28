@@ -8795,5 +8795,26 @@
     "hook_score": 80.0,
     "engagement_score": 80.0,
     "engagement_reason": "Les faits divers violents interpellent et suscitent de nombreuses réactions sur la sécurité urbaine."
+  },
+  {
+    "id": "1979620 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/faits-divers/2026-12-27/nice-un-detenu-de-58-ans-meurt-dans-lincendie-de-sa-cellule-1979620",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "skipped",
+    "reason": "vérification éditoriale avant rédaction : relevant=false ; france_impact 35 < 55 ; interest_level 45 < 65 ; hook_score 60 < 65 ; engagement_score 50 < 65 ; editorial_value 'local_hors_cible' non autorisée pour france_quotidienne",
+    "processed_at": "2026-12-28T03:31:22+00:00",
+    "title": "Nice : un détenu de 58 ans meurt dans l'incendie de sa cellule",
+    "source_title": "Nice : un détenu de 58 ans meurt dans l'incendie de sa cellule",
+    "category": "justice",
+    "score": 75.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "societe_justice_france",
+    "editorial_track": "france_quotidienne",
+    "hook_score": 75.0,
+    "engagement_score": 75.0,
+    "engagement_reason": "Les conditions de détention et la sécurité dans les prisons françaises font régulièrement l'objet de vives réactions et de débats sur la responsabilité de l'administration pénitentiaire."
   }
 ]
