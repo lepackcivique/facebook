@@ -9153,5 +9153,53 @@
     "photo_bottom": "outputs/webphoto_20261228_114818_2_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261228_114818.png"
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/28/immigration/titre-de-sejour-en-france-comment-un-algerien-a-fait-suspendre-le-refus-de-renouvellement-de-sa-prefecture-122/",
+    "article_url": "https://observalgerie.com/2026/12/28/immigration/titre-de-sejour-en-france-comment-un-algerien-a-fait-suspendre-le-refus-de-renouvellement-de-sa-prefecture-122/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "published",
+    "published_at": "2026-12-28T12:48:02+00:00",
+    "fb_post_id": "1538575893093929_1823239956474409",
+    "title": "إقامة في فرنسا: كيف أجبر مواطن جزائري المحكمة على تعليق رفض تجديد بطاقته بعد صمت الإدارة؟",
+    "title_lines": [
+      "إقامة في فرنسا: كيف أجبر مواطن",
+      "جزائري المحكمة على تعليق رفض",
+      "تجديد بطاقته بعد صمت الإدارة؟"
+    ],
+    "source_title": "Titre de sÃ©jour en France : comment un AlgÃ©rien a fait suspendre le refus de renouvellement de sa prÃ©fecture",
+    "category": "titres de séjour",
+    "score": 88.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 90,
+    "interest_level": 85,
+    "hook_score": 80,
+    "engagement_score": 85,
+    "engagement_reason": "الكثير من المقيمين يواجهون نفس مشكلة تعنت المحافظات والتأخير الإداري وسيهتمون بكيفية اللجوء للقضاء.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "معرفة الإجراءات القانونية المتاحة للضغط على المحافظة والحصول على تصريح إقامة مؤقت في حال التعطيل.",
+    "editorial_theme": "immigration",
+    "editorial_track": "coeur",
+    "themes": [
+      "immigration",
+      "lois_justice",
+      "maghreb"
+    ],
+    "story_hook": "المحكمة تلزم المحافظة بمنح تصريح مؤقت بعد صمت استمر لأشهر.",
+    "engagement_angle": "مواطن جزائري يلجأ إلى القضاء لإجبار المحافظة على احترام حقه في تجديد الإقامة.",
+    "event_key": "suspension-refus-titre-sejour-algerien-cergy",
+    "event_summary": "Suspension par le tribunal administratif de Cergy-Pontoise d'un refus implicite de renouvellement de titre de séjour pour un Algérien.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Sujet très utile pour la diaspora face aux blocages en préfecture.",
+    "photo_top": "outputs/webphoto_20261228_124736_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261228_124736_2_article.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261228_124736.png"
   }
 ]
