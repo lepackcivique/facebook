@@ -1,7 +1,7 @@
 const GRAPH = "https://graph.facebook.com";
 const DEFAULT_API_VERSION = "v23.0";
 const DEFAULT_REPLY_TEXT = "شكراً على تعليقك";
-const DEFAULT_MAX_PER_RUN = 30;
+const DEFAULT_MAX_PER_RUN = 15;
 const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 
 const COMMENT_FIELDS = [
@@ -292,7 +292,7 @@ export async function processComments(env, options = {}) {
     console.error("Commentaires : COMMENTS_ACTIVATED_AT manquant ou invalide");
     return { ok: false, error: "date d'activation manquante" };
   }
-  const maxPerRun = Math.min(100, Math.max(1, coerceInt(env.COMMENTS_MAX_PER_RUN, DEFAULT_MAX_PER_RUN)));
+  const maxPerRun = Math.min(15, Math.max(1, coerceInt(env.COMMENTS_MAX_PER_RUN, DEFAULT_MAX_PER_RUN)));
   const likeEnabled = coerceBool(env.COMMENTS_LIKE_ENABLED, true);
   const token = await resolvePageToken(env, version, rawToken);
   const fetched = await fetchRecentComments(env, pageId, token, version);
