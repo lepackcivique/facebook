@@ -2,8 +2,6 @@ const GRAPH = "https://graph.facebook.com";
 const DEFAULT_API_VERSION = "v23.0";
 const DEFAULT_REPLY_TEXT = "شكراً على تعليقك";
 const DEFAULT_MAX_PER_RUN = 30;
-const KV_TTL_SECONDS = 90 * 24 * 60 * 60;
-const MAX_ACTION_ATTEMPTS = 3;
 const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 
 const COMMENT_FIELDS = [
@@ -236,19 +234,6 @@ async function fetchRecentComments(env, pageId, token, version) {
   return { ok: true, comments: allComments, mode: "per_post" };
 }
 
-async function kvGetJson(kv, key) {
-  try {
-    const raw = await kv.get(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
-async function kvPutJson(kv, key, value) {
-  await kv.put(key, JSON.stringify(value), { expirationTtl: KV_TTL_SECONDS });
-}
-
 async function likeComment(env, version, token, commentId) {
   const url = apiUrl(`${encodeURIComponent(commentId)}/likes`, version, token);
   const result = await fetchJson(url, { method: "POST" }, 1);
@@ -293,25 +278,6 @@ function isPermanentLikeFailure(result) {
   return (message.includes("unsupported") || message.includes("not supported") || message.includes("permission"));
 }
 
-async function getActivationMs(env, nowMs) {
-  const override = String(env.COMMENTS_ACTIVATED_AT || "").trim();
-  if (override) {
-    const parsed = parseFbDate(override);
-    if (parsed !== null) return parsed;
-  }
-  const kv = env.COMMENTS_KV;
-  if (!kv) throw new Error("Binding KV COMMENTS_KV manquant");
-  const key = "meta:activated_at";
-  const existing = await kv.get(key);
-  if (existing) {
-    const parsed = parseFbDate(existing);
-    if (parsed !== null) return parsed;
-  }
-  const stamp = new Date(nowMs).toISOString();
-  await kv.put(key, stamp);
-  return nowMs;
-}
-
 export async function processComments(env, options = {}) {
   const pageId = String(env.FB_PAGE_ID || "").trim();
   const rawToken = String(env.FB_PAGE_TOKEN || "").trim();
@@ -319,16 +285,15 @@ export async function processComments(env, options = {}) {
     console.error("Commentaires : FB_PAGE_ID ou FB_PAGE_TOKEN manquant");
     return { ok: false, error: "configuration Facebook manquante" };
   }
-  const kv = env.COMMENTS_KV;
-  if (!kv) {
-    console.error("Commentaires : binding KV COMMENTS_KV manquant");
-    return { ok: false, error: "binding KV manquant" };
-  }
   const version = String(env.FACEBOOK_API_VERSION || DEFAULT_API_VERSION).trim();
   const nowMs = options.nowMs || Date.now();
+  const activationMs = parseFbDate(env.COMMENTS_ACTIVATED_AT);
+  if (activationMs === null) {
+    console.error("Commentaires : COMMENTS_ACTIVATED_AT manquant ou invalide");
+    return { ok: false, error: "date d'activation manquante" };
+  }
   const maxPerRun = Math.min(100, Math.max(1, coerceInt(env.COMMENTS_MAX_PER_RUN, DEFAULT_MAX_PER_RUN)));
   const likeEnabled = coerceBool(env.COMMENTS_LIKE_ENABLED, true);
-  const activationMs = await getActivationMs(env, nowMs);
   const token = await resolvePageToken(env, version, rawToken);
   const fetched = await fetchRecentComments(env, pageId, token, version);
   if (!fetched.ok) {
@@ -352,80 +317,39 @@ export async function processComments(env, options = {}) {
   const stats = { fetched: comments.length, actionable: actionable.length, replied: 0, liked: 0, skipped: 0, errors: 0 };
   let processed = 0;
   let likeDisabledForRun = false;
+  let replyDisabledForRun = false;
   for (const comment of actionable) {
     if (processed >= maxPerRun) break;
     const commentId = String(comment.id);
-    const stateKey = `comment:${commentId}`;
-    let state = (await kvGetJson(kv, stateKey)) || {};
-    let changed = false;
-
-    if (pageReplies.has(commentId) && !state.replied) {
-      state.replied = true;
-      changed = true;
-    }
-    if (comment.user_likes === true && !state.liked) {
-      state.liked = true;
-      changed = true;
-    }
-    const replyAlreadyDone = state.replied === true;
-    const likeAlreadyDone = state.liked === true || Boolean(state.likeSkipped);
-    if (replyAlreadyDone && likeAlreadyDone) {
-      if (changed) await kvPutJson(kv, stateKey, state);
+    const needsReply = !pageReplies.has(commentId) && comment.can_comment !== false;
+    const needsLike = likeEnabled && !likeDisabledForRun && comment.user_likes !== true && comment.can_like !== false;
+    if (!needsReply && !needsLike) {
+      stats.skipped += 1;
       continue;
     }
     processed += 1;
 
-    if (!replyAlreadyDone) {
-      if (comment.can_comment === false) {
-        state.replySkipped = "can_comment=false";
-        state.replied = true;
-        changed = true;
-      } else if ((state.replyAttempts || 0) < MAX_ACTION_ATTEMPTS) {
-        const reply = await replyToComment(env, version, token, commentId);
-        if (reply.ok) {
-          state.replied = true;
-          state.repliedAt = new Date(nowMs).toISOString();
-          stats.replied += 1;
-          changed = true;
-        } else {
-          state.replyAttempts = (state.replyAttempts || 0) + 1;
-          state.lastReplyError = `${reply.status}: ${String(reply.error || "").slice(0, 180)}`;
-          if (state.replyAttempts >= MAX_ACTION_ATTEMPTS) state.replySkipped = "max_attempts";
-          stats.errors += 1;
-          changed = true;
-          console.warn(`Commentaire ${commentId} : réponse échouée (${reply.status})`);
-        }
+    if (needsReply && !replyDisabledForRun) {
+      const reply = await replyToComment(env, version, token, commentId);
+      if (reply.ok) {
+        stats.replied += 1;
+      } else {
+        stats.errors += 1;
+        console.warn(`Commentaire ${commentId} : réponse échouée (${reply.status})`);
+        if (reply.status === 401 || reply.status === 403) replyDisabledForRun = true;
       }
     }
 
-    if (likeEnabled && !likeDisabledForRun && !state.liked && !state.likeSkipped) {
-      if (comment.can_like === false) {
-        state.likeSkipped = "can_like=false";
-        changed = true;
-      } else if ((state.likeAttempts || 0) < MAX_ACTION_ATTEMPTS) {
-        const like = await likeComment(env, version, token, commentId);
-        if (like.ok) {
-          state.liked = true;
-          state.likedAt = new Date(nowMs).toISOString();
-          stats.liked += 1;
-          changed = true;
-        } else {
-          state.likeAttempts = (state.likeAttempts || 0) + 1;
-          state.lastLikeError = `${like.status}: ${String(like.error || "").slice(0, 180)}`;
-          if (isPermanentLikeFailure(like)) {
-            state.likeSkipped = "like_non_supporte_ou_permission";
-            likeDisabledForRun = like.status === 403 || like.status === 401;
-          } else if (state.likeAttempts >= MAX_ACTION_ATTEMPTS) {
-            state.likeSkipped = "max_attempts";
-          }
-          stats.errors += 1;
-          changed = true;
-          console.warn(`Commentaire ${commentId} : like échoué (${like.status})`);
-        }
+    if (needsLike && !likeDisabledForRun) {
+      const like = await likeComment(env, version, token, commentId);
+      if (like.ok) {
+        stats.liked += 1;
+      } else {
+        stats.errors += 1;
+        console.warn(`Commentaire ${commentId} : like échoué (${like.status})`);
+        if (isPermanentLikeFailure(like)) likeDisabledForRun = true;
       }
     }
-
-    if (changed) await kvPutJson(kv, stateKey, state);
     await sleep(250);
   }
 
