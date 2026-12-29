@@ -431,7 +431,7 @@ def important_slot_failures(
     editorial_cfg: dict | None = None,
     track: str | None = None,
 ) -> list[str]:
-    """Verrous exceptionnels du créneau « très important » (1 post sur 4)."""
+    """Verrous exceptionnels d'un créneau « très important » (toutes les 4 h)."""
     cfg = editorial_cfg or {}
     resolved_track = normalize_track(track or payload.get("editorial_track")) or TRACK_CORE
     failures: list[str] = []

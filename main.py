@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from src import ai as ai_mod
-from src import card, config as config_mod, editorial, extract, facebook, image_ai, select, sources, state, web_images
+from src import card, config as config_mod, editorial, extract, facebook, image_ai, schedule, select, sources, state, web_images
 from src.outlets import outlet_label
 
 log = logging.getLogger("main")
@@ -70,20 +70,19 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
     state_path = root / cfg.get("paths", {}).get("state", "posted.json")
     entries = state.load_state(state_path)
     now = datetime.now(timezone.utc)
+    window = schedule.slot_window(now)
 
-    # Garde-fou anti-doublon : pas deux publications à moins de min_gap_minutes (sauf dry-run / force)
+    # Garde-fou des créneaux fixes (toutes les 4 h, 24/24) : un seul post par créneau.
     if not dry_run and not force:
-        last = state.last_published_at(entries)
-        min_gap = int(cfg.get("publish", {}).get("min_gap_minutes", 56))
-        if last is not None:
-            elapsed = (now - last).total_seconds() / 60.0
-            if elapsed < min_gap:
-                log.info(
-                    "Garde-fou : dernière publication il y a %.1f min (< %d min) — créneau ignoré.",
-                    elapsed,
-                    min_gap,
-                )
-                return 0
+        allowed, reason, _slot = schedule.slot_guard(entries, now, mode="main")
+        if not allowed:
+            log.info("Garde-fou créneau 4 h : %s — créneau ignoré.", reason)
+            return 0
+        log.info(
+            "Créneau 4 h actif : %s (heure de Paris %s, post unique)",
+            window.slot_key,
+            window.local_now.strftime("%Y-%m-%d %H:%M"),
+        )
 
     log.info("Lecture des flux RSS français…")
     items, google_titles, errors = sources.fetch_sources(cfg)
@@ -436,6 +435,7 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 "reader_reason": final_editorial.get("reader_reason", selection.reader_reason),
                 "editorial_theme": selection.editorial_theme,
                 "editorial_track": selection.editorial_track,
+                "slot_key": window.slot_key,
                 "slot_type": slot_type,
                 "important_due": bool(selection.important_due),
                 "important_fallback": bool(selection.important_due and slot_type != "important"),
@@ -467,7 +467,7 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Publie automatiquement un article arabe illustré sur une page Facebook à partir de flux RSS français."
+        description="Publie automatiquement un article arabe illustré sur une page Facebook à partir de flux RSS français (6 créneaux/jour, toutes les 4 h, 24/24)."
     )
     parser.add_argument(
         "--dry-run",
@@ -477,7 +477,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Ignore le garde-fou horaire (~60 min) entre deux publications (tests manuels)",
+        help="Ignore le garde-fou des créneaux 4 h (tests manuels)",
     )
     parser.add_argument("--config", default=None, help="Chemin vers config.yaml")
     args = parser.parse_args(argv)

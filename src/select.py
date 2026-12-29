@@ -96,7 +96,7 @@ VERROUS OBLIGATOIRES :
 - engagement_reason et reader_reason concrètes et spécifiques.
 Si UN SEUL verrou échoue, le sujet est REJETÉ quel que soit son score.
 
-CRÉNEAU « TRÈS IMPORTANT » (1 post sur 4, environ toutes les 4 heures) :
+CRÉNEAU « TRÈS IMPORTANT » (chaque créneau de 4 h, 6 fois par jour 24/24) :
 - Un sujet ne mérite ce créneau que s'il est exceptionnel par les FAITS : france_impact ≥ 80, interest_level ≥ 85, hook_score ≥ 75, engagement_score ≥ 75, et editorial_value = "majeur" (ou must_know = true en PISTE CŒUR).
 - Ne gonfle JAMAIS les scores pour remplir ce créneau : réserve ces notes aux faits majeurs, décisions lourdes, événements très suivis ou histoires humaines exceptionnelles.
 - Les autres sujets restent notés normalement selon les seuils de leur piste.
@@ -399,7 +399,7 @@ def choose_topics(
     )
     important_due, normals_since_important = important_slot_due(entries, every_posts=important_every_posts)
     log.info(
-        "Sélection : créneau très important dû=%s (%d post(s) normal(aux) depuis le dernier important, cycle=%d)",
+        "Sélection : tentative très importante=%s (%d post(s) normal(aux) depuis le dernier important, cycle=%d)",
         "oui" if important_due else "non",
         normals_since_important,
         important_every_posts,
@@ -576,7 +576,7 @@ def choose_topics(
             row["candidate"].published_at or min_dt,
         )
 
-    # Rotation : créneau très important (1 post sur 4) prioritaire quand dû, puis must_know,
+    # Rotation : tentative très importante (chaque créneau 4 h) prioritaire, puis must_know,
     # puis piste prioritaire (équilibre 50/50), 1 média distinct par slot, média frais si possible.
     ordered_rows: list[dict] = []
     remaining_rows = list(eligible_rows)

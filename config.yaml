@@ -152,7 +152,7 @@ editorial:
   allowed_editorial_values: ["majeur", "fort", "utile_direct"]
   daily_allowed_editorial_values: ["majeur", "fort", "utile_direct", "interessant"]
   must_know_priority: true     # priorité exceptionnelle pour les décisions majeures, sans contourner les contrôles
-  important_slot_every_posts: 4  # 1 créneau "très important" tous les 4 posts (~4 h à cadence horaire)
+  important_slot_every_posts: 1  # chaque créneau 4h tente un très important ; repli normal sinon
   important_min_france_impact: 80  # seuils exceptionnels du créneau très important
   important_min_interest_level: 85
   important_min_hook_score: 75
@@ -161,8 +161,11 @@ editorial:
   duplicate_event_history_limit: 30
 
 publish:
-  min_gap_minutes: 56         # cadence ~1 post/heure (56 min + ~4 min de run/ticks Worker 5 min)
-  retry_after_failed_minutes: 10  # délai minimal avant de retenter après un run sans publication
+  # 6 créneaux fixes par jour, heure de Paris : 00/04/08/12/16/20 (24/24).
+  # Fenêtre de lancement : 30 min après le début du créneau (grâce max 60 min dans main.py).
+  slot_timezone: "Europe/Paris"
+  slot_hours: [0, 4, 8, 12, 16, 20]
+  retry_after_failed_minutes: 10  # délai minimal avant de retenter dans la fenêtre du créneau
 
 title:
   min_lines: 2

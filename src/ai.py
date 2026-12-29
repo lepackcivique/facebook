@@ -210,7 +210,7 @@ VERROUS :
 - CŒUR : france_impact ≥ 60, interest_level ≥ 60, hook_score ≥ 65, engagement_score ≥ 65 ; valeurs autorisées majeur/fort/utile_direct.
 - FRANCE QUOTIDIENNE : france_impact ≥ 55, interest_level ≥ 65, hook_score ≥ 65, engagement_score ≥ 65 ; valeurs autorisées majeur/fort/utile_direct/interessant ; must_know=false.
 - Si un seul verrou échoue, le sujet ne mérite pas d'être publié.
-- CRÉNEAU « TRÈS IMPORTANT » (1 post sur 4, ~4 h) : en plus des verrous de sa piste, un sujet est exceptionnel seulement si france_impact ≥ 80, interest_level ≥ 85, hook_score ≥ 75, engagement_score ≥ 75, et editorial_value = "majeur" (ou must_know=true en CŒUR). Ne gonfle jamais les notes : les scores doivent refléter sincèrement les faits.
+- CRÉNEAU « TRÈS IMPORTANT » (chaque créneau de 4 h, 6 fois par jour 24/24) : en plus des verrous de sa piste, un sujet est exceptionnel seulement si france_impact ≥ 80, interest_level ≥ 85, hook_score ≥ 75, engagement_score ≥ 75, et editorial_value = "majeur" (ou must_know=true en CŒUR). Ne gonfle jamais les notes : les scores doivent refléter sincèrement les faits.
 
 Calibrage :
 - Titres de séjour en France : impact 95, intérêt 90 → accepté.

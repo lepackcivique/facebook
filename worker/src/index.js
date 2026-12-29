@@ -1,3 +1,5 @@
+import { processComments } from "./comments.js";
+
 const GITHUB_API = "https://api.github.com";
 const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 
@@ -51,11 +53,19 @@ async function dispatchWorkflow(env) {
 
 export default {
   async scheduled(event, env, ctx) {
-    try {
-      await dispatchWorkflow(env);
-    } catch (err) {
-      console.error(`Échec planificateur (cron ${event.cron}) : ${err && err.message ? err.message : String(err)}`);
-      throw err;
-    }
+    const tasks = [
+      { name: "dispatch", promise: dispatchWorkflow(env) },
+      { name: "comments", promise: processComments(env) },
+    ];
+    const results = await Promise.allSettled(tasks.map((task) => task.promise));
+    results.forEach((result, index) => {
+      if (result.status === "rejected") {
+        const err = result.reason;
+        console.error(
+          `Échec ${tasks[index].name} (cron ${event.cron}) : ${err && err.message ? err.message : String(err)}`,
+        );
+      }
+    });
+    if (results[0]?.status === "rejected") throw results[0].reason;
   },
 };

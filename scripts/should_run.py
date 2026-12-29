@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.state import last_published_at, load_state
+from src import schedule
+from src.state import load_state
 
 
 def _read_int_setting(name: str, default: int, root: Path = ROOT) -> int:
@@ -43,12 +44,9 @@ def decide(now: datetime | None = None, root: Path = ROOT) -> tuple[bool, str]:
         return True, "force : garde-fou ignoré"
 
     entries = load_state(root / "posted.json")
-    last_pub = last_published_at(entries)
-    min_gap = _read_int_setting("min_gap_minutes", 56, root)
-    if last_pub is not None:
-        elapsed = (now - last_pub).total_seconds() / 60.0
-        if elapsed < min_gap:
-            return False, f"dernière publication il y a {elapsed:.1f} min (< {min_gap} min)"
+    allowed, reason, _window = schedule.slot_guard(entries, now, mode="gate")
+    if not allowed:
+        return False, reason
 
     attempt_path = root / "attempt.json"
     if attempt_path.exists():

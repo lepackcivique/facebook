@@ -5,3 +5,6 @@ __pycache__/
 *.pyo
 outputs/
 .pytest_cache/
+worker/.wrangler/
+worker/wrangler.deploy.toml
+node_modules/

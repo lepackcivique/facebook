@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       force:
-        description: "Forcer la publication (ignorer le garde-fou horaire ~1 h)"
+        description: "Forcer la publication hors créneau 4 h (tests manuels)"
         type: boolean
         default: false
 
@@ -38,7 +38,7 @@ jobs:
           git fetch --no-tags origin main
           git checkout -B main origin/main
 
-      - name: Garde-fou horaire
+      - name: Garde-fou créneau 4 h (24/24)
         id: gate
         env:
           DRY_RUN_INPUT: ${{ inputs.dry_run }}

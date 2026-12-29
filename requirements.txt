@@ -6,6 +6,7 @@ playwright>=1.49.0
 Pillow>=10.4.0
 python-dotenv>=1.0.1
 PyYAML>=6.0.2
+tzdata>=2024.1
 numpy>=1.26.0
 opencv-python-headless>=4.10.0
 googlenewsdecoder>=0.2.2
