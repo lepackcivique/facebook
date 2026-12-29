@@ -10221,5 +10221,53 @@
     "hook_score": 75.0,
     "engagement_score": 70.0,
     "engagement_reason": "Les automobilistes partageront l'astuce et commenteront ce phénomène physique surprenant qu'ils constatent chaque matin en hiver."
+  },
+  {
+    "id": "https://www.franceinfo.fr/societe/education/avec-l-adoption-du-budget-173-000-etudiants-vont-devoir-choisir-entre-les-aides-au-logement-ou-un-avantage-fiscal-pour-leurs-parents-a-la-rentree-2027_8347499.html#xtor=RSS-3-%5Bsociete%5D",
+    "article_url": "https://www.franceinfo.fr/societe/education/avec-l-adoption-du-budget-173-000-etudiants-vont-devoir-choisir-entre-les-aides-au-logement-ou-un-avantage-fiscal-pour-leurs-parents-a-la-rentree-2027_8347499.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Société",
+    "status": "published",
+    "published_at": "2026-12-29T08:08:23+00:00",
+    "fb_post_id": "1538575893093929_1824334849698253",
+    "title": "اختيار إجباري للطلبة بين السكن الميداني والامتياز الضريبي للعائلة مع اعتماد ميزانية عام 2027 التي تستهدف 173 ألف طالب في فرنسا",
+    "title_lines": [
+      "اختيار إجباري للطلبة بين السكن الميداني",
+      "والامتياز الضريبي للعائلة مع اعتماد",
+      "ميزانية عام 2027 التي تستهدف",
+      "173 ألف طالب في فرنسا"
+    ],
+    "source_title": "Avec l'adoption du budget, 173 000 étudiants vont devoir choisir entre les aides au logement ou un avantage fiscal pour leurs parents à la rentrée 2027",
+    "category": "budget et étudiants",
+    "score": 86.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 85,
+    "engagement_reason": "Les familles et les étudiants vont réagir sur ce choix cornélien entre aides au logement et avantages fiscaux.",
+    "editorial_value": "utile_direct",
+    "must_know": false,
+    "reader_reason": "Comprendre l'impact direct de la nouvelle mesure budgétaire 2027 sur le budget des étudiants et des parents.",
+    "editorial_theme": "economie_quotidien",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "logement"
+    ],
+    "story_hook": "اختيار إجباري للطلبة بين السكن الميداني والامتياز الضريبي للعائلة",
+    "engagement_angle": "حكومة تبحث عن توفير ستين مليون يورو عبر تخيير الطلبة بين إعانة السكن والامتياز الضريبي العائلي",
+    "event_key": "aides-logement-avantage-fiscal-etudiants-2027",
+    "event_summary": "Un choix imposé aux étudiants en 2027 entre aides au logement et avantage fiscal parental suite à l'adoption du budget.",
+    "mentions": 2.2,
+    "google_matches": 2,
+    "reason": "Sujet économique et social concret à fort impact pour les familles en France.",
+    "photo_top": "outputs/webphoto_20261229_080736_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261229_080736.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261229_080736.png"
   }
 ]
