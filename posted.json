@@ -10200,5 +10200,26 @@
     "photo_bottom": "outputs/webphoto_20261229_063909_3_bing.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261229_063909.png"
+  },
+  {
+    "id": "1980025 at https://www.cnews.fr",
+    "article_url": "https://www.cnews.fr/lifestyle/2026-12-29/pourquoi-le-pare-brise-de-votre-voiture-peut-il-etre-gele-alors-que-la",
+    "source": "CNews",
+    "source_feed": "CNews",
+    "status": "skipped",
+    "reason": "vérification éditoriale avant rédaction : interessant : interest_level 65 < 70 ; interessant : engagement_score 65 < 70",
+    "processed_at": "2026-12-29T07:40:08+00:00",
+    "title": "Pourquoi le pare-brise de votre voiture peut-il être gelé alors que la température est positive ?",
+    "source_title": "Pourquoi le pare-brise de votre voiture peut-il être gelé alors que la température est positive ?",
+    "category": "pratique quotidienne",
+    "score": 72.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "transports_mobilite",
+    "editorial_track": "france_quotidienne",
+    "hook_score": 75.0,
+    "engagement_score": 70.0,
+    "engagement_reason": "Les automobilistes partageront l'astuce et commenteront ce phénomène physique surprenant qu'ils constatent chaque matin en hiver."
   }
 ]
