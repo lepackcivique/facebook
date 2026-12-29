@@ -9952,5 +9952,53 @@
     "photo_bottom": "outputs/webphoto_20261229_022218_2_cluster.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261229_022218.png"
+  },
+  {
+    "id": "1264936 at https://www.europe1.fr",
+    "article_url": "https://www.europe1.fr/politique/david-lisnard-affiche-ses-ambitions-presidentielles-et-detaille-les-contours-de-son-projet-politique-1264936",
+    "source": "Europe 1",
+    "source_feed": "Europe 1",
+    "status": "published",
+    "published_at": "2026-12-29T03:24:47+00:00",
+    "fb_post_id": "1538575893093929_1824112719720466",
+    "title": "ديفيد ليسنار يعلن طموحاته الرئاسية وبرنامجاً يثير الجدل حول الهجرة والعدالة",
+    "title_lines": [
+      "ديفيد ليسنار يعلن طموحاته الرئاسية",
+      "وبرنامجاً يثير الجدل حول الهجرة والعدالة"
+    ],
+    "source_title": "David Lisnard affiche ses ambitions présidentielles et détaille les contours de son projet politique",
+    "category": "politique et immigration",
+    "score": 70.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 85,
+    "engagement_reason": "Les propositions sur l'interdiction du voile pour les mineures et les quotas migratoires constitutionnels vont susciter de vives réactions et débats au sein de la communauté.",
+    "editorial_value": "majeur",
+    "must_know": true,
+    "reader_reason": "Il est crucial pour les Arabophones de France de connaître les programmes des candidats à la présidentielle, notamment sur des sujets touchant directement leurs libertés et leur statut.",
+    "editorial_theme": "politique",
+    "editorial_track": "coeur",
+    "themes": [
+      "communaute_musulmane",
+      "immigration",
+      "lois_justice",
+      "politique"
+    ],
+    "story_hook": "ديفيد ليسنار يعلن ترشحه الرئاسي وبرنامجاً يثير الجدل",
+    "engagement_angle": "كيف يستعد ديفيد ليسنار للانتخابات الرئاسية وسط منافسة اليمين؟",
+    "event_key": "david-lisnard-ambitions-presidentielles",
+    "event_summary": "David Lisnard détaille ses propositions politiques en vue de l'élection présidentielle sur la justice, l'immigration et l'économie.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "",
+    "photo_top": "outputs/webphoto_20261229_032410_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261229_032410.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261229_032410.png"
   }
 ]
