@@ -9904,5 +9904,53 @@
     "photo_bottom": "outputs/ai_20261229_012301.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261229_012301.png"
+  },
+  {
+    "id": "https://www.20minutes.fr/societe/4272486-20261228-rer-b-circulation-reste-interrompue-duree-indeterminee-sud-paris?at_medium=display&at_campaign=149",
+    "article_url": "https://www.20minutes.fr/societe/4272486-20261228-rer-b-circulation-reste-interrompue-duree-indeterminee-sud-paris",
+    "source": "20 Minutes",
+    "source_feed": "20 Minutes",
+    "status": "published",
+    "published_at": "2026-12-29T02:22:30+00:00",
+    "fb_post_id": "1538575893093929_1824066583058413",
+    "title": "استمرار توقف حركة قطارات خط RER B جنوب باريس لأجل غير مسمى بعد حريق محطة ماسي باليزو وتعطل عودتها هذا الأسبوع",
+    "title_lines": [
+      "استمرار توقف حركة قطارات خط RER B",
+      "جنوب باريس لأجل غير مسمى بعد حريق",
+      "محطة ماسي باليزو وتعطل عودتها هذا الأسبوع"
+    ],
+    "source_title": "La circulation du RER B reste toujours interrompue au sud de Paris",
+    "category": "transports",
+    "score": 79.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 85,
+    "interest_level": 80,
+    "hook_score": 85,
+    "engagement_score": 85,
+    "engagement_reason": "Les usagers quotidiens de cette ligne majeure en Île-de-France vont exprimer leur colère face à la galère des transports et des bus de substitution.",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "Savoir si la ligne RER B que l'on emprunte pour aller au travail est rouverte et connaître l'état du trafic en Île-de-France.",
+    "editorial_theme": "transports_mobilite",
+    "editorial_track": "coeur",
+    "themes": [
+      "faits_divers",
+      "transports_mobilite",
+      "visas_voyages"
+    ],
+    "story_hook": "استمرار توقف حركة قطارات خط RER B جنوب باريس لأجل غير مسمى",
+    "engagement_angle": "تواصل معاناة مستخدمي خط RER B جنوب باريس بعد استبعاد عودة القطارات هذا الأسبوع رغم جهود الإصلاح",
+    "event_key": "rer-b-interruption-massy-palaiseau",
+    "event_summary": "La circulation sur le RER B reste interrompue au sud de Paris entre Antony et Le Guichet en raison d'un incendie technique.",
+    "mentions": 1.0,
+    "google_matches": 0,
+    "reason": "Grosse galère de transport en Île-de-France touchant directement des milliers de navetteurs.",
+    "photo_top": "outputs/webphoto_20261229_022218_1_article.jpg",
+    "photo_bottom": "outputs/webphoto_20261229_022218_2_cluster.jpg",
+    "ai_visual": false,
+    "image": "outputs/post_20261229_022218.png"
   }
 ]
