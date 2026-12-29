@@ -10049,5 +10049,26 @@
     "photo_bottom": "outputs/ai_20261229_042238_2.jpg",
     "ai_visual": true,
     "image": "outputs/post_20261229_042238.png"
+  },
+  {
+    "id": "https://immobilier.lefigaro.fr/article/a-paris-25-500-logements-ne-seront-plus-des-passoires-thermiques-voici-les-20-departements-ou-la-reforme-du-dpe-en-2027-aura-le-plus-d-impact-20261229",
+    "article_url": "https://immobilier.lefigaro.fr/article/a-paris-25-500-logements-ne-seront-plus-des-passoires-thermiques-voici-les-20-departements-ou-la-reforme-du-dpe-en-2027-aura-le-plus-d-impact-20261229",
+    "source": "Le Figaro",
+    "source_feed": "Le Figaro",
+    "status": "skipped",
+    "reason": "newsworthy=false",
+    "processed_at": "2026-12-29T05:37:18+00:00",
+    "title": "«À Paris, 25.500 logements ne seront plus des passoires thermiques» : voici les 20 départements où la réforme du DPE en 2027 aura le plus d’impact",
+    "source_title": "«À Paris, 25.500 logements ne seront plus des passoires thermiques» : voici les 20 départements où la réforme du DPE en 2027 aura le plus d’impact",
+    "category": "immobilier et dpe",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "logement",
+    "editorial_track": "france_quotidienne",
+    "hook_score": 80.0,
+    "engagement_score": 80.0,
+    "engagement_reason": "Les propriétaires et locataires vont débattre de l'efficacité réelle de cette réforme du DPE sur le marché immobilier."
   }
 ]
