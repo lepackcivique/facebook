@@ -10644,5 +10644,28 @@
     "hook_score": 80.0,
     "engagement_score": 75.0,
     "engagement_reason": "Les usagers réagissent fortement aux galères sur les lignes SNCF et aux promesses de dédommagement."
+  },
+  {
+    "id": "https://observalgerie.com/2026/12/29/politique/logement-salaires-emploi-ce-que-tebboune-prepare-pour-les-algeriens-en-2027-135/",
+    "article_url": "https://observalgerie.com/2026/12/29/politique/logement-salaires-emploi-ce-que-tebboune-prepare-pour-les-algeriens-en-2027-135/",
+    "source": "ObservAlgérie",
+    "source_feed": "ObservAlgérie",
+    "status": "skipped",
+    "reason": "vérification éditoriale avant rédaction : relevant=false ; france_impact 20 < 60 ; interest_level 30 < 60 ; hook_score 50 < 65 ; engagement_score 40 < 65 ; editorial_value 'local_hors_cible' non autorisée pour coeur",
+    "processed_at": "2026-12-29T13:57:43+00:00",
+    "title": "Logement, salaires, emploi : ce que Tebboune prépare pour les Algériens en 2027",
+    "source_title": "Logement, salaires, emploi : ce que Tebboune prépare pour les Algériens en 2027",
+    "category": "politique maghrébine",
+    "score": 68.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "editorial_theme": "maghreb",
+    "editorial_track": "coeur",
+    "slot_type": "normal",
+    "important_due": true,
+    "hook_score": 70.0,
+    "engagement_score": 65.0,
+    "engagement_reason": "Les binationaux vont débattre des réformes sociales annoncées et de leur impact concret sur leurs projets au pays."
   }
 ]
