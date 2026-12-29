@@ -9857,5 +9857,52 @@
     "photo_bottom": "outputs/webphoto_20261229_002301_1_article.jpg",
     "ai_visual": false,
     "image": "outputs/post_20261229_002301.png"
+  },
+  {
+    "id": "https://www.franceinfo.fr/sante/senior/dans-les-yvelines-des-retraites-expulses-de-leur-residence-pour-seniors_8347613.html#xtor=RSS-3-%5Bsante%5D",
+    "article_url": "https://www.franceinfo.fr/sante/senior/dans-les-yvelines-des-retraites-expulses-de-leur-residence-pour-seniors_8347613.html",
+    "source": "Franceinfo",
+    "source_feed": "Franceinfo Santé",
+    "status": "published",
+    "published_at": "2026-12-29T01:23:47+00:00",
+    "fb_post_id": "1538575893093929_1824014686396936",
+    "title": "إفلاس إقامة مسنين برامبوييه بعد عام واحد ويفرض طرد ثلاثين متقاعداً بحلول تاريخ الثالث والعشرين من شهر يناير الجاري",
+    "title_lines": [
+      "إفلاس إقامة مسنين برامبوييه بعد عام واحد",
+      "ويفرض طرد ثلاثين متقاعداً بحلول تاريخ",
+      "الثالث والعشرين من شهر يناير الجاري"
+    ],
+    "source_title": "VIDEO. Dans les Yvelines, des retraités expulsés de leur résidence pour seniors",
+    "category": "logement & retraités",
+    "score": 82.0,
+    "band": "priorite",
+    "relevant": true,
+    "real_interest": true,
+    "audience_relevant": true,
+    "france_impact": 65,
+    "interest_level": 70,
+    "hook_score": 75,
+    "engagement_score": 80,
+    "engagement_reason": "السخط على جشع الشركات العقارية التي تتسبب في مأساة إنسانية للمسنين وضعف شبكة الأمان الاجتماعي",
+    "editorial_value": "fort",
+    "must_know": false,
+    "reader_reason": "فهم الأزمة العقارية ومخاطر استثمار المساكن الخاصة الموجهة لكبار السن في فرنسا",
+    "editorial_theme": "logement",
+    "editorial_track": "france_quotidienne",
+    "themes": [
+      "economie_quotidien",
+      "logement"
+    ],
+    "story_hook": "إفلاس إقامة مسنين بعد عام واحد يشرّد ثلاثين متقاعداً",
+    "engagement_angle": "إدارة عقارية تترك ثلاثين مسناً يواجهون الطرد والإخلاء القسري بسبب البحث عن الربح",
+    "event_key": "expulsion-retraites-residence-seniors-rambouillet",
+    "event_summary": "Trente retraités doivent quitter d'ici le 23 janvier une résidence pour seniors à Rambouillet suite à sa faillite.",
+    "mentions": 1.6,
+    "google_matches": 1,
+    "reason": "Faits de société marquants illustrant les failles de certaines structures d'hébergement pour seniors en France.",
+    "photo_top": "outputs/webphoto_20261229_012301_1_article.jpg",
+    "photo_bottom": "outputs/ai_20261229_012301.jpg",
+    "ai_visual": true,
+    "image": "outputs/post_20261229_012301.png"
   }
 ]
