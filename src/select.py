@@ -10,7 +10,13 @@ from datetime import datetime, timedelta, timezone
 from . import editorial
 from .outlets import outlet_label
 from .sources import SourceItem
-from .state import recent_categories, recent_sources, recent_titles, recent_tracks
+from .state import (
+    important_slot_due,
+    recent_categories,
+    recent_sources,
+    recent_titles,
+    recent_tracks,
+)
 
 log = logging.getLogger(__name__)
 
@@ -90,6 +96,11 @@ VERROUS OBLIGATOIRES :
 - engagement_reason et reader_reason concrètes et spécifiques.
 Si UN SEUL verrou échoue, le sujet est REJETÉ quel que soit son score.
 
+CRÉNEAU « TRÈS IMPORTANT » (1 post sur 4, environ toutes les 4 heures) :
+- Un sujet ne mérite ce créneau que s'il est exceptionnel par les FAITS : france_impact ≥ 80, interest_level ≥ 85, hook_score ≥ 75, engagement_score ≥ 75, et editorial_value = "majeur" (ou must_know = true en PISTE CŒUR).
+- Ne gonfle JAMAIS les scores pour remplir ce créneau : réserve ces notes aux faits majeurs, décisions lourdes, événements très suivis ou histoires humaines exceptionnelles.
+- Les autres sujets restent notés normalement selon les seuils de leur piste.
+
 EXEMPLES DE CALIBRAGE :
 - Nouvelle mesure sur les titres de séjour en France : PISTE 1, impact 95, intérêt 90, hook 85, engagement 85 → accepté, must_know possible.
 - Budget 2027 : ce qui change pour votre pouvoir d'achat : PISTE 2, impact 85, intérêt 80, hook 75, engagement 80 → accepté utile_direct.
@@ -125,6 +136,8 @@ class Selection:
     audience_relevant: bool = False
     editorial_theme: str = ""
     editorial_track: str = ""
+    slot_type: str = "normal"
+    important_due: bool = False
     themes: list[str] = field(default_factory=list)
     france_impact: float = 0.0
     interest_level: float = 0.0
@@ -237,6 +250,7 @@ def choose_topics(
     core_quota = max(1, int(editorial_cfg.get("core_pool_quota", 12)))
     daily_quota = max(1, int(editorial_cfg.get("daily_pool_quota", 12)))
     balance_window = max(1, int(editorial_cfg.get("track_balance_window_posts", 10)))
+    important_every_posts = max(1, int(editorial_cfg.get("important_slot_every_posts", 4)))
 
     posted = {str(entry.get("article_url")) for entry in entries if entry.get("article_url")}
     candidates = [item for item in items if _is_candidate(item, now, fresh_hours, posted)]
@@ -383,6 +397,13 @@ def choose_topics(
         daily_recent,
         preferred_track,
     )
+    important_due, normals_since_important = important_slot_due(entries, every_posts=important_every_posts)
+    log.info(
+        "Sélection : créneau très important dû=%s (%d post(s) normal(aux) depuis le dernier important, cycle=%d)",
+        "oui" if important_due else "non",
+        normals_since_important,
+        important_every_posts,
+    )
     unique_google = []
     seen_g = set()
     for title in google_titles:
@@ -462,6 +483,7 @@ def choose_topics(
             "engagement_score": engagement_score,
             "engagement_reason": engagement_reason,
             "editorial_value": editorial_value,
+            "must_know": must_know,
             "reader_reason": reader_reason,
         }
         failures = editorial.evaluation_failures(gate_payload, editorial_cfg, track=track)
@@ -505,6 +527,10 @@ def choose_topics(
                 break
         if duplicate:
             continue
+        important_failures = editorial.important_slot_failures(
+            gate_payload, editorial_cfg, track=track
+        )
+        is_important = not important_failures
         eligible_rows.append(
             {
                 "score": score,
@@ -512,6 +538,7 @@ def choose_topics(
                 "entry": entry,
                 "band": band,
                 "editorial_track": track,
+                "important": is_important,
                 "audience_relevant": audience_relevant,
                 "relevant": relevant,
                 "real_interest": real_interest,
@@ -549,15 +576,25 @@ def choose_topics(
             row["candidate"].published_at or min_dt,
         )
 
-    # Rotation : palier must_know prioritaire, puis piste prioritaire (équilibre 50/50),
-    # 1 média distinct par slot, préférence média frais si son score est à <= rotation_margin du meilleur cooldown.
+    # Rotation : créneau très important (1 post sur 4) prioritaire quand dû, puis must_know,
+    # puis piste prioritaire (équilibre 50/50), 1 média distinct par slot, média frais si possible.
     ordered_rows: list[dict] = []
     remaining_rows = list(eligible_rows)
     selected_media: set[str] = set()
     use_must_priority = bool(editorial_cfg.get("must_know_priority", True))
     while remaining_rows and len(ordered_rows) < max_eligible:
+        important_rows = [row for row in remaining_rows if row["important"]] if important_due else []
         must_rows = [row for row in remaining_rows if row["must_know"]] if use_must_priority else []
-        if must_rows:
+        if important_rows:
+            important_must = [row for row in important_rows if row["must_know"]] if use_must_priority else []
+            if important_must:
+                tier_rows = important_must
+            else:
+                preferred_important = [
+                    row for row in important_rows if row["editorial_track"] == preferred_track
+                ]
+                tier_rows = preferred_important or important_rows
+        elif must_rows:
             tier_rows = must_rows
         else:
             preferred_rows = [
@@ -588,15 +625,17 @@ def choose_topics(
         selected_media.add(outlet_label(chosen["candidate"].source))
 
     log.info(
-        "Sélection : ordre des essais (piste prioritaire=%s, rotation %.0f pts, cooldown %d posts = %s) = %s",
+        "Sélection : ordre des essais (important dû=%s, piste prioritaire=%s, rotation %.0f pts, cooldown %d posts = %s) = %s",
+        "oui" if important_due else "non",
         preferred_track,
         rotation_margin,
         source_cooldown_posts,
         ",".join(sorted(cooldown_media)) or "aucun",
         " > ".join(
-            "{source}[{track}]({score:.0f}{mk}{fresh})".format(
+            "{source}[{track}{imp}]({score:.0f}{mk}{fresh})".format(
                 source=outlet_label(row["candidate"].source),
                 track=row["editorial_track"],
+                imp="/IMP" if row["important"] else "",
                 score=row["score"],
                 mk="/MK" if row["must_know"] else "",
                 fresh="/frais" if row["fresh"] else "/cooldown",
@@ -665,6 +704,8 @@ def choose_topics(
             audience_relevant=audience_relevant,
             editorial_theme=theme,
             editorial_track=track,
+            slot_type="important" if (important_due and row["important"]) else "normal",
+            important_due=important_due,
             themes=local_themes,
             france_impact=float(row["france_impact"]),
             interest_level=float(row["interest_level"]),
@@ -677,11 +718,12 @@ def choose_topics(
         )
         results.append(selection)
         log.info(
-            "Sélection : candidat éligible [%.0f/100 · %s · %s · %s] %s — %s (%s, impact=%.0f, intérêt=%.0f, hook=%.0f, engagement=%.0f, valeur=%s, must_know=%s, %s, mentions=%.1f, Google=%d, thèmes=%s)",
+            "Sélection : candidat éligible [%.0f/100 · %s · %s · %s · %s] %s — %s (%s, impact=%.0f, intérêt=%.0f, hook=%.0f, engagement=%.0f, valeur=%s, must_know=%s, important=%s, %s, mentions=%.1f, Google=%d, thèmes=%s)",
             score,
             band,
             track,
             theme,
+            "important" if row["important"] else "normal",
             candidate.title[:90],
             outlet_label(candidate.source),
             candidate.url,
@@ -691,6 +733,7 @@ def choose_topics(
             selection.engagement_score,
             selection.editorial_value,
             "oui" if selection.must_know else "non",
+            "oui" if row["important"] else "non",
             "frais" if row["fresh"] else "cooldown",
             selection.mentions,
             selection.google_matches,

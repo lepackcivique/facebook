@@ -47,6 +47,8 @@ def _record_skipped(
         "real_interest": selection.real_interest,
         "editorial_theme": selection.editorial_theme,
         "editorial_track": selection.editorial_track,
+        "slot_type": selection.slot_type,
+        "important_due": bool(selection.important_due),
         "hook_score": selection.hook_score,
         "engagement_score": selection.engagement_score,
         "engagement_reason": selection.engagement_reason,
@@ -104,7 +106,7 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
         "%d candidat(s) éligible(s) à essayer (pistes : %s)",
         len(selections),
         ", ".join(
-            f"{sel.editorial_track}/{sel.band}:{sel.score:.0f}" for sel in selections[:8]
+            f"{sel.editorial_track}/{sel.slot_type}/{sel.band}:{sel.score:.0f}" for sel in selections[:8]
         ),
     )
     editorial_cfg = cfg.get("editorial") or {}
@@ -123,13 +125,15 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
     for attempt, selection in enumerate(selections, start=1):
         item = selection.item
         log.info(
-            "Essai %d/%d : [%.0f/100 · %s · %s · %s] %s — %s (%s)",
+            "Essai %d/%d : [%.0f/100 · %s · %s · %s · slot=%s%s] %s — %s (%s)",
             attempt,
             len(selections),
             selection.score,
             selection.band,
             selection.editorial_track or "?",
             selection.editorial_theme or "autre",
+            selection.slot_type,
+            " (important dû)" if selection.important_due else "",
             item.title[:100],
             item.source,
             item.url,
@@ -247,6 +251,7 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 "reader_reason": selection.reader_reason,
                 "editorial_track": selection.editorial_track,
             }
+            slot_type = selection.slot_type
             try:
                 verdict = ai_client.verify_editorial_story(verify_payload, facts)
                 failures = editorial.evaluation_failures(
@@ -254,6 +259,15 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 )
                 if selection.editorial_track == editorial.TRACK_DAILY and verdict.get("must_know"):
                     failures.append("must_know=true interdit pour france_quotidienne")
+                if selection.slot_type == "important":
+                    important_failures = editorial.important_slot_failures(
+                        verdict, editorial_cfg, track=selection.editorial_track
+                    )
+                    if important_failures:
+                        if selection.important_due:
+                            failures.extend(important_failures)
+                        else:
+                            slot_type = "normal"
                 if failures:
                     reason = "vérification éditoriale avant rédaction : " + " ; ".join(failures)
                     log.info(
@@ -267,8 +281,10 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 verdict["editorial_track"] = selection.editorial_track
                 final_editorial = verdict
                 log.info(
-                    "Vérification éditoriale avant rédaction (%s) : impact=%.0f intérêt=%.0f hook=%.0f engagement=%.0f valeur=%s must_know=%s",
+                    "Vérification éditoriale avant rédaction (%s, slot=%s%s) : impact=%.0f intérêt=%.0f hook=%.0f engagement=%.0f valeur=%s must_know=%s",
                     selection.editorial_track,
+                    slot_type,
+                    " dû" if selection.important_due else "",
                     float(verdict.get("france_impact", 0)),
                     float(verdict.get("interest_level", 0)),
                     float(verdict.get("hook_score", 0)),
@@ -309,11 +325,18 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
             "engagement_score": final_editorial.get("engagement_score", selection.engagement_score),
             "engagement_reason": final_editorial.get("engagement_reason", selection.engagement_reason),
             "editorial_value": final_editorial.get("editorial_value", selection.editorial_value),
+            "must_know": final_editorial.get("must_know", selection.must_know),
             "reader_reason": final_editorial.get("reader_reason", selection.reader_reason),
         }
         final_failures = editorial.evaluation_failures(
             final_gate, editorial_cfg, track=selection.editorial_track
         )
+        if slot_type == "important":
+            final_failures.extend(
+                editorial.important_slot_failures(
+                    final_gate, editorial_cfg, track=selection.editorial_track
+                )
+            )
         if final_failures:
             reason = "vérification éditoriale avant publication : " + " ; ".join(final_failures)
             log.info("Publication annulée avant rendu (%s) — %s", " ; ".join(final_failures), item.title[:90])
@@ -413,6 +436,9 @@ def run(cfg: dict, dry_run: bool, force: bool = False) -> int:
                 "reader_reason": final_editorial.get("reader_reason", selection.reader_reason),
                 "editorial_theme": selection.editorial_theme,
                 "editorial_track": selection.editorial_track,
+                "slot_type": slot_type,
+                "important_due": bool(selection.important_due),
+                "important_fallback": bool(selection.important_due and slot_type != "important"),
                 "themes": selection.themes,
                 "story_hook": facts.get("story_hook", ""),
                 "engagement_angle": facts.get("engagement_angle", ""),

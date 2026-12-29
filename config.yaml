@@ -152,6 +152,11 @@ editorial:
   allowed_editorial_values: ["majeur", "fort", "utile_direct"]
   daily_allowed_editorial_values: ["majeur", "fort", "utile_direct", "interessant"]
   must_know_priority: true     # priorité exceptionnelle pour les décisions majeures, sans contourner les contrôles
+  important_slot_every_posts: 4  # 1 créneau "très important" tous les 4 posts (~4 h à cadence horaire)
+  important_min_france_impact: 80  # seuils exceptionnels du créneau très important
+  important_min_interest_level: 85
+  important_min_hook_score: 75
+  important_min_engagement_score: 75
   duplicate_event_window_hours: 168  # même événement bloqué 7 jours (sauf nouveau développement confirmé)
   duplicate_event_history_limit: 30
 

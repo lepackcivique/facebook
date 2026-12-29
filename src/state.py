@@ -147,6 +147,26 @@ def recent_sources(entries: list[dict], limit: int = 5) -> list[str]:
     return sources
 
 
+def important_slot_due(entries: list[dict], every_posts: int = 4) -> tuple[bool, int]:
+    """Indique si le prochain créneau doit être un post « très important ».
+
+    Après un post important, on publie (every_posts - 1) posts normaux, puis le
+    créneau suivant redevient important. Sans post important enregistré (début
+    ou échecs répétés), le créneau est considéré comme dû.
+    """
+    normals_between = max(0, max(1, int(every_posts)) - 1)
+    normal_count = 0
+    for entry in reversed(entries):
+        if entry.get("status") != "published":
+            continue
+        slot = str(entry.get("slot_type") or "").strip().lower()
+        if slot == "important":
+            return normal_count >= normals_between, normal_count
+        if slot == "normal":
+            normal_count += 1
+    return True, normal_count
+
+
 def recent_tracks(entries: list[dict], limit: int = 10) -> list[str]:
     """Retourne les pistes éditoriales des derniers posts publiés (plus récent d'abord)."""
     legacy_core_themes = {

@@ -426,6 +426,42 @@ def evaluation_passes(payload: dict, editorial_cfg: dict | None = None, track: s
     return not evaluation_failures(payload, editorial_cfg, track=track)
 
 
+def important_slot_failures(
+    payload: dict,
+    editorial_cfg: dict | None = None,
+    track: str | None = None,
+) -> list[str]:
+    """Verrous exceptionnels du créneau « très important » (1 post sur 4)."""
+    cfg = editorial_cfg or {}
+    resolved_track = normalize_track(track or payload.get("editorial_track")) or TRACK_CORE
+    failures: list[str] = []
+    if not evaluation_passes(payload, cfg, track=resolved_track):
+        failures.append("ne passe pas les verrous normaux")
+    impact = coerce_score(payload.get("france_impact"))
+    interest = coerce_score(payload.get("interest_level"))
+    hook = coerce_score(payload.get("hook_score"))
+    engagement = coerce_score(payload.get("engagement_score"))
+    min_impact = float(cfg.get("important_min_france_impact", 80))
+    min_interest = float(cfg.get("important_min_interest_level", 85))
+    min_hook = float(cfg.get("important_min_hook_score", 75))
+    min_engagement = float(cfg.get("important_min_engagement_score", 75))
+    if impact < min_impact:
+        failures.append(f"important : france_impact {impact:.0f} < {min_impact:.0f}")
+    if interest < min_interest:
+        failures.append(f"important : interest_level {interest:.0f} < {min_interest:.0f}")
+    if hook < min_hook:
+        failures.append(f"important : hook_score {hook:.0f} < {min_hook:.0f}")
+    if engagement < min_engagement:
+        failures.append(f"important : engagement_score {engagement:.0f} < {min_engagement:.0f}")
+    must_know = coerce_bool(payload.get("must_know"))
+    editorial_value = str(payload.get("editorial_value") or "").strip().lower()
+    if resolved_track == TRACK_DAILY and must_know:
+        failures.append("important : must_know interdit pour france_quotidienne")
+    if editorial_value != "majeur" and not (resolved_track == TRACK_CORE and must_know):
+        failures.append("important : editorial_value doit être 'majeur' (ou must_know=true en CŒUR)")
+    return failures
+
+
 def fallback_duplicate(title: str, recent_posts: list[dict]) -> dict | None:
     current = event_tokens(title)
     if not current:
